@@ -923,6 +923,10 @@
   .kal-pip-uebergang.storniert { text-decoration:line-through; opacity:0.55; }
   .kal-pip-uebergang.eng { background:#FAECE7; color:#712B13; border-left:3px solid #C0562F; font-weight:600; }
   .kal-pip-privat.gestrichen { text-decoration:line-through; opacity:0.55; }
+  /* Erinnerung: belegt keine Zeit — deshalb ohne Fläche, nur gestrichelt umrandet. */
+  .kal-pip-privat.erinnerung { background:transparent; border:0.5px dashed #E09040; border-left:3px dashed #E09040; }
+  .privat-art { display:inline-flex; align-items:center; border-radius:99px; padding:2px 9px; font-size:0.68rem; border:0.5px dashed var(--border-strong); color:var(--text-secondary); }
+  .privat-notiz { font-size:0.8rem; color:var(--text-secondary); margin-top:5px; white-space:pre-wrap; word-break:break-word; }
   .kal-pip-aufgabe    { background:transparent; color:var(--text-secondary); border:0.5px dashed var(--border-strong); }
   .kal-pip-aufgabe.tagesaufgabe { color:var(--text); font-weight:600; border:0.5px solid var(--border-strong); border-left:3px solid var(--text); }
   .kal-pip-aufgabe.done { text-decoration:line-through; opacity:0.5; font-weight:normal; }
@@ -1313,7 +1317,7 @@
       <button data-tab="kunden"   onclick="showTab('kunden')">Kunden</button>
       <button data-tab="projekte" onclick="showTab('projekte')">Aufträge</button>
       <button data-tab="hotel"    onclick="showTab('hotel')">Hotel</button>
-      <button data-tab="privat"   onclick="showTab('privat')">Privat</button>
+      <button data-tab="privat"   onclick="showTab('privat')">Sonstige Termine</button>
       <button data-tab="uebergaenge" onclick="showTab('uebergaenge')">Übergänge</button>
     </div>
   </div>
@@ -2158,11 +2162,25 @@
   </div>
 
   <div id="pane-privat" class="pane">
+    <div class="card" id="aufg-umzug-card" style="display:none;">
+      <div class="card-title">Aufgaben übernehmen</div>
+      <div id="aufg-umzug-text" style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5;"></div>
+      <div class="form-actions">
+        <button class="btn" id="aufg-umzug-rest-btn" onclick="aufgUmzugRestExport()" title="Ideen, Aufgaben ohne Datum und Archiv als lesbare Textdatei herunterladen">↓ Rest als Textdatei</button>
+        <button class="btn btn-primary" id="aufg-umzug-btn" onclick="aufgUmzugStarten()">Umzug starten</button>
+      </div>
+    </div>
     <div class="card">
-      <div class="card-title">Neuen Privattermin erfassen</div>
-      <div class="filter-toggle" style="margin-bottom:14px;">
-        <button class="ftab active" id="pt-ein"  onclick="setPrivatTyp('ein')">Eintägig</button>
-        <button class="ftab"        id="pt-mehr" onclick="setPrivatTyp('mehr')">Mehrtägig</button>
+      <div class="card-title">Neuen sonstigen Termin erfassen</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <div class="filter-toggle">
+          <button class="ftab active" id="pa-termin"     onclick="setPrivatArt('termin')" title="Belegt Zeit im Kalender: zählt für die Verfügbarkeit, hat einen Ort und löst Übergangszeiten aus">Termin</button>
+          <button class="ftab"        id="pa-erinnerung" onclick="setPrivatArt('erinnerung')" title="Nur ein Merker zu einem Zeitpunkt: belegt keine Zeit und zählt nicht für die Verfügbarkeit">Erinnerung</button>
+        </div>
+        <div class="filter-toggle">
+          <button class="ftab active" id="pt-ein"  onclick="setPrivatTyp('ein')">Eintägig</button>
+          <button class="ftab"        id="pt-mehr" onclick="setPrivatTyp('mehr')">Mehrtägig</button>
+        </div>
       </div>
       <div class="form-grid">
         <div class="field" id="p-f-datum">
@@ -2181,13 +2199,18 @@
           <label id="p-beginn-label">Uhrzeit * <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(Beginn)</span></label>
           <input type="time" id="p-beginn">
         </div>
-        <div class="field">
+        <div class="field" id="p-f-ende">
           <label>Endzeit <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;" id="p-ende-hint">(am selben Tag, optional)</span></label>
           <input type="time" id="p-ende">
         </div>
         <div class="field form-full" style="grid-column:1/3;">
           <label>Bezeichnung *</label>
           <input type="text" id="p-bezeichnung" maxlength="80" placeholder="z. B. Zahnarzt">
+        </div>
+        <div class="field" id="p-f-ort">
+          <label>Ort <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(für Übergangszeiten, optional)</span></label>
+          <input type="text" id="p-ort" maxlength="80" list="p-orte" autocomplete="off" placeholder="z. B. Dresden">
+          <datalist id="p-orte"></datalist>
         </div>
         <div class="field">
           <label>Status</label>
@@ -2197,6 +2220,10 @@
             <option value="gestrichen">Gestrichen</option>
           </select>
         </div>
+        <div class="field form-full" style="grid-column:1/-1;">
+          <label>Notiz</label>
+          <textarea id="p-notiz" placeholder="optional"></textarea>
+        </div>
       </div>
       <div class="form-actions">
         <button class="btn btn-primary" onclick="savePrivat()">Termin speichern</button>
@@ -2204,7 +2231,7 @@
     </div>
 
     <div class="section-header" style="flex-wrap:wrap;gap:8px;">
-      <span class="section-label">Alle Privattermine <span class="count" id="p-count">0</span></span>
+      <span class="section-label">Alle sonstigen Termine <span class="count" id="p-count">0</span></span>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <div class="filter-toggle">
           <button class="ftab active" id="pf-all" onclick="setPrivatFilter('all')">Alle</button>
@@ -2221,7 +2248,7 @@
       </div>
     </div>
     <div class="card" id="privat-list">
-      <div class="empty">Noch keine Privattermine erfasst.</div>
+      <div class="empty">Noch keine sonstigen Termine erfasst.</div>
     </div>
   </div>
 
@@ -2310,7 +2337,7 @@
         </div>
         <div class="filter-toggle">
           <button class="ftab active" id="ka-mit"  onclick="setKalAufgaben(true)"  title="Aufgaben und Ideen samt der Bänder darüber und darunter anzeigen">Mit Aufgaben</button>
-          <button class="ftab"        id="ka-ohne" onclick="setKalAufgaben(false)" title="Nur Termine, Privattermine, Hotels und Übergänge">Nur Kalender</button>
+          <button class="ftab"        id="ka-ohne" onclick="setKalAufgaben(false)" title="Nur Termine, sonstige Termine, Hotels und Übergänge">Nur Kalender</button>
         </div>
         <button class="btn" onclick="openWegzeiten()">⇢ Wegzeiten</button>
         <button class="btn" onclick="kalToday()">Heute</button>
@@ -2405,7 +2432,7 @@
       <span style="font-size:0.75rem;color:var(--text-secondary);">Alle als:</span>
       <div class="filter-toggle">
         <button class="ftab" onclick="icsZielAlle('termin')">Termin</button>
-        <button class="ftab" onclick="icsZielAlle('privat')">Privat</button>
+        <button class="ftab" onclick="icsZielAlle('privat')">Sonstige</button>
       </div>
       <div class="filter-toggle">
         <button class="ftab" onclick="icsAuswahlAlle(true)">Alle übernehmen</button>
@@ -2500,19 +2527,27 @@
 
 <div class="modal-backdrop" id="modal-privat" onclick="closeModalPrivat(event)">
   <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-title">Privattermin bearbeiten</div>
-    <div class="filter-toggle" style="margin-bottom:14px;">
-      <button class="ftab active" id="ept-ein"  onclick="setPrivatTypEdit('ein')">Eintägig</button>
-      <button class="ftab"        id="ept-mehr" onclick="setPrivatTypEdit('mehr')">Mehrtägig</button>
+    <div class="modal-title">Sonstigen Termin bearbeiten</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <div class="filter-toggle">
+        <button class="ftab active" id="epa-termin"     onclick="setPrivatArtEdit('termin')" title="Belegt Zeit im Kalender: zählt für die Verfügbarkeit, hat einen Ort und löst Übergangszeiten aus">Termin</button>
+        <button class="ftab"        id="epa-erinnerung" onclick="setPrivatArtEdit('erinnerung')" title="Nur ein Merker zu einem Zeitpunkt: belegt keine Zeit und zählt nicht für die Verfügbarkeit">Erinnerung</button>
+      </div>
+      <div class="filter-toggle">
+        <button class="ftab active" id="ept-ein"  onclick="setPrivatTypEdit('ein')">Eintägig</button>
+        <button class="ftab"        id="ept-mehr" onclick="setPrivatTypEdit('mehr')">Mehrtägig</button>
+      </div>
     </div>
     <div class="form-grid">
       <div class="field" id="ep-f-datum"><label>Datum *</label><input type="date" id="ep-datum"></div>
       <div class="field" id="ep-f-von" style="display:none;"><label>Von (Datum) *</label><input type="date" id="ep-von" onchange="privatBisVorbelegen('ep')"></div>
       <div class="field" id="ep-f-bis" style="display:none;"><label>Bis (Datum) *</label><input type="date" id="ep-bis"></div>
       <div class="field"><label id="ep-beginn-label">Uhrzeit *</label><input type="time" id="ep-beginn"></div>
-      <div class="field"><label>Endzeit <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;" id="ep-ende-hint">(am selben Tag, optional)</span></label><input type="time" id="ep-ende"></div>
+      <div class="field" id="ep-f-ende"><label>Endzeit <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;" id="ep-ende-hint">(am selben Tag, optional)</span></label><input type="time" id="ep-ende"></div>
       <div class="field form-full" style="grid-column:1/3;"><label>Bezeichnung *</label><input type="text" id="ep-bezeichnung" maxlength="80"></div>
+      <div class="field" id="ep-f-ort"><label>Ort <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(für Übergangszeiten, optional)</span></label><input type="text" id="ep-ort" maxlength="80" list="ep-orte" autocomplete="off"><datalist id="ep-orte"></datalist></div>
       <div class="field"><label>Status</label><select id="ep-status"><option value="vorgemerkt">Vorgemerkt</option><option value="bestaetigt">Bestätigt</option><option value="gestrichen">Gestrichen</option></select></div>
+      <div class="field form-full" style="grid-column:1/-1;"><label>Notiz</label><textarea id="ep-notiz"></textarea></div>
     </div>
     <div class="form-actions">
       <button class="btn" onclick="closeModalPrivat()">Abbrechen</button>
@@ -4809,7 +4844,7 @@ function icsVorschauZeichnen() {
       + '<div class="ics-zelle">'
       +   '<select onchange="icsSetZiel(' + i + ', this.value)">'
       +     '<option value="termin"' + (z.ziel==='termin'?' selected':'') + '>Termin</option>'
-      +     '<option value="privat"' + (z.ziel==='privat'?' selected':'') + '>Privat</option>'
+      +     '<option value="privat"' + (z.ziel==='privat'?' selected':'') + '>Sonstige</option>'
       +   '</select>'
       + '</div>'
       + '<div class="ics-zelle">'
@@ -5714,6 +5749,7 @@ function wzAlleOrte() {
   const set = new Set();
   appointments.forEach(a => { if (a.ort) set.add(a.ort); });
   hotels.forEach(h => { if (h.ort) set.add(h.ort); });
+  privat.forEach(e => { if (e.ort) set.add(e.ort); });
   projects.forEach(p => (p.venues||[]).forEach(v => v && set.add(v)));
   customers.forEach(c => (c.venues||[]).forEach(v => v && set.add(v)));
   wegzeiten.paare.forEach(p => { if (p.von) set.add(p.von); if (p.nach) set.add(p.nach); });
@@ -5782,8 +5818,18 @@ function saveWegzeiten() {
 // Die Übergangszeile zwischen zwei aufeinanderfolgenden Terminen. Sie ist kein
 // Datensatz, sondern die sichtbar gemachte Lücke: sie entsteht nur bei einem
 // echten Ortswechsel und rechnet die freie Zeit gegen die nötige Wegzeit.
+// Ortsgebunden ist ein Termin — und ein sonstiger Termin, der Zeit belegt, einen
+// Ort trägt und nicht gestrichen ist. Mehrtägige bleiben außen vor: ihre
+// Uhrzeiten gehören zu verschiedenen Tagen und ergäben keine Lücke.
+function kalOrtsgebunden(e) {
+  if (e._type === 'termin') return true;
+  return e._type === 'privat' && !privatIstErinnerung(e)
+    && (e.status || '') !== 'gestrichen'
+    && !!String(e.ort||'').trim() && e.von === e.bis;
+}
+
 function kalUebergangEl(vorher, nachher, dateStr) {
-  if (vorher._type !== 'termin' || nachher._type !== 'termin') return null;
+  if (!kalOrtsgebunden(vorher) || !kalOrtsgebunden(nachher)) return null;
   const a = String(vorher.ort||'').trim(), b = String(nachher.ort||'').trim();
   if (!a || !b || a.toLowerCase() === b.toLowerCase()) return null;
   if (uebErfasstFuer(dateStr, a, b)) return null;   // erfasster Übergang schlägt Schätzung
@@ -6505,10 +6551,11 @@ function verfBelegung(e, dateStr) {
   return { vor: f.von < KAL_VERF_GRENZE, nach: f.bis > KAL_VERF_GRENZE };
 }
 
-// Zählt ein Eintrag überhaupt? Gestrichene Privattermine belegen nichts.
+// Zählt ein Eintrag überhaupt? Gestrichene sonstige Termine belegen nichts,
+// Erinnerungen ebenso wenig — sie sind nur Merker.
 function verfZaehlt(e) {
   if (e._type === 'termin') return true;
-  if (e._type === 'privat') return (e.status || '') !== 'gestrichen';
+  if (e._type === 'privat') return (e.status || '') !== 'gestrichen' && !privatIstErinnerung(e);
   return false;
 }
 
@@ -6754,11 +6801,11 @@ function kalCell(d, dateStr, otherMonth, isWeekend, isToday, evts) {
   // dazwischen ein Übergang oder ein Privattermin einsortiert wurde.
   let letzterTermin = null;
   sichtbar.forEach(e => {
-    if (e._type === 'termin' && letzterTermin) {
+    if (kalOrtsgebunden(e) && letzterTermin) {
       const ueb = kalUebergangEl(letzterTermin, e, dateStr);
       if (ueb) cell.appendChild(ueb);
     }
-    if (e._type === 'termin') letzterTermin = e;
+    if (kalOrtsgebunden(e)) letzterTermin = e;
     const pip = document.createElement('div');
     const istHotel  = e._type === 'hotel';
     const istPrivat = e._type === 'privat';
@@ -6788,12 +6835,14 @@ function kalCell(d, dateStr, otherMonth, isWeekend, isToday, evts) {
       ].filter(Boolean).join(' · ');
     } else if (istPrivat) {
       const st = e.status || 'vorgemerkt';
-      pip.className = 'kal-pip kal-pip-privat' + (st === 'gestrichen' ? ' gestrichen' : '');
+      const erinnerung = privatIstErinnerung(e);
+      const symbol = erinnerung ? '🔔 ' : '🏠 ';
+      pip.className = 'kal-pip kal-pip-privat' + (st === 'gestrichen' ? ' gestrichen' : '') + (erinnerung ? ' erinnerung' : '');
       const isStart = dateStr === e.von;
       const isEnd   = dateStr === e.bis;
       const zeit = isStart ? (e.beginn || '') : (isEnd && e.ende ? e.ende : '');
-      kalPipInhalt(pip, (zeit ? zeit + ' ' : '') + '🏠 ' + e.bezeichnung, '');
-      pip.title = ['🏠 ' + e.bezeichnung, privatZeitspanne(e), PRIVAT_STATUS[st]].filter(Boolean).join(' · ');
+      kalPipInhalt(pip, (zeit ? zeit + ' ' : '') + symbol + e.bezeichnung, e.ort || '');
+      pip.title = [symbol + e.bezeichnung, erinnerung ? 'Erinnerung' : '', privatZeitspanne(e), e.ort ? '📍 ' + e.ort : '', PRIVAT_STATUS[st], e.notiz || ''].filter(Boolean).join(' · ');
     } else if (istHotel) {
       pip.className = 'kal-pip kal-pip-hotel';
       const isStart = dateStr === e.von;
@@ -6813,7 +6862,7 @@ function kalCell(d, dateStr, otherMonth, isWeekend, isToday, evts) {
     kalBindeOeffnen(pip,
       istUeb ? () => openEditUeb(id) : istPrivat ? () => openEditPrivat(id) : istHotel ? () => openEditHotel(id) : () => openEditTermin(id),
       istUeb ? 'Klicken zum Bearbeiten des Übergangs'
-        : istPrivat ? 'Klicken zum Bearbeiten des Privattermins'
+        : istPrivat ? 'Klicken zum Bearbeiten des sonstigen Termins'
         : istHotel ? 'Klicken zum Bearbeiten des Hotelaufenthalts' : 'Klicken zum Bearbeiten des Termins');
     cell.appendChild(pip);
     shown++;
@@ -6823,7 +6872,7 @@ function kalCell(d, dateStr, otherMonth, isWeekend, isToday, evts) {
     const verborgen = aufgabenDesTages.slice(KAL_MAX_AUFG).map(t => t.titel || 'Aufgabe')
       .concat(uebrige.slice(KAL_MAX_TERMIN).map(e =>
         e._type === 'hotel' ? e.hotel
-          : e._type === 'privat' ? (e.bezeichnung || 'Privat')
+          : e._type === 'privat' ? (e.bezeichnung || 'Sonstiger Termin')
           : e._type === 'uebergang' ? uebStrecke(e)
           : (e.thema || 'Termin')));
     cell.appendChild(kalMehrEl(dateStr, '+'+(evts.length-shown)+' weitere',
@@ -7292,6 +7341,47 @@ let privatTyp = 'ein';       // Erfassungsmaske
 let privatTypEdit = 'ein';   // Bearbeitungsdialog
 let editingPrivatId = null;
 
+// Art eines sonstigen Termins (seit v166):
+//   'termin'     — belegt Zeit: zählt für die Verfügbarkeit, hat einen Ort und
+//                  nimmt an den berechneten Übergangszeiten teil.
+//   'erinnerung' — bloßer Merker zu einem Zeitpunkt: belegt nichts.
+// Altbestand ohne das Feld gilt als 'termin' — so verhielt er sich bisher.
+let privatArt = 'termin';       // Erfassungsmaske
+let privatArtEdit = 'termin';   // Bearbeitungsdialog
+
+function privatIstErinnerung(e) { return !!e && e.art === 'erinnerung'; }
+
+// Zeigt die gewählte Art an und blendet aus, was eine Erinnerung nicht hat:
+// Endzeit und Ort.
+function privatArtUmschalten(art, pfx, btnPfx) {
+  const erinnerung = art === 'erinnerung';
+  document.getElementById(btnPfx + '-termin').classList.toggle('active', !erinnerung);
+  document.getElementById(btnPfx + '-erinnerung').classList.toggle('active', erinnerung);
+  document.getElementById(pfx + '-f-ende').style.display = erinnerung ? 'none' : '';
+  document.getElementById(pfx + '-f-ort').style.display  = erinnerung ? 'none' : '';
+}
+
+function setPrivatArt(art) {
+  privatArt = art === 'erinnerung' ? 'erinnerung' : 'termin';
+  privatArtUmschalten(privatArt, 'p', 'pa');
+  setPrivatTyp(privatTyp);
+}
+
+function setPrivatArtEdit(art) {
+  privatArtEdit = art === 'erinnerung' ? 'erinnerung' : 'termin';
+  privatArtUmschalten(privatArtEdit, 'ep', 'epa');
+  setPrivatTypEdit(privatTypEdit);
+}
+
+// Vorschlagsliste für das Ortsfeld — dieselben Orte wie bei den Übergängen.
+function refreshPrivatOrte() {
+  const orte = wzAlleOrte();
+  ['p-orte','ep-orte'].forEach(id => {
+    const dl = document.getElementById(id);
+    if (dl) dl.innerHTML = orte.map(o => '<option value="'+esc(o)+'">').join('');
+  });
+}
+
 // Blendet die Datumsfelder passend zum gewählten Typ ein und beschriftet den
 // Hinweis an der Endzeit, die bei mehrtägigen Terminen am letzten Tag liegt.
 function privatTypUmschalten(typ, ids) {
@@ -7303,15 +7393,20 @@ function privatTypUmschalten(typ, ids) {
   document.getElementById(ids.fBis).style.display   = einAktiv ? 'none' : '';
   const hint = document.getElementById(ids.hint);
   if (hint) hint.textContent = einAktiv ? '(am selben Tag, optional)' : '(am letzten Tag, optional)';
-  privatBeginnLabel(ids.beginnLabel, einAktiv);
+  privatBeginnLabel(ids.beginnLabel, einAktiv, ids.art);
 }
 
 // Ein eintägiger Privattermin braucht eine Uhrzeit — sonst wäre er nicht mehr
 // als ein Datum. Ein mehrtägiger trägt seine Aussage schon in der Spanne; die
 // Uhrzeit ist dort eine Zugabe (etwa die Abfahrt am ersten Tag) und freiwillig.
-function privatBeginnLabel(labelId, einAktiv) {
+function privatBeginnLabel(labelId, einAktiv, art) {
   const el = document.getElementById(labelId);
   if (!el) return;
+  // Eine Erinnerung darf auch ohne Uhrzeit am Tag stehen.
+  if (art === 'erinnerung') {
+    el.innerHTML = 'Uhrzeit <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(optional)</span>';
+    return;
+  }
   el.innerHTML = einAktiv
     ? 'Uhrzeit * <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(Beginn)</span>'
     : 'Uhrzeit <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(Beginn am ersten Tag, optional)</span>';
@@ -7330,18 +7425,19 @@ function privatBisVorbelegen(pfx) {
 
 function setPrivatTyp(typ) {
   privatTyp = typ;
-  privatTypUmschalten(typ, { btnEin:'pt-ein', btnMehr:'pt-mehr', fDatum:'p-f-datum', fVon:'p-f-von', fBis:'p-f-bis', hint:'p-ende-hint', beginnLabel:'p-beginn-label' });
+  privatTypUmschalten(typ, { btnEin:'pt-ein', btnMehr:'pt-mehr', fDatum:'p-f-datum', fVon:'p-f-von', fBis:'p-f-bis', hint:'p-ende-hint', beginnLabel:'p-beginn-label', art:privatArt });
 }
 
 function setPrivatTypEdit(typ) {
   privatTypEdit = typ;
-  privatTypUmschalten(typ, { btnEin:'ept-ein', btnMehr:'ept-mehr', fDatum:'ep-f-datum', fVon:'ep-f-von', fBis:'ep-f-bis', hint:'ep-ende-hint', beginnLabel:'ep-beginn-label' });
+  privatTypUmschalten(typ, { btnEin:'ept-ein', btnMehr:'ept-mehr', fDatum:'ep-f-datum', fVon:'ep-f-von', fBis:'ep-f-bis', hint:'ep-ende-hint', beginnLabel:'ep-beginn-label', art:privatArtEdit });
 }
 
 // Liest die Datums- und Zeitfelder einer der beiden Masken und prüft sie.
 // Rückgabe: Datensatzrumpf oder null, wenn etwas fehlt.
-function privatFelderLesen(pfx, typ) {
+function privatFelderLesen(pfx, typ, art) {
   const g = id => document.getElementById(pfx + id);
+  const erinnerung = art === 'erinnerung';
   const beginn = g('-beginn').value;
   const bezeichnung = g('-bezeichnung').value.trim();
   let von, bis;
@@ -7354,30 +7450,37 @@ function privatFelderLesen(pfx, typ) {
   if (!von || !bis) { alert('Bitte das Datum ausfüllen.'); return null; }
   if (bis < von) { alert('Das Enddatum darf nicht vor dem Anfangsdatum liegen.'); return null; }
   // Nur der eintägige Termin verlangt eine Uhrzeit.
-  if (typ === 'ein' && !beginn) { alert('Bitte eine Uhrzeit eingeben.'); return null; }
+  if (typ === 'ein' && !beginn && !erinnerung) { alert('Bitte eine Uhrzeit eingeben.'); return null; }
   if (!bezeichnung) { alert('Bitte eine Bezeichnung eingeben.'); return null; }
-  const ende = g('-ende').value || '';
+  // Eine Erinnerung ist ein Zeitpunkt: ohne Endzeit und ohne Ort.
+  const ende = erinnerung ? '' : (g('-ende').value || '');
   if (typ === 'ein' && ende && ende < beginn) { alert('Die Endzeit liegt vor der Anfangszeit.'); return null; }
-  return { typ, von, bis, beginn, ende, bezeichnung, status: g('-status').value || 'vorgemerkt' };
+  const ort = erinnerung ? '' : g('-ort').value.trim();
+  const notiz = g('-notiz').value.trim();
+  return { typ, art: erinnerung ? 'erinnerung' : 'termin', von, bis, beginn, ende, bezeichnung, ort, notiz, status: g('-status').value || 'vorgemerkt' };
 }
 
 function savePrivat() {
-  const rumpf = privatFelderLesen('p', privatTyp);
+  const rumpf = privatFelderLesen('p', privatTyp, privatArt);
   if (!rumpf) return;
   privat.push({ id: uid(), ...rumpf, createdAt: new Date().toISOString() });
   persist();
-  ['p-datum','p-von','p-bis','p-beginn','p-ende','p-bezeichnung'].forEach(id => document.getElementById(id).value = '');
+  ['p-datum','p-von','p-bis','p-beginn','p-ende','p-bezeichnung','p-ort','p-notiz'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('p-status').value = 'vorgemerkt';
   renderPrivatList();
   kalRefreshIfActive();
-  toast('Privattermin gespeichert');
+  toast('Sonstiger Termin gespeichert');
 }
 
 function openEditPrivat(id) {
   const e = privat.find(x => x.id === id);
   if (!e) return;
   editingPrivatId = id;
-  setPrivatTypEdit(e.typ === 'mehr' ? 'mehr' : 'ein');
+  privatTypEdit = e.typ === 'mehr' ? 'mehr' : 'ein';
+  setPrivatArtEdit(privatIstErinnerung(e) ? 'erinnerung' : 'termin');
+  refreshPrivatOrte();
+  document.getElementById('ep-ort').value = e.ort || '';
+  document.getElementById('ep-notiz').value = e.notiz || '';
   document.getElementById('ep-datum').value = e.von || '';
   document.getElementById('ep-von').value = e.von || '';
   document.getElementById('ep-bis').value = e.bis || '';
@@ -7395,7 +7498,7 @@ function closeModalPrivat(e) {
 }
 
 function updatePrivat() {
-  const rumpf = privatFelderLesen('ep', privatTypEdit);
+  const rumpf = privatFelderLesen('ep', privatTypEdit, privatArtEdit);
   if (!rumpf) return;
   const idx = privat.findIndex(x => x.id === editingPrivatId);
   if (idx === -1) return;
@@ -7405,7 +7508,7 @@ function updatePrivat() {
   editingPrivatId = null;
   renderPrivatList();
   kalRefreshIfActive();
-  toast('Privattermin aktualisiert');
+  toast('Sonstiger Termin aktualisiert');
 }
 
 function deletePrivat(id) {
@@ -7413,7 +7516,7 @@ function deletePrivat(id) {
   persist();
   renderPrivatList();
   kalRefreshIfActive();
-  toast('Privattermin entfernt');
+  toast('Sonstiger Termin entfernt');
 }
 
 function copyPrivat(id) {
@@ -7423,7 +7526,7 @@ function copyPrivat(id) {
   privat.push(kopie);
   persist();
   renderPrivatList();
-  toast('Privattermin kopiert — bitte Datum anpassen');
+  toast('Sonstiger Termin kopiert — bitte Datum anpassen');
   openEditPrivat(kopie.id);
 }
 
@@ -7484,6 +7587,8 @@ function renderPrivatList() {
   const el = document.getElementById('privat-list');
   if (!el) return;
   document.getElementById('p-count').textContent = privat.length;
+  refreshPrivatOrte();
+  renderAufgUmzug();
   const today = todayLocalStr();   // lokal, nicht UTC
   refreshPrivatMonthFilter();
   const monthFilter = document.getElementById('pf-month')?.value || '';
@@ -7497,7 +7602,7 @@ function renderPrivatList() {
     list.sort((a,b) => a.von.localeCompare(b.von) || (a.beginn||'').localeCompare(b.beginn||''));
   }
   if (!list.length) {
-    el.innerHTML = '<div class="empty">'+(privatFilter==='future'?'Keine zukünftigen Privattermine.':'Noch keine Privattermine erfasst.')+'</div>';
+    el.innerHTML = '<div class="empty">'+(privatFilter==='future'?'Keine zukünftigen sonstigen Termine.':'Noch keine sonstigen Termine erfasst.')+'</div>';
     return;
   }
   el.innerHTML = list.map(e => {
@@ -7522,8 +7627,11 @@ function renderPrivatList() {
       +   '<div class="appt-header" style="flex-wrap:wrap;">'
       +     '<span class="appt-title" style="font-size:0.9rem;font-weight:500;">' + esc(e.bezeichnung) + '</span>'
       +     (zeit ? '<span class="appt-ort">🕐 ' + esc(zeit) + '</span>' : '')
+      +     (e.ort ? '<span class="appt-ort">📍 ' + esc(e.ort) + '</span>' : '')
+      +     (privatIstErinnerung(e) ? '<span class="privat-art">🔔 Erinnerung</span>' : '')
       +   '</div>'
       +   '<div style="font-size:0.8rem;color:var(--text-secondary);margin-top:2px;">' + zeile2 + '</div>'
+      +   (e.notiz ? '<div class="privat-notiz">' + esc(e.notiz) + '</div>' : '')
       +   '<div style="margin-top:5px;">' + statusToggle + '</div>'
       +   '<div class="appt-actions" style="display:flex;gap:6px;margin-top:7px;">'
       +     '<button class="btn btn-edit" onclick="openEditPrivat(\'' + e.id + '\')">Bearbeiten</button>'
@@ -7535,6 +7643,150 @@ function renderPrivatList() {
   }).join('');
 }
 
+
+// ── UMZUG DER AUFGABEN (v167) ────────────────────────────────────────────────
+// Einmalige Übernahme der Aufgaben mit Datum in die sonstigen Termine, bevor der
+// Aufgabenbereich entfällt. Regel: Uhrzeit von–bis → Termin (belegt Zeit),
+// sonst → Erinnerung. Ideen, Aufgaben ohne Datum und Archiviertes können keine
+// Termine werden; sie bleiben im Speicher und lassen sich als Text auslagern.
+
+// HTML einer Notiz als schlichter Text; Listenpunkte bleiben als Zeilen erhalten.
+function aufgUmzugText(html) {
+  if (!html) return '';
+  const roh = String(html)
+    .replace(/<li[^>]*>/gi, '\n• ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|ul|ol|h[1-6])>/gi, '\n');
+  const d = document.createElement('div');
+  d.innerHTML = roh;
+  return (d.textContent || '').replace(/ /g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function aufgUmzugWdhText(t) {
+  if (t.kategorie !== 'wiederkehrend') return '';
+  const fest = { taeglich:'täglich', woechentlich:'wöchentlich', monatlich:'monatlich', quartal:'vierteljährlich' };
+  if (fest[t.wdhEinheit]) return fest[t.wdhEinheit];
+  const einh = { tag:'Tage', woche:'Wochen', monat:'Monate' }[t.wdhFreiEinheit] || 'Wochen';
+  return 'alle ' + (t.wdhN || 1) + ' ' + einh;
+}
+
+// Alles, was am Datensatz hängt und im sonstigen Termin kein eigenes Feld hat,
+// wandert in die Notiz — nichts geht stillschweigend verloren.
+function aufgUmzugNotiz(t) {
+  const teile = [];
+  const text = aufgUmzugText(t.notiz);
+  if (text) teile.push(text);
+  const subs = Array.isArray(t.unteraufgaben) ? t.unteraufgaben : [];
+  if (subs.length) teile.push(subs.map(u => (u.erledigt ? '[x] ' : '[ ] ') + (u.titel || '')).join('\n'));
+  const meta = [];
+  const proj = t.projektId ? projects.find(p => p.id === t.projektId) : null;
+  if (proj) meta.push('Auftrag: ' + proj.name);
+  const tm = t.terminId ? appointments.find(a => a.id === t.terminId) : null;
+  if (tm) meta.push('Zum Termin: ' + (tm.thema || tm.datum));
+  const wdh = aufgUmzugWdhText(t);
+  if (wdh) meta.push('Wiederholung: ' + wdh);
+  if (t.kategorie === 'monat' && t.ausfuehrungMonat) meta.push('Ausführungsmonat: ' + t.ausfuehrungMonat);
+  if (t.kategorie === 'jahr' && t.ausfuehrungJahr) meta.push('Ausführungsjahr: ' + t.ausfuehrungJahr);
+  if (t.prioritaet === 'hoch') meta.push('Priorität: hoch');
+  if (t.status === 'inArbeit') meta.push('Status: in Arbeit');
+  if (meta.length) teile.push(meta.join(' · '));
+  return teile.join('\n\n');
+}
+
+// Teilt die Aufgaben auf. Rückgabe: { termine, erinnerungen, rest } — die ersten
+// beiden enthalten Paare { aufgabe, eintrag }, rest die verbleibenden Aufgaben.
+function aufgUmzugPlan() {
+  const plan = { termine: [], erinnerungen: [], rest: [] };
+  aufgaben.forEach(t => {
+    if (t.archiviert || t.kategorie === 'idee') { plan.rest.push(t); return; }
+    let von = t.zeitraumVon || kalAufgabeDatum(t) || t.zeitraumBis || '';
+    let bis = t.zeitraumBis || von;
+    if (!von) { plan.rest.push(t); return; }
+    if (bis < von) { const x = von; von = bis; bis = x; }
+    const istTermin = !!(t.zeitVon && t.zeitBis);
+    const eintaegig = von === bis;
+    let beginn = t.zeitVon || '';
+    let ende = istTermin ? t.zeitBis : '';
+    if (eintaegig && ende && ende < beginn) ende = '';
+    const eintrag = {
+      id: uid(),
+      typ: eintaegig ? 'ein' : 'mehr',
+      art: istTermin ? 'termin' : 'erinnerung',
+      von: von, bis: bis, beginn: beginn, ende: ende,
+      bezeichnung: t.titel || 'Aufgabe',
+      ort: '',
+      notiz: aufgUmzugNotiz(t),
+      status: t.status === 'erledigt' ? 'bestaetigt' : 'vorgemerkt',
+      createdAt: new Date().toISOString(),
+      ausAufgabe: t.id
+    };
+    (istTermin ? plan.termine : plan.erinnerungen).push({ aufgabe: t, eintrag: eintrag });
+  });
+  return plan;
+}
+
+function renderAufgUmzug() {
+  const card = document.getElementById('aufg-umzug-card');
+  if (!card) return;
+  if (!aufgaben.length) { card.style.display = 'none'; return; }
+  const plan = aufgUmzugPlan();
+  const n = plan.termine.length + plan.erinnerungen.length;
+  card.style.display = '';
+  document.getElementById('aufg-umzug-text').innerHTML = n
+    ? 'Im Aufgabenbereich liegen <b>' + n + '</b> Einträge mit Datum: <b>' + plan.termine.length + '</b> mit Uhrzeit von–bis werden <b>Termine</b>, <b>'
+      + plan.erinnerungen.length + '</b> werden <b>Erinnerungen</b>. Notizen und Unteraufgaben wandern in das Notizfeld.'
+      + (plan.rest.length ? '<br><b>' + plan.rest.length + '</b> weitere (Ideen, Aufgaben ohne Datum, Archiv) können keine Termine werden und bleiben unverändert gespeichert.' : '')
+      + '<br>Vor dem Umzug lädt die App eine vollständige Sicherung herunter.'
+    : 'Alle Aufgaben mit Datum sind übernommen. <b>' + plan.rest.length + '</b> Einträge ohne Datum (Ideen, Aufgaben ohne Datum, Archiv) bleiben gespeichert und lassen sich als Textdatei auslagern.';
+  document.getElementById('aufg-umzug-btn').style.display = n ? '' : 'none';
+  document.getElementById('aufg-umzug-rest-btn').style.display = plan.rest.length ? '' : 'none';
+}
+
+function aufgUmzugStarten() {
+  const plan = aufgUmzugPlan();
+  const paare = plan.termine.concat(plan.erinnerungen);
+  if (!paare.length) { toast('Keine Aufgaben mit Datum vorhanden'); return; }
+  if (!confirm(paare.length + ' Aufgaben in die sonstigen Termine übernehmen?\n\n'
+      + plan.termine.length + ' als Termin (belegt Zeit)\n'
+      + plan.erinnerungen.length + ' als Erinnerung\n\n'
+      + 'Zuvor wird eine vollständige Sicherung heruntergeladen. Die übernommenen Aufgaben verschwinden aus dem Aufgabenbereich.')) return;
+  exportData();                                   // Sicherung des Standes davor
+  const weg = new Set(paare.map(p => p.aufgabe.id));
+  paare.forEach(p => privat.push(p.eintrag));
+  aufgaben = aufgaben.filter(t => !weg.has(t.id));
+  persist();
+  renderPrivatList();
+  renderAufgabenUeberall();
+  kalRefreshIfActive();
+  toast(paare.length + ' Aufgaben übernommen: ' + plan.termine.length + ' Termine, ' + plan.erinnerungen.length + ' Erinnerungen');
+}
+
+// Lesbare Textfassung dessen, was kein Termin werden kann.
+function aufgUmzugRestText() {
+  const rest = aufgUmzugPlan().rest;
+  const block = (titel, liste) => {
+    if (!liste.length) return '';
+    return titel.toUpperCase() + ' (' + liste.length + ')\n' + '='.repeat(40) + '\n\n' + liste.map(t => {
+      const kopf = (t.status === 'erledigt' ? '[x] ' : '[ ] ') + (t.titel || '(ohne Titel)');
+      const notiz = aufgUmzugNotiz(t);
+      return kopf + (notiz ? '\n' + notiz.split('\n').map(z => '    ' + z).join('\n') : '');
+    }).join('\n\n') + '\n\n';
+  };
+  return 'Terminverwaltung — Aufgaben ohne Datum, Ideen und Archiv\nStand: ' + todayLocalStr() + '\n\n'
+    + block('Ideen', rest.filter(t => !t.archiviert && t.kategorie === 'idee'))
+    + block('Aufgaben ohne Datum', rest.filter(t => !t.archiviert && t.kategorie !== 'idee'))
+    + block('Archiv', rest.filter(t => t.archiviert));
+}
+
+function aufgUmzugRestExport() {
+  const blob = new Blob(['﻿' + aufgUmzugRestText()], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'terminverwaltung-aufgaben-rest-' + todayLocalStr() + '.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Textdatei erstellt');
+}
 
 // ── LERNINHALTE ───────────────────────────────────────────────────────────────
 
