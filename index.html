@@ -258,7 +258,7 @@
   @media print {
     body { background: #fff !important; color: #000 !important; font-size: 11pt; }
     .app-header, .tabs, .section-header .btn, .appt-actions, .proj-actions,
-    .modal-backdrop, .toast, .filter-toggle, .stab, .aufg-actions { display: none !important; }
+    .modal-backdrop, .toast, .filter-toggle, .stab{ display: none !important; }
     .main { padding: 0; max-width: 100%; }
     .pane { display: none !important; }
     .pane.print-active { display: block !important; }
@@ -320,13 +320,11 @@
     /* Ohne diese Anweisung wirft der Browser sämtliche Flächenfarben weg —
        Status, Hotel, Privat und Übergänge wären auf dem Papier nicht mehr
        zu unterscheiden. */
-    .kal-pip, .kal-day, .kal-band-row, .kal-week, .kal-num,
+    .kal-pip, .kal-day, .kal-week, .kal-num,
     #kal-dow > *, .badge-konflikt {
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .kal-band-row { break-inside: avoid; page-break-inside: avoid; }
-    .kal-haken { cursor: default; }
   }
   .projekt-print-block { display: none; }
   .print-header {
@@ -476,8 +474,6 @@
     .kal-day { min-height:96px; padding:5px; }
     .kal-pip { font-size:0.66rem; }
     .kal-week { font-size:0.62rem; padding-top:5px; }
-    .kal-band-row { grid-template-columns:1fr; gap:4px; }
-    .kal-band-title { padding-top:0; }
     .form-grid { grid-template-columns: 1fr; }
     .app-header { padding: 0.75rem 1rem; }
     .tabs { padding: 0 1rem; }
@@ -565,81 +561,6 @@
     .stab-erledigt.active   { background:#333;    color:#999; }
     .stab-abgerechnet.active{ background:#3D2E00; color:#D4A050; }
   }
-  /* ── Aufgaben ───────────────────────────────────────────────────────────── */
-  .aufg-row { display:flex; gap:12px; align-items:flex-start; padding:0.7rem 0; border-bottom:0.5px solid var(--border); }
-  .aufg-row:last-child { border-bottom:none; }
-  .aufg-main { flex:1; min-width:0; }
-  .aufg-title { font-size:0.9rem; color:var(--text); word-break:break-word; }
-  .aufg-row.done .aufg-title { text-decoration:line-through; color:var(--text-hint); }
-  .aufg-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:5px; font-size:0.72rem; color:var(--text-hint); }
-  .aufg-due.overdue { color:var(--danger); font-weight:600; }
-  .aufg-prio { display:inline-block; width:8px; height:8px; border-radius:50%; flex:none; }
-  .aufg-prio-hoch    { background:var(--danger); }
-  .aufg-prio-normal  { background:var(--border-strong); }
-  .aufg-prio-niedrig { background:transparent; border:1px solid var(--border-strong); }
-  .aufg-kat { display:inline-flex; align-items:center; border-radius:99px; padding:2px 9px; font-size:0.68rem; letter-spacing:0.03em; border:0.5px solid transparent; }
-  .aufg-kat-tag   { background:#DCF0F7; color:#0C6B8E; }
-  .aufg-kat-woche { background:#D6EED6; color:#2A6E2A; }
-  .aufg-kat-monat { background:#FEF3DC; color:#7A4F00; }
-  .aufg-kat-jahr  { background:#EDE3F7; color:#5B3A80; }
-  .aufg-kat-idee  { background:transparent; color:var(--text-hint); border:0.5px dashed var(--border-strong); font-style:italic; }
-  @media (prefers-color-scheme: dark) {
-    .aufg-kat-tag   { background:#0C3D4F; color:#5DC4E8; }
-    .aufg-kat-woche { background:#1A3D1A; color:#7FCF7F; }
-    .aufg-kat-monat { background:#3D2E00; color:#D4A050; }
-    .aufg-kat-jahr  { background:#2E2140; color:#B08FD0; }
-  }
-  .aufg-termin { display:inline-flex; align-items:center; gap:4px; background:var(--bg); border:0.5px solid var(--border-strong); border-radius:99px; padding:2px 9px; color:var(--text-secondary); }
-  .aufg-termin.missing { color:var(--danger); border-color:var(--danger-border); }
-  .aufg-note { margin-top:6px; font-size:0.8rem; color:var(--text-secondary); }
-  .aufg-note p { margin:0 0 3px; }
-  .aufg-note ul, .aufg-note ol { margin:0 0 3px; padding-left:1.2rem; }
-  .aufg-actions { display:flex; gap:6px; flex:none; }
-  /* Unteraufgaben: eine schlichte Checkliste unter der Aufgabe. */
-  .sub-wrap { margin-top:7px; }
-  .sub-progress {
-    display:inline-flex; align-items:center; gap:5px;
-    font-size:0.72rem; color:var(--text-secondary);
-    margin-bottom:4px;
-  }
-  .sub-progress-bar { width:60px; height:5px; border-radius:3px; background:var(--border); overflow:hidden; }
-  .sub-progress-bar > span { display:block; height:100%; background:#4A8A4A; }
-  .sub-list { display:flex; flex-direction:column; gap:2px; }
-  .sub-item { display:flex; align-items:center; gap:6px; font-size:0.82rem; }
-  .sub-check { cursor:pointer; flex:none; width:16px; height:16px; }
-  .sub-text { flex:1; min-width:0; color:var(--text); word-break:break-word; }
-  .sub-item.done .sub-text { text-decoration:line-through; color:var(--text-hint); }
-  .sub-del {
-    flex:none; border:none; background:none; cursor:pointer;
-    color:var(--text-hint); font-size:0.9rem; line-height:1; padding:2px 4px; border-radius:var(--radius-sm);
-  }
-  .sub-del:hover { color:var(--danger); background:var(--danger-bg); }
-  .sub-add-row { display:flex; gap:6px; margin-top:5px; }
-  .sub-add-input {
-    flex:1; min-width:0; font-family:inherit; font-size:0.8rem;
-    padding:4px 8px; border:0.5px solid var(--border-strong);
-    border-radius:var(--radius-sm); background:var(--bg); color:var(--text);
-  }
-  .sub-add-btn { flex:none; font-size:0.78rem; padding:3px 10px; }
-  .sub-chip {
-    display:inline-flex; align-items:center; gap:4px;
-    font-size:0.72rem; color:var(--text-secondary);
-    border:0.5px solid var(--border); border-radius:999px; padding:1px 8px;
-  }
-  .la-row-wrap { border-bottom:0.5px solid var(--border); }
-  .la-row-wrap:last-child { border-bottom:none; }
-  .la-row-wrap .la-row { border-bottom:none; }
-  .la-subs { padding:0 12px 9px 34px; }
-  .la-copy { margin-left:auto; flex:none; font-size:0.72rem; padding:2px 9px; }
-  .aufg-group { font-size:0.68rem; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-hint); padding:0.9rem 0 0.4rem; border-bottom:0.5px solid var(--border); }
-  .astab-offen.active    { background:#DCF0F7; color:#0C6B8E; font-weight:600; }
-  .astab-inArbeit.active { background:#FEF3DC; color:#7A4F00; font-weight:600; }
-  .astab-erledigt.active { background:#D6EED6; color:#2A6E2A; font-weight:600; }
-  @media (prefers-color-scheme: dark) {
-    .astab-offen.active    { background:#0C3D4F; color:#5DC4E8; }
-    .astab-inArbeit.active { background:#3D2E00; color:#D4A050; }
-    .astab-erledigt.active { background:#1A3D1A; color:#7FCF7F; }
-  }
   /* Venue tags in project form */
   .venue-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-height: 28px; }
   .venue-tag {
@@ -687,42 +608,6 @@
     transform: translateX(-50%);
     width: min(1640px, calc(100vw - 4rem));
   }
-  /* Übersichtsband über dem Kalendergitter: Jahres-, Monats- und Wochenaufgaben */
-  .kal-band { display:flex; flex-direction:column; gap:5px; margin-bottom:12px; }
-  .kal-band-row {
-    display:grid; grid-template-columns:118px 1fr; gap:8px; align-items:start;
-    background:var(--surface); border:0.5px solid var(--border);
-    border-radius:var(--radius-sm); padding:7px 9px;
-  }
-  .kal-band-title {
-    font-size:0.68rem; letter-spacing:.06em; text-transform:uppercase;
-    color:var(--text-hint); padding-top:3px;
-  }
-  .kal-band-items { display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
-  .kal-band-kw {
-    font-size:0.66rem; color:var(--text-hint); font-variant-numeric:tabular-nums;
-    padding:2px 6px 2px 0; border-left:2px solid var(--border-strong); padding-left:7px;
-    align-self:stretch; display:flex; align-items:center;
-  }
-  .kal-band-kw:first-child { border-left:none; padding-left:0; }
-  .kal-band-leer { font-size:0.72rem; color:var(--text-hint); font-style:italic; }
-  .kal-fuss { margin-top:12px; margin-bottom:0; }
-  .kal-fuss .kal-band-row { background:transparent; border-style:dashed; }
-  .la-row {
-    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-    padding:9px 12px; border-bottom:0.5px solid var(--border); cursor:pointer;
-  }
-  .la-row:last-child { border-bottom:none; }
-  .la-row:hover { background:var(--bg); }
-  .la-row:focus-visible { outline:2px solid var(--text); outline-offset:-2px; }
-  .la-row.done .la-titel { text-decoration:line-through; opacity:0.6; }
-  .la-haken { font-size:0.9rem; }
-  .la-titel { font-size:0.86rem; font-weight:500; flex:1 1 220px; }
-  .la-zeitraum { font-size:0.76rem; color:var(--text-secondary); font-variant-numeric:tabular-nums; }
-  .la-manuell { margin-left:4px; color:var(--text-hint); }
-  .la-prio { font-size:0.7rem; color:#9A3412; font-weight:600; }
-  @media (prefers-color-scheme:dark) { .la-prio { color:#F0A882; } }
-  .zr-hinweis { font-size:0.7rem; color:var(--text-hint); margin-top:-4px; }
   /* ICS-Vorschau */
   .ics-kopf { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
   .ics-tabelle { max-height:52vh; overflow-y:auto; border:0.5px solid var(--border); border-radius:var(--radius-sm); }
@@ -744,42 +629,6 @@
     border:0.5px solid var(--border); border-radius:3px; padding:1px 5px; font-weight:normal; }
   .ics-hinweis.ics-warn { background:#FAECE7; color:#712B13; border-color:#E8A08A; }
   @media (prefers-color-scheme:dark) { .ics-hinweis.ics-warn { background:#4A1B0B; color:#F5C4B3; border-color:#8A3A1C; } }
-  /* Ideen: das Inhaltsfeld darf wachsen, ab einer Höhe wird gescrollt. */
-  .rt-editor.rt-gross { min-height:150px; max-height:420px; overflow-y:auto; resize:vertical; }
-  .idee-row { display:flex; gap:10px; padding:11px 12px; border-bottom:0.5px solid var(--border); }
-  .idee-row:last-child { border-bottom:none; }
-  .idee-row.done .idee-titel { text-decoration:line-through; opacity:0.6; }
-  .idee-row.done .idee-inhalt { opacity:0.5; }
-  .idee-haken {
-    background:none; border:none; cursor:pointer; font-size:1rem; line-height:1.2;
-    color:var(--text); padding:0 2px; border-radius:3px;
-  }
-  .idee-haken:hover { background:var(--bg); }
-  .idee-haken:focus-visible { outline:2px solid var(--text); outline-offset:1px; }
-  .idee-body { flex:1; min-width:0; }
-  .idee-titel { font-size:0.88rem; font-weight:500; }
-  .idee-inhalt { font-size:0.8rem; color:var(--text-secondary); margin-top:4px; }
-  .idee-inhalt ul, .idee-inhalt ol { margin:4px 0; padding-left:22px; }
-  .aufg-kat-ohne { background:var(--bg); color:var(--text-secondary); }
-  @media (prefers-color-scheme: dark) { .aufg-kat-ohne { background:#2E2E2B; color:#B5B5AE; } }
-  .kal-bpip {
-    font-size:0.74rem; border-radius:4px; padding:2px 8px; line-height:1.45;
-    cursor:pointer; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis;
-  }
-  .kal-bpip:hover { filter:brightness(0.94); }
-  .kal-bpip:focus-visible { outline:2px solid var(--text); outline-offset:1px; }
-  .kal-bpip.done { text-decoration:line-through; opacity:0.5; }
-  .kal-bpip-datum { font-variant-numeric:tabular-nums; opacity:0.75; margin-left:4px; }
-  /* Das Kästchen ist inline-block: so erbt es den Durchstrich erledigter
-     Aufgaben nicht und bleibt auch dann gut lesbar. */
-  .kal-haken { display:inline-block; }
-  .kal-haken-klick {
-    cursor:pointer; border-radius:3px; padding:0 2px; margin-left:-2px;
-  }
-  .kal-haken-klick:hover { background:var(--surface); box-shadow:0 0 0 0.5px var(--border-strong); }
-  .kal-haken-klick:focus-visible { outline:2px solid var(--text); outline-offset:1px; }
-  @media print { .kal-haken-klick { cursor:default; } }
-  @media (prefers-color-scheme: dark) { .kal-bpip:hover { filter:brightness(1.25); } }
   .kal-week {
     display:flex; align-items:flex-start; justify-content:center;
     padding-top:8px; font-size:0.72rem; font-variant-numeric:tabular-nums;
@@ -929,33 +778,24 @@
     .kwo { grid-template-columns:minmax(0,1fr); }
     .kwo-tag { min-height:0; }
   }
+  /* Fach-Feld (v176): Hinweis, ob ein Stoffplan zum eingetragenen Fach gehört */
+  .fach-hinweis { font-size:0.72rem; margin-top:4px; min-height:1em; color:var(--text-hint); }
+  .fach-hinweis.ok { color:#2A6E2A; }
+  .fach-hinweis.fehlt { color:#8A6410; }
+  @media (prefers-color-scheme: dark) { .fach-hinweis.ok { color:#7FCF7F; } .fach-hinweis.fehlt { color:#E0B96A; } }
+  /* Vor- und Folgetermin im Bearbeiten-Dialog (v179) */
+  .et-nav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; padding-top:12px; border-top:0.5px solid var(--border); }
+  .et-nav .btn { font-size:0.75rem; padding:5px 12px; }
+  .et-nav-text { font-size:0.7rem; color:var(--text-hint); text-align:center; }
+  /* Warnung bei doppeltem Fach (v183) */
+  .sp-doppelt { border:0.5px solid #E8C97A; border-left:3px solid #C98A1E; background:#FEF3DC; color:#5A4413; border-radius:6px; padding:10px 14px; margin-bottom:12px; font-size:0.82rem; line-height:1.5; }
+  @media (prefers-color-scheme: dark) { .sp-doppelt { background:#3A2E12; color:#E8D4A0; border-color:#6B541E; border-left-color:#C98A1E; } }
   .ktag-leer { border:1px dashed var(--border-strong); border-radius:6px; padding:18px; text-align:center; font-size:0.85rem; color:var(--text-hint); }
   .kal-verf-stand strong { color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
   /* Tabellarische Verfügbarkeit (Bereich Ausgabe) */
   .verf-stand { margin:0.2rem 0 1rem; font-size:0.82rem; color:var(--text-secondary); }
   .verf-stand strong { color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
   .verf-tab-legende { margin:0.2rem 0 1.1rem; }
-  .wdh-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .wdh-frei { display:none; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-secondary); }
-  .wdh-frei.on { display:inline-flex; }
-  .wdh-modus-lbl { font-weight:normal; font-size:0.8rem; color:var(--text-secondary); display:inline-flex; align-items:center; gap:6px; }
-  .sicht-controls { display:inline-flex; gap:10px; flex-wrap:wrap; align-items:center; }
-  .sicht-cb { font-size:0.75rem; color:var(--text-secondary); display:inline-flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap; }
-  .sicht-cb input { cursor:pointer; }
-  .aufg-row.verborgen, .la-row-wrap.verborgen, .idee-row.verborgen { opacity:0.55; }
-  .verborgen-marke { font-size:0.7rem; color:var(--text-hint); border:0.5px dashed var(--border-strong); border-radius:999px; padding:0 7px; }
-  .archiv-row { display:flex; gap:12px; align-items:center; padding:0.7rem 0; border-bottom:0.5px solid var(--border); }
-  .archiv-row:last-child { border-bottom:none; }
-  .archiv-body { flex:1; min-width:0; }
-  .archiv-titel { font-size:0.9rem; color:var(--text); }
-  .archiv-meta { font-size:0.72rem; color:var(--text-hint); margin-top:2px; }
-  .archiv-actions { display:flex; gap:6px; flex:none; }
-  .idee-griff { cursor:grab; color:var(--text-hint); font-size:1rem; line-height:1; padding:0 4px; user-select:none; flex:none; align-self:center; }
-  .idee-griff:active { cursor:grabbing; }
-  .idee-pfeile { display:inline-flex; flex-direction:column; gap:1px; flex:none; align-self:center; }
-  .idee-pfeil { border:none; background:none; cursor:pointer; color:var(--text-secondary); font-size:0.6rem; line-height:1; padding:1px 3px; border-radius:3px; }
-  .idee-pfeil:hover { background:var(--bg); color:var(--text); }
-  .idee-row.idee-dragover, .la-row-wrap.idee-dragover { outline:2px dashed var(--border-strong); outline-offset:-2px; }
   .spi-fehler { font-size:0.8rem; color:var(--danger); background:var(--danger-bg); border:0.5px solid var(--danger-border); border-radius:var(--radius-sm); padding:7px 10px; }
   .spi-hint { font-size:0.78rem; color:var(--text-hint); font-style:italic; }
   .spi-stats { font-size:0.78rem; color:var(--text-secondary); margin-bottom:6px; }
@@ -993,8 +833,6 @@
   .abd-mark { flex:none; width:18px; text-align:center; }
   .abd-yes { color:#2A6E2A; } .abd-no { color:var(--text-hint); }
   .abd-k { font-size:0.72rem; color:var(--text-hint); margin:8px 0 2px; font-weight:600; }
-  .aufg-wdh { font-size:0.72rem; color:#5B2D8E; background:#EEE5F8; border-radius:999px; padding:1px 8px; white-space:nowrap; }
-  @media (prefers-color-scheme:dark){ .aufg-wdh { color:#C9A9E9; background:#3A2456; } }
   .verf-monat { font-size:0.9rem; font-weight:600; color:var(--text); margin:1.1rem 0 0.5rem; }
   .verf-tab { width:100%; border-collapse:collapse; font-size:0.85rem; }
   .verf-tab th {
@@ -1046,33 +884,6 @@
   .kal-pip-privat.erinnerung { background:transparent; border:0.5px dashed #E09040; border-left:3px dashed #E09040; }
   .privat-art { display:inline-flex; align-items:center; border-radius:99px; padding:2px 9px; font-size:0.68rem; border:0.5px dashed var(--border-strong); color:var(--text-secondary); }
   .privat-notiz { font-size:0.8rem; color:var(--text-secondary); margin-top:5px; white-space:pre-wrap; word-break:break-word; }
-  .kal-pip-aufgabe    { background:transparent; color:var(--text-secondary); border:0.5px dashed var(--border-strong); }
-  .kal-pip-aufgabe.tagesaufgabe { color:var(--text); font-weight:600; border:0.5px solid var(--border-strong); border-left:3px solid var(--text); }
-  .kal-pip-aufgabe.done { text-decoration:line-through; opacity:0.5; font-weight:normal; }
-  .kal-pip-aufgabe.amfaellig { color:var(--text); border:0.5px solid #9B6DC5; border-left:3px solid #9B6DC5; font-weight:500; }
-  .kal-pip-aufgabe.wiederkehrend { border-color:#5B8A2A; border-left-color:#5B8A2A; }
-  .kal-pip-marke {
-    display:inline-block; min-width:14px; text-align:center;
-    font-size:0.6rem; font-weight:700; line-height:1.3;
-    color:#5B2D8E; background:#EEE5F8; border-radius:3px; padding:0 2px; margin:0 2px;
-  }
-  .kal-pip-zeit { font-variant-numeric:tabular-nums; font-weight:600; opacity:0.85; flex:none; }
-  /* Aufgaben-Pips tragen rechts einen Kopier-Knopf — dafür werden sie zum
-     Flex-Container, der Titel schrumpft mit Ellipse, der Knopf bleibt rechts. */
-  .kal-pip-aufgabe { display:flex; align-items:center; gap:2px; }
-  .kal-pip-aufgabe .kal-pip-titel { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
-  .kal-bpip { display:inline-flex; align-items:center; gap:2px; }
-  .kal-bpip .kal-pip-titel { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
-  /* Kopier-Knopf am Aufgaben-Pip: unauffällig, erscheint beim Überfahren. */
-  .kal-pip-copy {
-    margin-left:auto; padding:0 2px 0 4px; cursor:pointer;
-    color:var(--text-hint); font-size:0.72rem; line-height:1;
-    opacity:0; transition:opacity 0.1s; flex:none;
-  }
-  .kal-pip-aufgabe:hover .kal-pip-copy, .kal-pip-aufgabe:focus-within .kal-pip-copy,
-  .kal-bpip:hover .kal-pip-copy, .kal-bpip:focus-within .kal-pip-copy { opacity:1; }
-  .kal-pip-copy:hover { color:var(--text); }
-  @media print { .kal-pip-copy { display:none !important; } }
   @media (prefers-color-scheme:dark) {
     .kal-day.kal-today .kal-num { background:#0C447C; color:#B5D4F4; }
     .kal-verf-frei   { background:#1E4620; color:#A6D6A8; }
@@ -1087,7 +898,6 @@
     .kal-pip-privat     { background:#4A2600; color:#F0B573; border-left: 3px solid #E09040; }
     .kal-pip-uebergang  { background:#12333D; color:#8FC6D8; border-left: 3px solid #5E93A6; }
     .kal-pip-uebergang.eng { background:#4A1B0B; color:#F5C4B3; border-left:3px solid #C0562F; }
-    .kal-pip-aufgabe.tagesaufgabe { border-left-color:var(--text); }
   }
   /* „+n weitere" klappt die Zelle auf; die Zelle wächst dann über ihre
      Mindesthöhe hinaus und zeigt alles. */
@@ -1476,11 +1286,13 @@
       <div class="form-grid">
         <div class="field">
           <label>Thema * <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(max. 20 Zeichen)</span></label>
-          <input type="text" id="t-thema" maxlength="20" placeholder="z. B. Grundlagen IT">
+          <input type="text" id="t-thema" maxlength="20" placeholder="z. B. Preisbildung">
         </div>
         <div class="field form-full" style="grid-column:2/3;">
-          <label>Fach <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(max. 80 Zeichen)</span></label>
-          <input type="text" id="t-fach" maxlength="80" placeholder="z. B. Einführung in die Netzwerktechnik für Anfänger">
+          <label>Fach <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(Schlüssel zum Stoffplan)</span></label>
+          <input type="text" id="t-fach" maxlength="80" list="fach-liste" autocomplete="off" placeholder="aus der Liste wählen, z. B. VWL" oninput="fachHinweis('t')">
+          <datalist id="fach-liste"></datalist>
+          <div class="fach-hinweis" id="t-fach-hinweis"></div>
         </div>
         <div class="field">
           <label>Datum *</label>
@@ -1982,9 +1794,27 @@
       <div id="spi-vorschau" style="margin-top:12px;"></div>
     </div>
 
+    <div class="card">
+      <div class="card-title">Fach in Terminen umstellen</div>
+      <p style="font-size:0.8rem;color:var(--text-secondary);margin:0 0 10px;line-height:1.5;">
+        Gibt allen Terminen eines Auftrags, die bisher ein bestimmtes Fach tragen, ein neues — etwa aus „VWL" wird „VWL-TBW".
+        So finden die Termine den Rahmenplan mit genau diesem Fach.
+      </p>
+      <div class="form-grid">
+        <div class="field"><label>Auftrag *</label><select id="fu-projekt" onchange="fuAktualisieren()"></select></div>
+        <div class="field"><label>Bisheriges Fach *</label><select id="fu-alt" onchange="fuAktualisieren(true)"></select></div>
+        <div class="field form-full" style="grid-column:1/-1;"><label>Neues Fach *</label><input type="text" id="fu-neu" maxlength="80" list="fach-liste" autocomplete="off" placeholder="aus der Liste wählen, z. B. VWL-TBW" oninput="fuAktualisieren(true)"></div>
+      </div>
+      <div id="fu-info" class="fach-hinweis" style="margin-top:8px;"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="fu-btn" onclick="fachUmstellen()">Termine umstellen</button>
+      </div>
+    </div>
+
     <div class="section-header">
       <span class="section-label">Alle Rahmenpläne <span class="count" id="sp-count">0</span></span>
     </div>
+    <div id="sp-doppelt" class="sp-doppelt" style="display:none;"></div>
     <div id="sp-list"><div class="card"><div class="empty">Noch keine Rahmenpläne angelegt.</div></div></div>
   </div>
 
@@ -2408,6 +2238,18 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="modal-wechsel" style="z-index:600;">
+  <div class="modal" style="max-width:420px;height:auto;" onclick="event.stopPropagation()">
+    <div class="modal-title">Ungespeicherte Änderungen</div>
+    <div style="font-size:0.88rem;line-height:1.5;color:var(--text);">Du hast an diesem Termin etwas geändert: <strong id="wechsel-was"></strong>. Was soll vor dem <span id="wechsel-wort">Wechsel</span> damit geschehen?</div>
+    <div class="form-actions" style="flex-wrap:wrap;">
+      <button class="btn" onclick="wechselAntwort('bleiben')">Hierbleiben</button>
+      <button class="btn btn-danger" id="wechsel-btn-verwerfen" onclick="wechselAntwort('verwerfen')">Verwerfen und wechseln</button>
+      <button class="btn btn-primary" id="wechsel-btn-speichern" onclick="wechselAntwort('speichern')">Speichern und wechseln</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="modal-teilen" onclick="closeTerminTeilen(event)">
   <div class="modal" onclick="event.stopPropagation()">
     <div class="modal-title">Termin teilen</div>
@@ -2625,7 +2467,7 @@
     <div class="konflikt-warn" id="et-konflikt" style="display:none;"></div>
     <div class="form-grid">
       <div class="field"><label>Thema * <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(max. 20 Zeichen)</span></label><input type="text" id="et-thema" maxlength="20"></div>
-      <div class="field"><label>Fach <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(max. 80 Zeichen)</span></label><input type="text" id="et-fach" maxlength="80"></div>
+      <div class="field"><label>Fach <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(Schlüssel zum Stoffplan)</span></label><input type="text" id="et-fach" maxlength="80" list="fach-liste" autocomplete="off" oninput="fachHinweis('et')"><div class="fach-hinweis" id="et-fach-hinweis"></div></div>
       <div class="field"><label>Datum *</label><input type="date" id="et-datum" onchange="pruefeTerminKonflikte()"></div>
       <div class="field"><label>Veranstaltungsort</label><select id="et-ort"><option value="">— Ort auswählen —</option></select></div>
       <div class="field"><label>Beginn</label><input type="time" id="et-beginn" onchange="pruefeTerminKonflikte()"></div>
@@ -2695,9 +2537,14 @@
         </div>
       </div>
     </div>
+    <div class="et-nav">
+      <button class="btn" id="et-nav-vor" onclick="terminSpringe(-1)">‹ Vortermin</button>
+      <span class="et-nav-text">gleicher Auftrag, gleiches Fach</span>
+      <button class="btn" id="et-nav-nach" onclick="terminSpringe(1)">Folgetermin ›</button>
+    </div>
     <div class="form-actions">
       <button class="btn btn-copy" onclick="copyTermin(editingTerminId)" title="Diesen Termin duplizieren">Kopieren</button>
-      <button class="btn" onclick="terminTeilenAusModal()" title="Speichert die Änderungen und teilt den Termin in zwei Teile — z. B. für zwei Fächer an einem Tag">Teilen</button>
+      <button class="btn" onclick="terminTeilenAusModal()" title="Teilt den Termin in zwei Teile — z. B. für zwei Fächer an einem Tag">Teilen</button>
       <button class="btn" onclick="closeModalTermin()">Abbrechen</button>
       <button class="btn btn-primary" onclick="updateTermin()">Änderungen speichern</button>
     </div>
@@ -3958,6 +3805,7 @@ function saveTermin() {
   kalRefreshIfActive();
   document.getElementById('t-thema').value='';
   document.getElementById('t-fach').value='';
+  fachHinweis('t');
   document.getElementById('t-datum').value='';
   document.getElementById('t-beginn').value='';
   document.getElementById('t-ende').value='';
@@ -4116,6 +3964,219 @@ function saveSchnell() {
   toast((unterricht ? 'Unterrichtstermin' : erinnerung ? 'Erinnerung' : 'Termin') + ' gespeichert: ' + formatDate(datum).short);
 }
 
+// ── FACH-AUSWAHL (v176) ──────────────────────────────────────────────────────
+// Das Fach ist der Schlüssel zum Stoffplan. Die Vorschlagsliste bietet die
+// Fächer der Stoffpläne und der vorhandenen Termine an; freie Eingabe bleibt
+// möglich, aber ein Hinweis sagt sofort, ob ein Stoffplan dazu passt.
+function refreshFachListe() {
+  const dl = document.getElementById('fach-liste');
+  if (dl) dl.innerHTML = ttFaecher().map(x => '<option value="' + esc(x) + '">').join('');
+}
+function fachHinweis(pfx) {
+  const inp = document.getElementById(pfx + '-fach'), el = document.getElementById(pfx + '-fach-hinweis');
+  if (!inp || !el) return;
+  const fach = inp.value.trim();
+  el.className = 'fach-hinweis';
+  if (!fach) { el.textContent = ''; return; }
+  const sp = stoffplaene.find(x => (x.fach || '').toLowerCase() === fach.toLowerCase());
+  if (sp) { el.className += ' ok'; el.textContent = '✓ Stoffplan: ' + (sp.name || sp.fach); }
+  else if (stoffplaene.length) { el.className += ' fehlt'; el.textContent = 'Kein Stoffplan mit diesem Fach — bitte Schreibweise prüfen oder aus der Liste wählen.'; }
+  else { el.textContent = ''; }
+}
+
+// ── VOR- UND FOLGETERMIN (v179) ──────────────────────────────────────────────
+// Im Bearbeiten-Dialog führt ein Knopf zum zuvor gelaufenen Termin desselben
+// Auftrags und desselben Fachs — etwa um nachzusehen, was zuletzt behandelt
+// wurde — und ein zweiter wieder nach vorn.
+function terminNachbar(a, richtung) {
+  if (!a || !a.projektId) return null;
+  const fach = (a.fach || '').trim().toLowerCase();
+  const reihe = appointments
+    .filter(t => t.id !== a.id && t.projektId === a.projektId && (t.fach || '').trim().toLowerCase() === fach)
+    .sort(cmpTermin);
+  if (richtung < 0) { const davor = reihe.filter(t => cmpTermin(t, a) < 0); return davor.length ? davor[davor.length - 1] : null; }
+  return reihe.find(t => cmpTermin(t, a) > 0) || null;
+}
+function etNavAktualisieren() {
+  const a = appointments.find(x => x.id === editingTerminId);
+  [['et-nav-vor', -1, 'Vortermin'], ['et-nav-nach', 1, 'Folgetermin']].forEach(x => {
+    const btn = document.getElementById(x[0]); if (!btn) return;
+    const n = terminNachbar(a, x[1]);
+    btn.disabled = !n;
+    btn.style.opacity = n ? '' : '0.4';
+    btn.title = n ? (x[2] + ': ' + formatDate(n.datum).dow + ', ' + formatDate(n.datum).short + (n.beginn ? ', ' + n.beginn : '') + ' · ' + (n.thema || ''))
+      : (a && !a.projektId ? 'Ohne Auftrag gibt es keinen ' + x[2] : 'Kein ' + x[2] + ' mit demselben Auftrag und Fach');
+  });
+}
+// Stand der Eingaben im Bearbeiten-Dialog als Vergleichswert. Beim Öffnen
+// festgehalten; weicht der aktuelle Stand ab, wurde etwas geändert.
+let etAnfang = null;
+const ET_FELDER = [['et-thema','Thema'],['et-fach','Fach'],['et-datum','Datum'],['et-beginn','Beginn'],['et-ende','Ende'],['et-ue','UE'],
+  ['et-ort','Ort'],['et-kunde','Kunde'],['et-projekt','Auftrag'],['et-kommentar','Kommentar'],['et-status','Status']];
+function etZustand() {
+  const z = {};
+  ET_FELDER.forEach(f => { const el = document.getElementById(f[0]); z[f[1]] = el ? String(el.value).trim() : ''; });
+  ['et-inhalt-geplant','et-inhalt-realisiert'].forEach((id, i) => {
+    const ed = document.getElementById(id); z[i ? 'Inhalt realisiert' : 'Inhalt geplant'] = ed ? rtValue(ed) : '';
+  });
+  z['Stoffplan-Themen'] = etStoffWork.map(x => spThemaKey(x.planId, x.themaId)).join(',');
+  return z;
+}
+// Namen der geänderten Felder — leer, wenn nichts geändert wurde.
+function etGeaendert() {
+  if (!etAnfang) return [];
+  const jetzt = etZustand();
+  return Object.keys(jetzt).filter(k => jetzt[k] !== etAnfang[k]);
+}
+
+// Rückfrage vor einer Aktion, die den Bearbeiten-Dialog verlässt (Wechsel zum
+// Vor-/Folgetermin seit v180, Teilen seit v181). Ohne Änderungen läuft die
+// Aktion sofort; sonst fragt ein kleiner Dialog, ob gespeichert, verworfen oder
+// geblieben werden soll. `danach(id)` erhält die Kennung des bearbeiteten Termins.
+let wechselDanach = null;
+function etFrageVorAktion(wort, verb, danach) {
+  const id = editingTerminId;
+  if (!id) return;
+  const geaendert = etGeaendert();
+  if (!geaendert.length) { danach(id); return; }
+  wechselDanach = danach;
+  document.getElementById('wechsel-was').textContent = geaendert.join(', ');
+  document.getElementById('wechsel-wort').textContent = wort;
+  document.getElementById('wechsel-btn-verwerfen').textContent = 'Verwerfen und ' + verb;
+  document.getElementById('wechsel-btn-speichern').textContent = 'Speichern und ' + verb;
+  document.getElementById('modal-wechsel').classList.add('open');
+}
+function wechselAntwort(antwort) {
+  document.getElementById('modal-wechsel').classList.remove('open');
+  const id = editingTerminId, danach = wechselDanach;
+  wechselDanach = null;
+  if (!id || !danach || antwort === 'bleiben') return;
+  if (antwort === 'speichern') {
+    // Scheitert das Speichern an einer Prüfung, bleibt der Dialog beim Termin.
+    updateTermin();
+    if (editingTerminId) return;
+  }
+  danach(id);
+}
+
+// Wechselt zum Vor- oder Folgetermin.
+function terminSpringe(richtung) {
+  etFrageVorAktion('Wechsel', 'wechseln', id => {
+    const n = terminNachbar(appointments.find(x => x.id === id), richtung);
+    if (n) openEditTermin(n.id);
+    else if (!editingTerminId) openEditTermin(id);   // nach dem Speichern ohne Nachbarn: zurück zum Termin
+  });
+}
+
+// ── FACH IN TERMINEN UMSTELLEN (v182) ────────────────────────────────────────
+// Das Fach verbindet Termin und Rahmenplan. Heißen Pläne künftig „Fach-Kurs"
+// (etwa „VWL-TBW"), müssen die Termine des jeweiligen Auftrags nachziehen —
+// hier in einem Schritt statt Termin für Termin.
+const FU_ALLE = '__alle__', FU_OHNE = '__ohne__', FU_LEER = '__leer__';
+
+function fuTermine(projektWahl, altWahl) {
+  return appointments.filter(a => {
+    if (projektWahl === FU_OHNE ? !!a.projektId : (projektWahl !== FU_ALLE && a.projektId !== projektWahl)) return false;
+    const f = (a.fach || '').trim();
+    return altWahl === FU_LEER ? !f : f.toLowerCase() === String(altWahl || '').toLowerCase();
+  });
+}
+
+// Füllt die Auswahlfelder und zeigt, was die Umstellung bewirken würde.
+// nurInfo = true lässt die Auswahllisten unangetastet (für Eingaben im Feld).
+function fuAktualisieren(nurInfo) {
+  const g = id => document.getElementById(id);
+  const selP = g('fu-projekt'), selA = g('fu-alt'), info = g('fu-info');
+  if (!selP || !selA) return;
+  if (!nurInfo) {
+    const curP = selP.value;
+    selP.innerHTML = '<option value="">— Auftrag wählen —</option>'
+      + [...projects].sort((a, b) => a.name.localeCompare(b.name, 'de')).map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('')
+      + '<option value="' + FU_OHNE + '">— Termine ohne Auftrag —</option><option value="' + FU_ALLE + '">— alle Aufträge —</option>';
+    if (curP && [...selP.options].some(o => o.value === curP)) selP.value = curP;
+    // Bisherige Fächer des gewählten Auftrags, mit Anzahl der Termine
+    const curA = selA.value;
+    const zaehl = new Map();
+    appointments.forEach(a => {
+      if (!selP.value) return;
+      if (selP.value === FU_OHNE ? !!a.projektId : (selP.value !== FU_ALLE && a.projektId !== selP.value)) return;
+      const f = (a.fach || '').trim(); const k = f ? f.toLowerCase() : FU_LEER;
+      if (!zaehl.has(k)) zaehl.set(k, { text: f, n: 0 });
+      zaehl.get(k).n++;
+    });
+    const eintraege = [...zaehl.entries()].sort((x, y) => x[1].text.localeCompare(y[1].text, 'de'));
+    selA.innerHTML = '<option value="">' + (selP.value ? '— Fach wählen —' : '— erst Auftrag wählen —') + '</option>'
+      + eintraege.map(e => '<option value="' + esc(e[0] === FU_LEER ? FU_LEER : e[1].text) + '">' + esc(e[0] === FU_LEER ? '(ohne Fach)' : e[1].text) + ' · ' + e[1].n + (e[1].n === 1 ? ' Termin' : ' Termine') + '</option>').join('');
+    if (curA && [...selA.options].some(o => o.value === curA)) selA.value = curA;
+  }
+  const neu = g('fu-neu').value.trim();
+  info.className = 'fach-hinweis';
+  if (!selP.value || !selA.value) { info.textContent = ''; return; }
+  const n = fuTermine(selP.value, selA.value).length;
+  if (!neu) { info.textContent = n + (n === 1 ? ' Termin' : ' Termine') + ' betroffen. Bitte das neue Fach angeben.'; return; }
+  const sp = stoffplaene.find(x => (x.fach || '').toLowerCase() === neu.toLowerCase());
+  info.className += sp ? ' ok' : ' fehlt';
+  info.textContent = n + (n === 1 ? ' Termin bekommt' : ' Termine bekommen') + ' das Fach „' + neu + '". '
+    + (sp ? '✓ Dazu gehört der Rahmenplan „' + (sp.name || sp.fach) + '".' : 'Achtung: Zu diesem Fach gibt es keinen Rahmenplan.');
+}
+
+function fachUmstellen() {
+  const g = id => document.getElementById(id);
+  const pw = g('fu-projekt').value, aw = g('fu-alt').value, neu = g('fu-neu').value.trim();
+  if (!pw) { alert('Bitte einen Auftrag wählen.'); return; }
+  if (!aw) { alert('Bitte das bisherige Fach wählen.'); return; }
+  if (!neu) { alert('Bitte das neue Fach angeben.'); return; }
+  const liste = fuTermine(pw, aw);
+  if (!liste.length) { toast('Keine Termine betroffen'); return; }
+  if (aw !== FU_LEER && aw.toLowerCase() === neu.toLowerCase() && liste.every(a => (a.fach || '').trim() === neu)) { toast('Das Fach heißt bereits so'); return; }
+  const wo = pw === FU_ALLE ? 'in allen Aufträgen' : pw === FU_OHNE ? 'ohne Auftrag' : 'im Auftrag „' + ((projects.find(p => p.id === pw) || {}).name || '') + '"';
+  if (!confirm(liste.length + (liste.length === 1 ? ' Termin ' : ' Termine ') + wo + ' von „' + (aw === FU_LEER ? '(ohne Fach)' : aw) + '" auf „' + neu + '" umstellen?')) return;
+  const jetzt = new Date().toISOString();
+  liste.forEach(a => { a.fach = neu; a.updatedAt = jetzt; });
+  persist();
+  g('fu-neu').value = '';
+  refreshFachListe();
+  fuAktualisieren();
+  renderTerminPreview();
+  refreshInhalteFilters();
+  kalRefreshIfActive();
+  toast(liste.length + (liste.length === 1 ? ' Termin' : ' Termine') + ' auf „' + neu + '" umgestellt');
+}
+
+// ── DOPPELTES FACH (v183) ────────────────────────────────────────────────────
+// Ein Termin findet seinen Rahmenplan über das Fach und nimmt den ersten Treffer.
+// Tragen zwei Pläne dasselbe Fach, bleibt der zweite unerreichbar — das soll
+// nicht unbemerkt passieren.
+function spPlaeneMitFach(fach, ohneId) {
+  const f = String(fach || '').trim().toLowerCase();
+  return stoffplaene.filter(sp => sp.id !== ohneId && (sp.fach || '').trim().toLowerCase() === f);
+}
+// Fragt nach, wenn das Fach schon vergeben ist. Rückgabe false = abbrechen.
+function spFachFreiOderBestaetigt(fach, ohneId) {
+  const schon = spPlaeneMitFach(fach, ohneId);
+  if (!schon.length) return true;
+  return confirm('Das Fach „' + fach + '" trägt bereits der Rahmenplan „' + (schon[0].name || schon[0].fach) + '".\n\n'
+    + 'Termine finden über das Fach nur einen Plan — den ersten. Besser eindeutig benennen, z. B. „' + fach + '-TBW".\n\nTrotzdem so speichern?');
+}
+function renderSpDoppelt() {
+  const el = document.getElementById('sp-doppelt');
+  if (!el) return;
+  const gruppen = new Map();
+  stoffplaene.forEach(sp => { const k = (sp.fach || '').trim().toLowerCase(); if (!gruppen.has(k)) gruppen.set(k, []); gruppen.get(k).push(sp); });
+  const doppelt = [...gruppen.values()].filter(g => g.length > 1);
+  if (!doppelt.length) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
+  el.innerHTML = '<strong>Doppeltes Fach:</strong> ' + doppelt.map(g =>
+      '„' + esc(g[0].fach) + '" tragen ' + g.length + ' Rahmenpläne (' + g.map(sp => esc(sp.name || '')).join(', ') + ')').join('; ')
+    + '. Termine finden über das Fach nur den jeweils ersten. Bitte eindeutig benennen, z. B. „' + esc(doppelt[0][0].fach) + '-TBW" — ein Klick auf das Fach am Plan ändert es.';
+}
+// Nach dem Umbenennen eines Fachs: Hinweis, wenn Termine noch das alte tragen.
+function spHinweisAltesFach(alt, neu) {
+  if (!alt || alt.trim().toLowerCase() === String(neu || '').trim().toLowerCase()) return '';
+  const n = appointments.filter(a => (a.fach || '').trim().toLowerCase() === alt.trim().toLowerCase()).length;
+  return n ? ' · ' + n + (n === 1 ? ' Termin trägt' : ' Termine tragen') + ' noch „' + alt + '" (oben umstellen)' : '';
+}
+
 // ── TERMIN TEILEN (v170) ─────────────────────────────────────────────────────
 // Zwei Fächer an einem Tag bei derselben Klasse: aus einem Termin werden zwei,
 // damit Fach, UE, Stoffplan und Inhalte je Fach getrennt bleiben. Der erste Teil
@@ -4161,14 +4222,20 @@ function openTerminTeilen(id) {
   g('modal-teilen').classList.add('open');
 }
 
-// Aus dem Bearbeiten-Dialog: erst speichern, dann teilen. Scheitert das
-// Speichern an einer Prüfung, bleibt der Dialog offen und es wird nicht geteilt.
+// Aus dem Bearbeiten-Dialog: bei ungespeicherten Änderungen erst nachfragen
+// (v181), dann den Dialog schließen und teilen. Geteilt wird stets der
+// gespeicherte Stand.
 function terminTeilenAusModal() {
-  const id = editingTerminId;
-  if (!id) return;
-  updateTermin();
-  if (editingTerminId) return;
-  openTerminTeilen(id);
+  etFrageVorAktion('Teilen', 'teilen', id => {
+    const a = appointments.find(x => x.id === id);
+    // Lässt sich der Termin nicht teilen, sagt openTerminTeilen warum — der
+    // Bearbeiten-Dialog bleibt dann, wie er ist.
+    if (a && terminFenster(a) && editingTerminId) {
+      document.getElementById('modal-termin').classList.remove('open');
+      editingTerminId = null;
+    }
+    openTerminTeilen(id);
+  });
 }
 
 function closeTerminTeilen(e) {
@@ -5125,6 +5192,9 @@ function openEditTermin(id) {
   editingTerminId = id;
   document.getElementById('et-thema').value = a.thema || '';
   document.getElementById('et-fach').value = a.fach || '';
+  refreshFachListe();
+  fachHinweis('et');
+  etNavAktualisieren();
   document.getElementById('et-datum').value = a.datum || '';
   document.getElementById('et-beginn').value = a.beginn || '';
   document.getElementById('et-ende').value = a.ende || '';
@@ -5166,6 +5236,7 @@ function openEditTermin(id) {
   if (a.inhaltRealisiert) { document.getElementById('et-panel-ir').classList.add('open'); }
   document.getElementById('et-status').value = a.status || 'angeboten';
   document.getElementById('modal-termin').classList.add('open');
+  etAnfang = etZustand();   // Vergleichsstand für die Rückfrage beim Wechsel (v180)
 }
 
 function closeModalTermin(e) {
@@ -5285,6 +5356,7 @@ document.addEventListener('keydown', e => {
     document.getElementById('modal-privat').classList.remove('open');
     document.getElementById('modal-wegzeiten').classList.remove('open');
     document.getElementById('modal-teilen').classList.remove('open');
+    document.getElementById('modal-wechsel').classList.remove('open');
     document.getElementById('modal-schnell').classList.remove('open');
     document.getElementById('modal-mehr').classList.remove('open');
     document.getElementById('modal-uebergang').classList.remove('open');
@@ -6356,8 +6428,8 @@ function renderKalTag() {
 }
 
 // ── WOCHENANSICHT (v173) ─────────────────────────────────────────────────────
-// Sieben Tageskarten von Montag bis Sonntag. Jede Karte zeigt Datum,
-// Verfügbarkeit und die Einträge in zeitlicher Folge; der Kopf führt in die
+// Sieben Tageskarten von Montag bis Sonntag. Jede Karte zeigt Datum, UE
+// und die Einträge in zeitlicher Folge (die Verfügbarkeit nur in der gleichnamigen Darstellung); der Kopf führt in die
 // Tagesansicht. Auf schmalen Bildschirmen stehen die Tage untereinander.
 function kalWochenTitel(montag, sonntag) {
   const kw = 'KW ' + isoKalenderwoche(montag) + ' · ';
@@ -6395,9 +6467,13 @@ function renderKalWoche() {
     const dat = document.createElement('span'); dat.className = 'kwo-datum';
     dat.innerHTML = KAL_DOW[i] + ' <span>' + tag.getDate() + '.' + (tag.getMonth() + 1) + '.</span>';
     kopf.appendChild(dat);
-    const u = verfUrteil(tag, dateStr, evts);
-    const badge = document.createElement('span'); badge.className = 'kal-verf kal-verf-' + u.schluessel; badge.textContent = u.text;
-    kopf.appendChild(badge);
+    // Die Verfügbarkeit steht nur in der Darstellung „Verfügbarkeit" (seit v178);
+    // in „Einfach" und „Erweitert" bleibt der Kopf bei Datum und UE.
+    if (nurUrteil) {
+      const u = verfUrteil(tag, dateStr, evts);
+      const badge = document.createElement('span'); badge.className = 'kal-verf kal-verf-' + u.schluessel; badge.textContent = u.text;
+      kopf.appendChild(badge);
+    }
     const ue = evts.filter(e => e._type === 'termin').reduce((n, e) => n + (Number(e.ue) || 0), 0);
     if (ue && !nurUrteil) { const el = document.createElement('span'); el.className = 'kwo-ue'; el.textContent = ue + ' UE'; kopf.appendChild(el); }
     kopf.addEventListener('click', () => kalZeigeTag(dateStr));
@@ -8491,6 +8567,7 @@ function saveStoffplan() {
   const fach = document.getElementById('sp-fach').value.trim();
   const name = document.getElementById('sp-name').value.trim();
   if (!fach || !name) { alert('Fach und Bezeichnung sind erforderlich.'); return; }
+  if (!spFachFreiOderBestaetigt(fach, null)) return;
   const newId = uid();
   stoffplaene.push({
     id: newId, fach, name,
@@ -8521,8 +8598,10 @@ function editStoffplanFach(spId) {
   const fach = prompt('Fach:', sp.fach);
   if (fach === null) return;
   if (!fach.trim()) { alert('Das Fach darf nicht leer sein.'); return; }
+  if (!spFachFreiOderBestaetigt(fach.trim(), sp.id)) return;
+  const alt = sp.fach;
   sp.fach = fach.trim();
-  persist(); renderStoffplanList(); toast('Fach geändert');
+  persist(); renderStoffplanList(); toast('Fach geändert' + spHinweisAltesFach(alt, sp.fach));
 }
 
 function editStoffplanName(spId) {
@@ -8544,10 +8623,12 @@ function editStoffplan(spId) {
   if (name === null) return;
   const kommentar = prompt('Kommentar:', sp.kommentar || '');
   if (kommentar === null) return;
+  if (fach.trim() && fach.trim().toLowerCase() !== (sp.fach || '').trim().toLowerCase() && !spFachFreiOderBestaetigt(fach.trim(), sp.id)) return;
+  const alt = sp.fach;
   if (fach.trim()) sp.fach = fach.trim();
   if (name.trim()) sp.name = name.trim();
   sp.kommentar = kommentar.trim();
-  persist(); renderStoffplanList(); toast('Stoffplan aktualisiert');
+  persist(); renderStoffplanList(); toast('Stoffplan aktualisiert' + spHinweisAltesFach(alt, sp.fach));
 }
 
 let spnContext = null; // { type:'kapitel'|'abschnitt', spId, kId?, aId? }
@@ -8916,6 +8997,7 @@ function stoffplanImportieren() {
   const name2 = (document.getElementById('spi-name').value || '').trim();
   if (!fach2 || !name2) { alert('Fach und Bezeichnung sind erforderlich.'); return; }
   if (!res.kapitel.length) { alert('Es wurde keine Gliederung erkannt.'); return; }
+  if (!spFachFreiOderBestaetigt(fach2, null)) return;
   const s = stoffplanKapitelStats(res.kapitel);
   if (!confirm('Importieren: ' + s.kapitel + ' Kapitel, ' + s.abschnitte + ' Abschnitte, ' + s.themen + ' Themen als „' + fach2 + '"?')) return;
   stoffplaene.push({
@@ -8946,6 +9028,9 @@ function ladeStoffplanImportDatei(input) {
 }
 
 function renderStoffplanList() {
+  refreshFachListe();
+  fuAktualisieren();
+  renderSpDoppelt();
   const el = document.getElementById('sp-list');
   if (!el) return;
   document.getElementById('sp-count').textContent = stoffplaene.length;
