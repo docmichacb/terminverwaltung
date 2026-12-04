@@ -1331,15 +1331,6 @@
     </div>
   </div>
   <div class="tabmenu">
-    <button class="tab tabmenu-btn" id="tm-btn-aufgabenbereich" onclick="event.stopPropagation();toggleTabMenu('aufgabenbereich')">Aufgaben ▾</button>
-    <div class="tabmenu-pop" id="tm-pop-aufgabenbereich" onclick="event.stopPropagation()">
-      <button data-tab="aufgaben" onclick="showTab('aufgaben')">Aufgaben</button>
-      <button data-tab="ideen"    onclick="showTab('ideen')">Ideen</button>
-      <button data-tab="liste-aufgaben" onclick="showTab('liste-aufgaben')">Liste · Aufgaben</button>
-      <button data-tab="archiv" onclick="showTab('archiv')">Archiv</button>
-    </div>
-  </div>
-  <div class="tabmenu">
     <button class="tab tabmenu-btn" id="tm-btn-verwaltung" onclick="event.stopPropagation();toggleTabMenu('verwaltung')">Verwaltung ▾</button>
     <div class="tabmenu-pop" id="tm-pop-verwaltung" onclick="event.stopPropagation()">
       <button data-tab="stoffplan" onclick="showTab('stoffplan')">Stoffpläne</button>
@@ -1594,173 +1585,6 @@
     <div class="projekt-print-block" id="projekt-print-block" style="display:none;"></div>
   </div>
 
-  <div id="pane-aufgaben" class="pane">
-    <div class="card">
-      <div class="card-title">Neue Aufgabe erfassen</div>
-      <div class="form-grid">
-        <div class="field form-full">
-          <label>Titel * <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(max. 120 Zeichen)</span></label>
-          <input type="text" id="a-titel" maxlength="120" placeholder="z. B. Unterlagen erstellen" onkeydown="if(event.key==='Enter'){event.preventDefault();saveAufgabe();}">
-        </div>
-        <div class="field">
-          <label>Fällig am</label>
-          <input type="date" id="a-faellig" onchange="aufgFaelligSpiegeln('a');aufgSyncZeitraumHinweis('a')">
-        </div>
-        <div class="field" id="a-ausf-monat-feld" style="display:none;">
-          <label>Ausführungsmonat</label>
-          <input type="month" id="a-ausf-monat" onchange="aufgSyncZeitraumHinweis('a')">
-        </div>
-        <div class="field" id="a-ausf-jahr-feld" style="display:none;">
-          <label>Ausführungsjahr</label>
-          <input type="number" id="a-ausf-jahr" min="1900" max="2200" step="1" placeholder="z. B. 2026" style="max-width:140px;" onchange="aufgSyncZeitraumHinweis('a')">
-        </div>
-        <div class="field">
-          <label>Beginn <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(abweichend, optional)</span></label>
-          <div style="display:flex;gap:6px;">
-            <input type="date" id="a-zr-von" style="flex:1;min-width:0;">
-            <input type="time" id="a-zeit-von" title="Uhrzeit Beginn" style="flex:none;width:104px;">
-          </div>
-        </div>
-        <div class="field">
-          <label>Ende <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(abweichend, optional)</span></label>
-          <div style="display:flex;gap:6px;">
-            <input type="date" id="a-zr-bis" style="flex:1;min-width:0;">
-            <input type="time" id="a-zeit-bis" title="Uhrzeit Ende" style="flex:none;width:104px;">
-          </div>
-        </div>
-        <div class="field form-full" style="grid-column:1/-1;">
-          <span class="zr-hinweis" id="a-zeitraum-hinweis"></span>
-        </div>
-        <div class="field">
-          <label>Kategorie</label>
-          <select id="a-kategorie" onchange="onAufgKategorieChange('a')">
-            <option value="" selected>— ohne Kategorie —</option>
-            <option value="tag">Tagesaufgabe</option>
-            <option value="woche">Wochenaufgabe</option>
-            <option value="monat">Monatsaufgabe</option>
-            <option value="jahr">Jahresaufgabe</option>
-            <option value="wiederkehrend">Wiederkehrend</option>
-          </select>
-        </div>
-        <div class="field form-full" id="a-wdh-feld" style="display:none;grid-column:1/-1;">
-          <label>Wiederholung</label>
-          <div class="wdh-row">
-            <select id="a-wdh-einheit" onchange="onWdhEinheitChange('a')">
-              <option value="taeglich">Täglich</option>
-              <option value="woechentlich" selected>Wöchentlich</option>
-              <option value="monatlich">Monatlich</option>
-              <option value="quartal">Quartalsweise</option>
-              <option value="frei">Frei…</option>
-            </select>
-            <span class="wdh-frei" id="a-wdh-frei">alle
-              <input type="number" id="a-wdh-n" min="1" max="999" step="1" value="2" style="width:70px;">
-              <select id="a-wdh-frei-einheit">
-                <option value="tag">Tage</option>
-                <option value="woche" selected>Wochen</option>
-                <option value="monat">Monate</option>
-              </select>
-            </span>
-            <label class="wdh-modus-lbl">Beim Erledigen:
-              <select id="a-wdh-modus">
-                <option value="vorruecken" selected>rückt zum nächsten Termin vor</option>
-                <option value="vorkommen">erzeugt ein neues Vorkommen</option>
-              </select>
-            </label>
-          </div>
-        </div>
-        <div class="field">
-          <label>Priorität</label>
-          <select id="a-prio">
-            <option value="hoch">Hoch</option>
-            <option value="normal" selected>Normal</option>
-            <option value="niedrig">Niedrig</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Status</label>
-          <select id="a-status">
-            <option value="offen" selected>Offen</option>
-            <option value="inArbeit">In Arbeit</option>
-            <option value="erledigt">Erledigt</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Auftrag</label>
-          <select id="a-projekt" onchange="onAufgProjektChange('a')"><option value="">— ohne Auftrag —</option></select>
-        </div>
-        <div class="field">
-          <label>Termin <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(setzt den Auftrag)</span></label>
-          <select id="a-termin" onchange="onAufgTerminChange('a')"><option value="">— ohne Termin —</option></select>
-        </div>
-        <div class="field form-full">
-          <label>Notiz</label>
-          <div id="a-notiz-host"></div>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button class="btn btn-primary" onclick="saveAufgabe()">Aufgabe speichern</button>
-      </div>
-    </div>
-
-    <div class="section-header">
-      <span class="section-label">Aufgaben <span class="count" id="a-count">0</span></span>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button class="btn" onclick="archiviereErledigte('aufgaben')" title="Alle erledigten Aufgaben ins Archiv verschieben (nicht löschen)">📥 Erledigte archivieren</button>
-        <div class="sicht-controls"></div>
-        <div class="month-multi">
-          <button type="button" class="month-multi-btn" id="mm-btn-aufgaben" onclick="event.stopPropagation();mmTogglePop('aufgaben')" title="Einen oder mehrere Monate auswählen">🗓 Alle Monate ▾</button>
-          <div class="month-multi-pop" id="mm-pop-aufgaben" onclick="event.stopPropagation()">
-            <div class="mm-actions">
-              <button type="button" class="mm-act" onclick="mmSetAll('aufgaben')">Alle</button>
-              <button type="button" class="mm-act" onclick="mmSetNone('aufgaben')">Keine</button>
-              <button type="button" class="mm-act" onclick="mmSetAbHeute('aufgaben')" title="Den laufenden Monat und alle folgenden auswählen">Ab heute</button>
-            </div>
-            <div id="mm-list-aufgaben"></div>
-          </div>
-        </div>
-        <div class="month-multi">
-          <button type="button" class="month-multi-btn" id="ap-btn-aufgaben" onclick="event.stopPropagation();apTogglePop('aufgaben')" title="Anzeige auf einzelne Aufträge beschränken">📁 Alle Aufträge ▾</button>
-          <div class="month-multi-pop" id="ap-pop-aufgaben" onclick="event.stopPropagation()">
-            <div class="mm-actions">
-              <button type="button" class="mm-act" onclick="apSetAll('aufgaben')">Alle</button>
-              <button type="button" class="mm-act" onclick="apSetNone('aufgaben')">Keine</button>
-            </div>
-            <div id="ap-list-aufgaben"></div>
-          </div>
-        </div>
-        <div class="filter-toggle">
-          <button class="ftab active" id="af-st-offen"    onclick="setAufgStatusFilter('offen')">Offen</button>
-          <button class="ftab"        id="af-st-inArbeit" onclick="setAufgStatusFilter('inArbeit')">In Arbeit</button>
-          <button class="ftab"        id="af-st-erledigt" onclick="setAufgStatusFilter('erledigt')">Erledigt</button>
-          <button class="ftab"        id="af-st-alle"     onclick="setAufgStatusFilter('alle')">Alle</button>
-        </div>
-        <div class="filter-toggle">
-          <button class="ftab active" id="af-kat-alle"  onclick="setAufgKatFilter('alle')">Alle</button>
-          <button class="ftab"        id="af-kat-tag"   onclick="setAufgKatFilter('tag')">Tag</button>
-          <button class="ftab"        id="af-kat-woche" onclick="setAufgKatFilter('woche')">Woche</button>
-          <button class="ftab"        id="af-kat-monat" onclick="setAufgKatFilter('monat')">Monat</button>
-          <button class="ftab"        id="af-kat-jahr"  onclick="setAufgKatFilter('jahr')">Jahr</button>
-          <button class="ftab"        id="af-kat-wiederkehrend" onclick="setAufgKatFilter('wiederkehrend')">Wiederk.</button>
-        </div>
-        <div class="filter-toggle">
-          <button class="ftab" id="af-q-heute"        onclick="setAufgQuick('heute')">Heute</button>
-          <button class="ftab" id="af-q-woche"        onclick="setAufgQuick('woche')">Diese Woche</button>
-          <button class="ftab" id="af-q-ueberfaellig" onclick="setAufgQuick('ueberfaellig')">Überfällig</button>
-          <button class="ftab" id="af-q-ohnedatum"    onclick="setAufgQuick('ohnedatum')">Ohne Datum</button>
-        </div>
-        <div class="filter-toggle">
-          <button class="ftab active" id="af-sort-faellig" onclick="setAufgSort('faellig')">↑ Fälligkeit</button>
-          <button class="ftab"        id="af-sort-prio"    onclick="setAufgSort('prio')">Priorität</button>
-          <button class="ftab"        id="af-sort-auftrag" onclick="setAufgSort('auftrag')">Auftrag</button>
-          <button class="ftab"        id="af-sort-kategorie" onclick="setAufgSort('kategorie')">Kategorie</button>
-        </div>
-      </div>
-    </div>
-    <div class="card" id="aufgaben-list">
-      <div class="empty">Noch keine Aufgaben eingetragen.</div>
-    </div>
-  </div>
-
   <div id="pane-liste-datum" class="pane">
     <div class="section-header">
       <span class="section-label">Termine · chronologisch</span>
@@ -1854,38 +1678,6 @@
       <div class="card"><div class="empty">Noch keine Termine vorhanden.</div></div>
     </div>
   </div>
-  <div id="pane-liste-aufgaben" class="pane">
-    <div class="section-header" style="flex-wrap:wrap;gap:8px;">
-      <span class="section-label">Aufgaben · nach Kategorie <span class="count" id="la-count">0</span></span>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="openNeueAufgabe()" title="Eine neue Aufgabe erfassen, ohne das Blatt zu wechseln">+ Aufgabe hinzufügen</button>
-        <div class="sicht-controls"></div>
-        <div class="filter-toggle">
-          <button class="ftab active" id="la-f-alle"  onclick="setLaStatus('alle')">Alle</button>
-          <button class="ftab"        id="la-f-offen" onclick="setLaStatus('offen')">Nur offene</button>
-        </div>
-        <div class="filter-toggle">
-          <button class="ftab active" id="la-s-von-asc"  onclick="setLaSort('von-asc')">↑ Beginn</button>
-          <button class="ftab"        id="la-s-von-desc" onclick="setLaSort('von-desc')">↓ Beginn</button>
-          <button class="ftab"        id="la-s-bis-asc"  onclick="setLaSort('bis-asc')">↑ Ende</button>
-          <button class="ftab"        id="la-s-bis-desc" onclick="setLaSort('bis-desc')">↓ Ende</button>
-        </div>
-      </div>
-    </div>
-    <div id="liste-aufgaben-content"></div>
-  </div>
-
-  <div id="pane-archiv" class="pane">
-    <div class="section-header" style="flex-wrap:wrap;gap:8px;">
-      <span class="section-label">Archiv <span class="count" id="archiv-count">0</span></span>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button class="btn" onclick="exportArchiv()" title="Alle archivierten Einträge als JSON-Datei speichern">⭳ Archiv als JSON exportieren</button>
-      </div>
-    </div>
-    <p style="font-size:0.8rem;color:var(--text-secondary);margin:0 0 12px;">Archivierte Aufgaben und Ideen sind aus dem Alltag weggeräumt, aber erhalten. Hier kannst du sie einzeln wiederherstellen oder endgültig löschen.</p>
-    <div id="archiv-content"></div>
-  </div>
-
   <div id="pane-liste-kunde" class="pane">
     <div class="section-header">
       <span class="section-label">Termine · nach Kunden</span>
@@ -2070,36 +1862,6 @@
     <div id="sp-list"><div class="card"><div class="empty">Noch keine Rahmenpläne angelegt.</div></div></div>
   </div>
 
-  <div id="pane-ideen" class="pane">
-    <div class="card">
-      <div class="card-title">Neue Idee erfassen</div>
-      <div class="form-grid">
-        <div class="field form-full" style="grid-column:1/-1;">
-          <label>Bezeichnung * <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(max. 100 Zeichen)</span></label>
-          <input type="text" id="i-titel" maxlength="100" placeholder="z. B. Übung zum Einstieg umbauen" onkeydown="if(event.key==='Enter'){event.preventDefault();saveIdee();}">
-        </div>
-        <div class="field form-full" style="grid-column:1/-1;">
-          <label>Inhalt <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(darf leer bleiben)</span></label>
-          <div id="i-inhalt-host"></div>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button class="btn btn-primary" onclick="saveIdee()">Idee speichern</button>
-      </div>
-    </div>
-
-    <div class="section-header" style="flex-wrap:wrap;gap:8px;">
-      <span class="section-label">Alle Ideen <span class="count" id="i-count">0</span></span>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button class="btn" onclick="archiviereErledigte('ideen')" title="Alle erledigten Ideen ins Archiv verschieben (nicht löschen)">📥 Erledigte archivieren</button>
-        <div class="sicht-controls"></div>
-      </div>
-    </div>
-    <div class="card" id="ideen-list">
-      <div class="empty">Noch keine Ideen erfasst.</div>
-    </div>
-  </div>
-
   <div id="pane-hotel" class="pane">
     <div class="card">
       <div class="card-title">Neue Hotelübernachtung eintragen</div>
@@ -2163,9 +1925,10 @@
 
   <div id="pane-privat" class="pane">
     <div class="card" id="aufg-umzug-card" style="display:none;">
-      <div class="card-title">Aufgaben übernehmen</div>
+      <div class="card-title">Frühere Aufgaben</div>
       <div id="aufg-umzug-text" style="font-size:0.85rem;color:var(--text-secondary);line-height:1.5;"></div>
       <div class="form-actions">
+        <button class="btn" id="aufg-umzug-aus-btn" onclick="aufgUmzugAusblenden()" title="Die Einträge bleiben gespeichert und stecken weiter in jedem Export">Hinweis ausblenden</button>
         <button class="btn" id="aufg-umzug-rest-btn" onclick="aufgUmzugRestExport()" title="Ideen, Aufgaben ohne Datum und Archiv als lesbare Textdatei herunterladen">↓ Rest als Textdatei</button>
         <button class="btn btn-primary" id="aufg-umzug-btn" onclick="aufgUmzugStarten()">Umzug starten</button>
       </div>
@@ -2333,23 +2096,16 @@
         <div class="filter-toggle">
           <button class="ftab active" id="kv-einfach"   onclick="setKalAnsicht('einfach')">Einfach</button>
           <button class="ftab"        id="kv-erweitert" onclick="setKalAnsicht('erweitert')">Erweitert</button>
-          <button class="ftab"        id="kv-verfuegbarkeit" onclick="setKalAnsicht('verfuegbarkeit')" title="Nur Tageszahl und Verfügbarkeit — keine Einträge, keine Aufgaben">Verfügbarkeit</button>
-        </div>
-        <div class="filter-toggle">
-          <button class="ftab active" id="ka-mit"  onclick="setKalAufgaben(true)"  title="Aufgaben und Ideen samt der Bänder darüber und darunter anzeigen">Mit Aufgaben</button>
-          <button class="ftab"        id="ka-ohne" onclick="setKalAufgaben(false)" title="Nur Termine, sonstige Termine, Hotels und Übergänge">Nur Kalender</button>
+          <button class="ftab"        id="kv-verfuegbarkeit" onclick="setKalAnsicht('verfuegbarkeit')" title="Nur Tageszahl und Verfügbarkeit — keine Einträge">Verfügbarkeit</button>
         </div>
         <button class="btn" onclick="openWegzeiten()">⇢ Wegzeiten</button>
         <button class="btn" onclick="kalToday()">Heute</button>
         <button class="btn" onclick="printKalender()" title="Den angezeigten Monat drucken — im Querformat, alle Einträge ausgeklappt">⎙ Drucken</button>
-        <div class="sicht-controls"></div>
       </div>
     </div>
     <div style="margin-top:1rem;">
-      <div id="kal-band" class="kal-band"></div>
       <div id="kal-dow" style="display:grid;grid-template-columns:44px repeat(7,1fr);gap:4px;margin-bottom:4px;"></div>
       <div id="kal-grid" style="display:grid;grid-template-columns:44px repeat(7,1fr);gap:4px;"></div>
-      <div id="kal-fuss" class="kal-band kal-fuss"></div>
     </div>
     <div id="kal-legende-standard" style="display:flex;gap:12px;margin-top:1rem;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--text-secondary);">
@@ -2455,27 +2211,6 @@
     <div class="form-actions">
       <button class="btn" onclick="closeModalIcs()">Abbrechen</button>
       <button class="btn btn-primary" onclick="icsUebernehmen()">Übernehmen</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="modal-idee" onclick="closeModalIdee(event)">
-  <div class="modal" onclick="event.stopPropagation()" style="max-width:680px;">
-    <div class="modal-title">Idee bearbeiten</div>
-    <div class="form-grid">
-      <div class="field form-full" style="grid-column:1/-1;">
-        <label>Bezeichnung *</label>
-        <input type="text" id="ei-titel" maxlength="100">
-      </div>
-      <div class="field form-full" style="grid-column:1/-1;">
-        <label>Inhalt</label>
-        <div id="ei-inhalt-host"></div>
-      </div>
-    </div>
-    <div class="form-actions">
-      <button class="btn btn-danger" onclick="deleteIdeeAusModal()">Idee löschen</button>
-      <button class="btn" onclick="closeModalIdee()">Abbrechen</button>
-      <button class="btn btn-primary" onclick="updateIdee()">Änderungen speichern</button>
     </div>
   </div>
 </div>
@@ -2763,7 +2498,6 @@
       </div>
     </div>
     <div class="form-actions">
-      <button class="btn" onclick="aufgabeZuTermin(editingTerminId)" title="Eine Aufgabe anlegen, die an diesem Termin hängt">+ Aufgabe zum Termin</button>
       <button class="btn btn-copy" onclick="copyTermin(editingTerminId)" title="Diesen Termin duplizieren">Kopieren</button>
       <button class="btn" onclick="closeModalTermin()">Abbrechen</button>
       <button class="btn btn-primary" onclick="updateTermin()">Änderungen speichern</button>
@@ -2843,63 +2577,6 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="modal-aufgabe" onclick="closeModalAufgabe(event)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-title" id="modal-aufgabe-title">Aufgabe bearbeiten</div>
-    <div class="form-grid">
-      <div class="field form-full"><label>Titel *</label>
-        <input type="text" id="ea-titel" maxlength="120" list="ea-titel-vorschlaege" autocomplete="off">
-        <datalist id="ea-titel-vorschlaege"></datalist>
-      </div>
-      <div class="field"><label>Fällig am</label><input type="date" id="ea-faellig" onchange="aufgFaelligSpiegeln('ea');aufgSyncZeitraumHinweis('ea')"></div>
-      <div class="field" id="ea-ausf-monat-feld" style="display:none;"><label>Ausführungsmonat</label><input type="month" id="ea-ausf-monat" onchange="aufgSyncZeitraumHinweis('ea')"></div>
-      <div class="field" id="ea-ausf-jahr-feld" style="display:none;"><label>Ausführungsjahr</label><input type="number" id="ea-ausf-jahr" min="1900" max="2200" step="1" style="max-width:140px;" onchange="aufgSyncZeitraumHinweis('ea')"></div>
-      <div class="field"><label>Beginn <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(abweichend)</span></label>
-        <div style="display:flex;gap:6px;"><input type="date" id="ea-zr-von" style="flex:1;min-width:0;"><input type="time" id="ea-zeit-von" title="Uhrzeit Beginn" style="flex:none;width:104px;"></div></div>
-      <div class="field"><label>Ende <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(abweichend)</span></label>
-        <div style="display:flex;gap:6px;"><input type="date" id="ea-zr-bis" style="flex:1;min-width:0;"><input type="time" id="ea-zeit-bis" title="Uhrzeit Ende" style="flex:none;width:104px;"></div></div>
-      <div class="field form-full" style="grid-column:1/-1;"><span class="zr-hinweis" id="ea-zeitraum-hinweis"></span></div>
-      <div class="field"><label>Kategorie</label><select id="ea-kategorie" onchange="onAufgKategorieChange('ea')"><option value="">— ohne Kategorie —</option><option value="tag">Tagesaufgabe</option><option value="woche">Wochenaufgabe</option><option value="monat">Monatsaufgabe</option><option value="jahr">Jahresaufgabe</option><option value="wiederkehrend">Wiederkehrend</option></select></div>
-      <div class="field form-full" id="ea-wdh-feld" style="display:none;grid-column:1/-1;">
-        <label>Wiederholung</label>
-        <div class="wdh-row">
-          <select id="ea-wdh-einheit" onchange="onWdhEinheitChange('ea')">
-            <option value="taeglich">Täglich</option>
-            <option value="woechentlich">Wöchentlich</option>
-            <option value="monatlich">Monatlich</option>
-            <option value="quartal">Quartalsweise</option>
-            <option value="frei">Frei…</option>
-          </select>
-          <span class="wdh-frei" id="ea-wdh-frei">alle
-            <input type="number" id="ea-wdh-n" min="1" max="999" step="1" value="2" style="width:70px;">
-            <select id="ea-wdh-frei-einheit">
-              <option value="tag">Tage</option>
-              <option value="woche">Wochen</option>
-              <option value="monat">Monate</option>
-            </select>
-          </span>
-          <label class="wdh-modus-lbl">Beim Erledigen:
-            <select id="ea-wdh-modus">
-              <option value="vorruecken">rückt zum nächsten Termin vor</option>
-              <option value="vorkommen">erzeugt ein neues Vorkommen</option>
-            </select>
-          </label>
-        </div>
-      </div>
-      <div class="field"><label>Priorität</label><select id="ea-prio"><option value="hoch">Hoch</option><option value="normal">Normal</option><option value="niedrig">Niedrig</option></select></div>
-      <div class="field"><label>Status</label><select id="ea-status"><option value="offen">Offen</option><option value="inArbeit">In Arbeit</option><option value="erledigt">Erledigt</option></select></div>
-      <div class="field"><label>Auftrag</label><select id="ea-projekt" onchange="onAufgProjektChange('ea')"><option value="">— ohne Auftrag —</option></select></div>
-      <div class="field"><label>Termin</label><select id="ea-termin" onchange="onAufgTerminChange('ea')"><option value="">— ohne Termin —</option></select></div>
-      <div class="field form-full"><label>Notiz</label><div id="ea-notiz-host"></div></div>
-    </div>
-    <div class="form-actions">
-      <button class="btn btn-danger" id="ea-delete-btn" onclick="deleteAufgabeAusModal()">Aufgabe löschen</button>
-      <button class="btn" onclick="closeModalAufgabe()">Abbrechen</button>
-      <button class="btn btn-primary" id="ea-save-btn" onclick="updateAufgabe()">Änderungen speichern</button>
-    </div>
-  </div>
-</div>
-
 <script>
 const SK_H = 'terminverwaltung_hotel';
 const SK_HO = 'terminverwaltung_hotel_orte';
@@ -2915,7 +2592,6 @@ const SK_PROJ_STUNDENPLAN = 'terminverwaltung_proj_stundenplan'; // { [projektId
 const SK_A = 'terminverwaltung_aufgaben';
 const SK_PRV = 'terminverwaltung_privat';
 const SK_KV  = 'terminverwaltung_kal_ansicht';
-const SK_KA  = 'terminverwaltung_kal_aufgaben';
 const SK_WZ  = 'terminverwaltung_wegzeiten';
 const SK_UEB = 'terminverwaltung_uebergaenge';
 const SK_VO  = 'terminverwaltung_verf_overrides'; // { 'YYYY-MM-DD': 'frei'|'tags'|'abends'|'nicht' }
@@ -2932,6 +2608,9 @@ let hotelOrte = [];
 let hotelNamen = [];
 let projects = [];
 let appointments = [];
+// Der Aufgabenbereich ist seit v168 entfernt. Die Daten werden weiter geladen,
+// gespeichert und exportiert, damit nichts verloren geht und alte Sicherungen
+// einlesbar bleiben; angezeigt werden sie nur noch in der Umzugskarte.
 let aufgaben = [];
 let privat = [];
 let wegzeiten = { standardMin: 45, paare: [] };
@@ -3104,7 +2783,6 @@ function load() {
   stoffThemenSichern();
   konfliktCacheLeeren();
   try { aufgaben = JSON.parse(localStorage.getItem(SK_A) || '[]'); } catch(e) { aufgaben = []; }
-  aufgSubsSichern();
   try { privat = JSON.parse(localStorage.getItem(SK_PRV) || '[]'); } catch(e) { privat = []; }
   try { uebergaenge = JSON.parse(localStorage.getItem(SK_UEB) || '[]'); } catch(e) { uebergaenge = []; }
   try { verfOverrides = JSON.parse(localStorage.getItem(SK_VO) || '{}'); } catch(e) { verfOverrides = {}; }
@@ -3963,7 +3641,7 @@ function renderFullBackup(d) {
 }
 
 function deleteProjekt(id) {
-  if (!confirm('Auftrag wirklich löschen? Termine und Aufgaben bleiben erhalten.')) return;
+  if (!confirm('Auftrag wirklich löschen? Termine bleiben erhalten.')) return;
   projects = projects.filter(p => p.id !== id);
   appointments.forEach(a => { if (a.projektId === id) a.projektId = ''; });
   aufgaben.forEach(t => { if (t.projektId === id) t.projektId = ''; });
@@ -3973,7 +3651,6 @@ function deleteProjekt(id) {
   renderProjektList();
   refreshProjectSelect();
   renderTerminPreview();
-  renderAufgabenList();
   kalRefreshIfActive();
   toast('Auftrag gelöscht');
 }
@@ -4052,7 +3729,6 @@ function refreshProjectSelect() {
   });
   if (cur) sel.value = cur;
   refreshVenueSelect('t');
-  refreshAufgabenProjektSelect();
 }
 
 // APPOINTMENTS
@@ -4079,7 +3755,6 @@ function saveTermin() {
     status: document.getElementById('t-status').value || 'angeboten'
   });
   persist();
-  refreshAufgabenTerminSelect('a');
   kalRefreshIfActive();
   document.getElementById('t-thema').value='';
   document.getElementById('t-fach').value='';
@@ -4100,22 +3775,16 @@ function saveTermin() {
 
 function deleteTermin(id) {
   appointments = appointments.filter(a => a.id !== id);
-  // Aufgaben verlieren nur den Terminbezug; der Auftrag und die Aufgabe selbst
-  // bleiben bestehen — analog zu „Auftrag löschen lässt Termine stehen".
-  let entkoppelt = 0;
-  aufgaben.forEach(t => { if (t.terminId === id) { t.terminId = null; entkoppelt++; } });
+  // Noch gespeicherte frühere Aufgaben verlieren nur den Terminbezug.
+  aufgaben.forEach(t => { if (t.terminId === id) t.terminId = null; });
   persist();
   renderTerminPreview();
-  refreshAufgabenTerminSelect('a');
-  renderAufgabenList();
   kalRefreshIfActive();
   const active = document.querySelector('.pane.active').id;
   if (active === 'pane-liste-datum') renderListeDatum();
   if (active === 'pane-liste-projekt') renderListeProjekt();
   if (active === 'pane-liste-kunde') renderListeKunde();
-  toast(entkoppelt
-    ? 'Termin entfernt · ' + entkoppelt + (entkoppelt === 1 ? ' Aufgabe' : ' Aufgaben') + ' ohne Terminbezug'
-    : 'Termin entfernt');
+  toast('Termin entfernt');
 }
 
 function copyTermin(id) {
@@ -4372,7 +4041,6 @@ function apptHtml(a, showProj, showMeta, hideComment) {
       </div>
       <div class="appt-actions" style="display:flex;gap:6px;margin-top:7px;">
         <button class="btn btn-edit" onclick="openEditTermin('${a.id}')">Bearbeiten</button>
-        <button class="btn" onclick="aufgabeZuTermin('${a.id}')" title="Eine Aufgabe anlegen, die an diesem Termin hängt">+ Aufgabe</button>
         <button class="btn btn-copy" onclick="copyTermin('${a.id}')">Kopieren</button>
         <button class="btn btn-danger" onclick="deleteTermin('${a.id}')">Entfernen</button>
       </div>
@@ -4982,8 +4650,7 @@ function importData(e) {
       appointments = data.appointments;
       stoffThemenSichern();
       aufgaben = Array.isArray(data.aufgaben) ? data.aufgaben : [];   // v1-Exporte kennen keine Aufgaben
-      aufgSubsSichern();
-      privat = Array.isArray(data.privat) ? data.privat : [];         // vor v3 gab es keine Privattermine
+          privat = Array.isArray(data.privat) ? data.privat : [];         // vor v3 gab es keine Privattermine
       wegzeiten = (data.wegzeiten && typeof data.wegzeiten === 'object')
         ? { standardMin: Number(data.wegzeiten.standardMin) || 45, paare: Array.isArray(data.wegzeiten.paare) ? data.wegzeiten.paare : [] }
         : { standardMin: 45, paare: [] };
@@ -5064,8 +4731,8 @@ function updateTermin() {
   const idx = appointments.findIndex(x => x.id === editingTerminId);
   if (idx === -1) return;
   const ueVal = document.getElementById('et-ue').value;
-  // Invarianten: Aufgaben an diesem Termin folgen seinem Auftrag; Tagesaufgaben
-  // folgen zusätzlich seinem Datum.
+  // Noch gespeicherte frühere Aufgaben an diesem Termin folgen seinem Auftrag;
+  // Tagesaufgaben folgen zusätzlich seinem Datum.
   const neuerProjektId = document.getElementById('et-projekt').value;
   aufgaben.forEach(t => {
     if (t.terminId !== editingTerminId) return;
@@ -5091,8 +4758,6 @@ function updateTermin() {
     status: document.getElementById('et-status').value || 'angeboten'
   };
   persist();
-  refreshAufgabenTerminSelect('a');
-  renderAufgabenList();
   kalRefreshIfActive();
   document.getElementById('modal-termin').classList.remove('open');
   editingTerminId = null;
@@ -5169,7 +4834,6 @@ document.addEventListener('keydown', e => {
     document.getElementById('modal-privat').classList.remove('open');
     document.getElementById('modal-wegzeiten').classList.remove('open');
     document.getElementById('modal-uebergang').classList.remove('open');
-    document.getElementById('modal-idee').classList.remove('open');
     document.getElementById('modal-ics').classList.remove('open');
     document.getElementById('modal-sp-thema').classList.remove('open');
     document.getElementById('modal-sp-fortschritt').classList.remove('open');
@@ -5268,7 +4932,6 @@ function restoreVersion(id) {
   appointments = JSON.parse(JSON.stringify(v.appointments));
   stoffThemenSichern();
   aufgaben = Array.isArray(v.aufgaben) ? JSON.parse(JSON.stringify(v.aufgaben)) : [];
-  aufgSubsSichern();
   privat = Array.isArray(v.privat) ? JSON.parse(JSON.stringify(v.privat)) : [];
   if (v.wegzeiten) wegzeiten = JSON.parse(JSON.stringify(v.wegzeiten));
   uebergaenge = Array.isArray(v.uebergaenge) ? JSON.parse(JSON.stringify(v.uebergaenge)) : [];
@@ -5864,20 +5527,6 @@ try { const v = localStorage.getItem(SK_KV); if (KAL_ANSICHTEN.indexOf(v) > 0) k
 // Termine in die Zelle, bevor „+n weitere" übernimmt.
 function kalMaxTermine() { return kalAnsicht === 'erweitert' ? 2 : 3; }
 
-// Zweite, unabhängige Wahl: ob der Kalender Aufgaben und Ideen überhaupt zeigt.
-// „Nur Kalender" blendet die Tagesaufgaben aus den Zellen aus und lässt die
-// beiden Bänder über und unter dem Gitter weg — übrig bleiben Termine,
-// Privattermine, Hotels und Übergänge. Die Wahl überdauert die Sitzung.
-let kalAufgabenZeigen = true;
-try { if (localStorage.getItem(SK_KA) === 'aus') kalAufgabenZeigen = false; } catch(e) {}
-
-function setKalAufgaben(zeigen) {
-  kalAufgabenZeigen = !!zeigen;
-  try { localStorage.setItem(SK_KA, kalAufgabenZeigen ? 'ein' : 'aus'); } catch(e) {}
-  refreshKalAnsichtBtns();
-  renderKalender();
-}
-
 function setKalAnsicht(v) {
   kalAnsicht = (KAL_ANSICHTEN.indexOf(v) >= 0) ? v : 'einfach';
   try { localStorage.setItem(SK_KV, kalAnsicht); } catch(e) {}
@@ -5892,20 +5541,6 @@ function refreshKalAnsichtBtns() {
   if (a) a.classList.toggle('active', kalAnsicht === 'einfach');
   if (b) b.classList.toggle('active', kalAnsicht === 'erweitert');
   if (c) c.classList.toggle('active', kalAnsicht === 'verfuegbarkeit');
-  // In der Verfügbarkeitsansicht stehen keine Aufgaben — die Wahl dazu ist
-  // dort ohne Wirkung und wird deshalb ausgegraut.
-  const grp = document.getElementById('ka-mit');
-  const box = grp && grp.parentElement;
-  if (box) {
-    const aus = kalAnsicht === 'verfuegbarkeit';
-    box.style.opacity = aus ? '0.45' : '';
-    box.style.pointerEvents = aus ? 'none' : '';
-    box.title = aus ? 'In der Verfügbarkeitsansicht ohne Wirkung' : '';
-  }
-  const m = document.getElementById('ka-mit');
-  const o = document.getElementById('ka-ohne');
-  if (m) m.classList.toggle('active', kalAufgabenZeigen);
-  if (o) o.classList.toggle('active', !kalAufgabenZeigen);
 }
 
 // Setzt Kopfzeile und — in der erweiterten Ansicht — die Ortszeile in den Pip.
@@ -5960,7 +5595,6 @@ function renderKalender() {
   const y = kalCur.getFullYear(), m = kalCur.getMonth();
   document.getElementById('kal-title').textContent = KAL_MONTHS[m] + ' ' + y;
   kalLegendeUmschalten();
-  renderSichtControls();
 
   // DOW headers
   const dowEl = document.getElementById('kal-dow');
@@ -5980,42 +5614,6 @@ function renderKalender() {
     if (!a.datum) return;
     (byDate[a.datum] = byDate[a.datum]||[]).push({ _type:'termin', ...a });
   });
-
-  // Aufgaben erscheinen an ihrem Fälligkeitstag. Fehlt die Fälligkeit, hängt die
-  // Aufgabe aber an einem Termin, gilt dessen Datum — sonst wäre sie im Kalender
-  // unsichtbar, obwohl sie sehr wohl einen Tag hat.
-  // In den Tageszellen stehen nur Tagesaufgaben. Wochen-, Monats- und
-  // Jahresaufgaben führt das Band über dem Gitter, Ideen und Aufgaben ohne
-  // Kategorie das Band darunter.
-  if (kalAufgabenZeigen) {
-    aufgaben.forEach(t => {
-      if (t.kategorie !== 'tag') return;
-      if (!aufgSichtbar(t)) return;
-      const tag = kalAufgabeDatum(t);
-      if (!tag) return;
-      (byDate[tag] = byDate[tag]||[]).push({ _type:'aufgabe', ...t, _abgeleitet: !t.faellig });
-    });
-    // Wochen- und Monatsziele mit Fälligkeitsdatum erscheinen ZUSÄTZLICH in der
-    // Tageszelle dieses Datums — dort wird die Frist sichtbar. Im Band über dem
-    // Gitter stehen sie unabhängig davon weiterhin. Ohne Fälligkeit (z. B. ein
-    // Monatsziel, das nur seinen Ausführungsmonat trägt) bleiben sie nur im Band.
-    aufgaben.forEach(t => {
-      if (t.kategorie !== 'woche' && t.kategorie !== 'monat') return;
-      if (!aufgSichtbar(t)) return;
-      if (!t.faellig) return;
-      (byDate[t.faellig] = byDate[t.faellig]||[]).push({ _type:'aufgabe', ...t, _amFaellig:true });
-    });
-    // Wiederkehrende Aufgaben: nur die anstehende (nicht erledigte) Ausprägung
-    // erscheint, an ihrem Fälligkeitstag. Erledigte Vorkommen bleiben draußen,
-    // damit der Kalender nicht mit der Vergangenheit vollläuft.
-    aufgaben.forEach(t => {
-      if (t.kategorie !== 'wiederkehrend') return;
-      if (!aufgSichtbar(t)) return;
-      if (t.status === 'erledigt') return;
-      if (!t.faellig) return;
-      (byDate[t.faellig] = byDate[t.faellig]||[]).push({ _type:'aufgabe', ...t, _wiederkehrend:true });
-    });
-  }
 
   // Build hotel lookup: add hotel entry to every day in its range
   hotels.forEach(h => {
@@ -6054,9 +5652,6 @@ function renderKalender() {
     }
   });
 
-  renderKalBand(y, m);
-  renderKalFuss();
-
   const grid = document.getElementById('kal-grid');
   grid.innerHTML = '';
 
@@ -6085,238 +5680,6 @@ function renderKalender() {
   }
 }
 
-// ── BÄNDER ÜBER UND UNTER DEM GITTER ────────────────────────────────────────
-// Der Kalender teilt die Aufgaben nach ihrem Zeithorizont auf:
-//   oben   — Jahres-, Monats- und Wochenaufgaben des angezeigten Zeitraums
-//   Zellen — Tagesaufgaben, an ihrem Tag
-//   unten  — Ideen und Aufgaben ohne Kategorie, monatsunabhängig, nur Offenes
-
-// Erledigte ans Ende, sonst nach Fälligkeit, Priorität, Titel.
-function kalCmpBand(a, b) {
-  const ae = a.status === 'erledigt' ? 1 : 0;
-  const be = b.status === 'erledigt' ? 1 : 0;
-  if (ae !== be) return ae - be;
-  if (!a.faellig && b.faellig) return 1;        // ohne Datum ans Ende
-  if (a.faellig && !b.faellig) return -1;
-  if (a.faellig !== b.faellig) return a.faellig < b.faellig ? -1 : 1;
-  const dp = AUFG_PRIO_RANK[a.prioritaet] - AUFG_PRIO_RANK[b.prioritaet];
-  if (dp !== 0) return dp;
-  return (a.titel||'').localeCompare(b.titel||'', 'de');
-}
-
-// Kästchen vor dem Aufgabentitel. Bei Tages-, Wochen- und Monatsaufgaben ist es
-// anklickbar und schaltet zwischen „offen" und „erledigt" um; bei den übrigen
-// Kategorien bleibt es ein reines Zustandszeichen.
-const KAL_ERLEDIGBAR = ['tag','woche','monat','wiederkehrend'];
-
-function kalHakenZeichen(t) {
-  return t.status === 'erledigt' ? '☑' : (t.status === 'inArbeit' ? '◐' : '☐');
-}
-
-function kalHakenEl(t) {
-  const el = document.createElement('span');
-  el.className = 'kal-haken';
-  el.textContent = kalHakenZeichen(t);
-  if (KAL_ERLEDIGBAR.indexOf(t.kategorie) < 0) return el;
-  const erledigt = t.status === 'erledigt';
-  el.classList.add('kal-haken-klick');
-  el.setAttribute('role', 'button');
-  el.setAttribute('tabindex', '0');
-  el.setAttribute('aria-pressed', erledigt ? 'true' : 'false');
-  el.title = erledigt ? 'Klicken: wieder als offen markieren' : 'Klicken: als erledigt markieren';
-  el.setAttribute('aria-label', (t.titel || 'Aufgabe') + ' — ' + el.title);
-  const id = t.id;
-  // Der Klick darf nicht bis zum Pip durchschlagen, sonst öffnet sich der Dialog.
-  el.addEventListener('click', ev => { ev.stopPropagation(); kalToggleErledigt(id); });
-  el.addEventListener('keydown', ev => {
-    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); kalToggleErledigt(id); }
-  });
-  return el;
-}
-
-function kalToggleErledigt(id) {
-  const t = aufgaben.find(x => x.id === id);
-  if (!t || KAL_ERLEDIGBAR.indexOf(t.kategorie) < 0) return;
-  // Eine wiederkehrende Aufgabe wird nicht schlicht abgehakt, sondern rückt vor
-  // bzw. legt ihr nächstes Vorkommen an — wie im Aufgabenblatt.
-  if (t.kategorie === 'wiederkehrend' && t.wdhEinheit) {
-    const msg = wdhBeimErledigen(t);
-    persist();
-    renderKalender();
-    toast(msg);
-    return;
-  }
-  t.status = t.status === 'erledigt' ? 'offen' : 'erledigt';
-  persist();
-  renderKalender();
-  toast(t.status === 'erledigt' ? 'Aufgabe erledigt' : 'Aufgabe wieder offen');
-}
-
-// Setzt Kästchen und Titel in den Pip. Der Titel steht in einem eigenen Element,
-// damit das Kästchen als eigener Klickbereich bestehen bleibt.
-function kalPipBeschriften(pip, t, marke) {
-  pip.appendChild(kalHakenEl(t));
-  if (marke) {
-    const m = document.createElement('span');
-    m.className = 'kal-pip-marke';
-    m.textContent = marke;
-    m.title = marke === 'W' ? 'Wochenziel' : 'Monatsziel';
-    pip.appendChild(m);
-  }
-  // Trägt die Aufgabe eine Beginn-Uhrzeit, steht sie vor dem Titel — bei
-  // gesetzter Endzeit als Spanne. Das spiegelt die Zeitdarstellung der Termine.
-  const zeit = aufgKalZeitText(t);
-  if (zeit) {
-    const z = document.createElement('span');
-    z.className = 'kal-pip-zeit';
-    z.textContent = zeit + ' ';
-    pip.appendChild(z);
-  }
-  const titel = document.createElement('span');
-  titel.className = 'kal-pip-titel';
-  titel.textContent = ' ' + (t.titel || 'Aufgabe');
-  pip.appendChild(titel);
-}
-
-// Zeittext einer Aufgabe für den Kalender: '08:00–16:00', '08:00' oder ''.
-function aufgKalZeitText(t) {
-  const v = t.zeitVon || '';
-  const b = t.zeitBis || '';
-  if (v && b) return v + '–' + b;
-  return v || b || '';
-}
-
-// 'YYYY-MM-DD' → '15.07.'
-function kalKurzDatum(ds) {
-  const p = String(ds||'').split('-');
-  return p.length === 3 ? p[2] + '.' + p[1] + '.' : '';
-}
-
-function kalBandPip(t) {
-  const pip = document.createElement('div');
-  pip.className = 'kal-bpip aufg-kat-' + (t.kategorie || 'ohne') + (t.status === 'erledigt' ? ' done' : '');
-  kalPipBeschriften(pip, t);
-  if (t.faellig) {
-    const dat = document.createElement('span');
-    dat.className = 'kal-bpip-datum';
-    dat.textContent = kalKurzDatum(t.faellig);
-    pip.appendChild(dat);
-  }
-  const proj = projects.find(p => p.id === t.projektId);
-  let zeitraum = '';
-  if (t.kategorie === 'monat' && t.ausfuehrungMonat) {
-    const p = t.ausfuehrungMonat.split('-');
-    zeitraum = 'Ausführung: ' + KAL_MONTHS[parseInt(p[1],10)-1] + ' ' + p[0];
-  } else if (t.kategorie === 'jahr' && t.ausfuehrungJahr) {
-    zeitraum = 'Ausführung: ' + t.ausfuehrungJahr;
-  }
-  pip.title = [
-    aufgKatLabel(t.kategorie),
-    AUFG_STATUS_LABEL[t.status] || '',
-    zeitraum,
-    t.faellig ? 'fällig ' + kalKurzDatum(t.faellig) : 'ohne Fälligkeit',
-    proj ? proj.name : '',
-    t.prioritaet === 'hoch' ? 'Priorität hoch' : ''
-  ].filter(Boolean).join(' · ');
-  const id = t.id;
-  const istIdee = t.kategorie === 'idee';
-  kalBindeOeffnen(pip, istIdee ? () => openEditIdee(id) : () => openEditAufgabe(id),
-    istIdee ? 'Klicken zum Bearbeiten der Idee' : 'Klicken zum Bearbeiten der Aufgabe');
-  if (!istIdee) pip.appendChild(kalKopierEl(t));
-  pip.appendChild(kalVerbergEl(t));
-  pip.appendChild(kalLoeschEl(t));
-  return pip;
-}
-
-function kalBandZeile(titel, aufbauen) {
-  const row = document.createElement('div');
-  row.className = 'kal-band-row';
-  const lbl = document.createElement('div');
-  lbl.className = 'kal-band-title';
-  lbl.textContent = titel;
-  row.appendChild(lbl);
-  const items = document.createElement('div');
-  items.className = 'kal-band-items';
-  aufbauen(items);
-  if (!items.childElementCount) {
-    const leer = document.createElement('span');
-    leer.className = 'kal-band-leer';
-    leer.textContent = 'keine';
-    items.appendChild(leer);
-  }
-  row.appendChild(items);
-  return row;
-}
-
-function renderKalBand(y, m) {
-  const band = document.getElementById('kal-band');
-  if (!band) return;
-  band.innerHTML = '';
-  const zeigen = kalAufgabenZeigen && kalAnsicht !== 'verfuegbarkeit';
-  band.style.display = zeigen ? '' : 'none';
-  if (!zeigen) return;
-
-  const jahrStr  = String(y);
-  const monatStr = y + '-' + String(m+1).padStart(2,'0');
-
-  // Jahres- und Monatsaufgaben hängen an ihrem AUSFÜHRUNGSzeitraum, nicht an der
-  // Fälligkeit. Wochenaufgaben haben keinen eigenen Zeitraum und richten sich
-  // weiterhin nach der Fälligkeit.
-  const jahresaufgaben  = aufgaben.filter(t => t.kategorie === 'jahr'  && t.ausfuehrungJahr  === jahrStr && aufgSichtbar(t)).sort(kalCmpBand);
-  const monatsaufgaben  = aufgaben.filter(t => t.kategorie === 'monat' && t.ausfuehrungMonat === monatStr && aufgSichtbar(t)).sort(kalCmpBand);
-  const wochenaufgaben  = aufgaben.filter(t => t.kategorie === 'woche' && t.faellig && t.faellig.slice(0,7) === monatStr && aufgSichtbar(t)).sort(kalCmpBand);
-
-  band.appendChild(kalBandZeile('Jahr ' + y, items => {
-    jahresaufgaben.forEach(t => items.appendChild(kalBandPip(t)));
-  }));
-
-  band.appendChild(kalBandZeile(KAL_MONTHS[m], items => {
-    monatsaufgaben.forEach(t => items.appendChild(kalBandPip(t)));
-  }));
-
-  // Wochenaufgaben des angezeigten Monats, nach Kalenderwoche gruppiert
-  band.appendChild(kalBandZeile('Wochen', items => {
-    const wochen = new Map();
-    wochenaufgaben.forEach(t => {
-      const p = t.faellig.split('-').map(Number);
-      const kw = isoKalenderwoche(new Date(p[0], p[1]-1, p[2]));
-      if (!wochen.has(kw)) wochen.set(kw, []);
-      wochen.get(kw).push(t);
-    });
-    [...wochen.keys()].sort((a,b) => a-b).forEach(kw => {
-      const grp = document.createElement('span');
-      grp.className = 'kal-band-kw';
-      grp.textContent = 'KW ' + kw;
-      items.appendChild(grp);
-      wochen.get(kw).forEach(t => items.appendChild(kalBandPip(t)));
-    });
-  }));
-}
-
-// Unter dem Gitter: Ideen und Aufgaben ohne Kategorie. Beides sind Dinge ohne
-// Zeithorizont, deshalb ohne Monatsbezug — die Fußzeile bleibt beim Blättern
-// gleich. Erledigtes wird ausgeblendet, sonst wüchse die Liste unbegrenzt.
-function renderKalFuss() {
-  const fuss = document.getElementById('kal-fuss');
-  if (!fuss) return;
-  fuss.innerHTML = '';
-  const zeigen = kalAufgabenZeigen && kalAnsicht !== 'verfuegbarkeit';
-  fuss.style.display = zeigen ? '' : 'none';
-  if (!zeigen) return;
-
-  const offen = k => aufgaben
-    .filter(t => (t.kategorie || '') === k && t.status !== 'erledigt' && aufgSichtbar(t))
-    .sort(kalCmpBand);
-
-  fuss.appendChild(kalBandZeile('Ohne Kategorie', items => {
-    offen('').forEach(t => items.appendChild(kalBandPip(t)));
-  }));
-
-  fuss.appendChild(kalBandZeile('Ideen', items => {
-    offen('idee').forEach(t => items.appendChild(kalBandPip(t)));
-  }));
-}
-
 // 'YYYY-MM-DD' aus lokalen Gettern.
 function kalDatumStr(d) {
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
@@ -6340,52 +5703,6 @@ function isoKalenderwoche(tag) {
 // Macht einen Eintrag anklickbar und per Tastatur erreichbar. Der Kalender
 // zeichnet sich nach dem Schließen des Dialogs selbst neu — darum kümmert sich
 // kalRefreshIfActive() in den jeweiligen Speicherfunktionen.
-// Kleiner Kopier-Knopf für einen Aufgaben-Pip. Der Klick darf nicht bis zum Pip
-// durchschlagen, sonst öffnete sich zusätzlich der Bearbeiten-Dialog. Ideen
-// bekommen keinen — sie führen in einen anderen Dialog.
-function kalKopierEl(t) {
-  const el = document.createElement('span');
-  el.className = 'kal-pip-copy';
-  el.textContent = '⧉';
-  el.setAttribute('role', 'button');
-  el.setAttribute('tabindex', '0');
-  el.title = 'Aufgabe kopieren';
-  el.setAttribute('aria-label', (t.titel || 'Aufgabe') + ' kopieren');
-  const id = t.id;
-  el.addEventListener('click', ev => { ev.stopPropagation(); copyAufgabe(id); });
-  el.addEventListener('keydown', ev => {
-    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); copyAufgabe(id); }
-  });
-  return el;
-}
-
-// Kleiner Pip-Knopf, der eine Aktion mit Klick/Tastatur auslöst und die Weitergabe
-// an den Pip unterdrückt (sonst öffnete sich zusätzlich der Bearbeiten-Dialog).
-function kalPipAktionEl(zeichen, titel, aktion) {
-  const el = document.createElement('span');
-  el.className = 'kal-pip-copy';
-  el.textContent = zeichen;
-  el.setAttribute('role', 'button');
-  el.setAttribute('tabindex', '0');
-  el.title = titel;
-  el.addEventListener('click', ev => { ev.stopPropagation(); aktion(); });
-  el.addEventListener('keydown', ev => {
-    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); aktion(); }
-  });
-  return el;
-}
-
-function kalVerbergEl(t) {
-  const id = t.id;
-  return kalPipAktionEl(t.verborgen ? '🙉' : '🙈', t.verborgen ? 'Wieder einblenden' : 'Ausblenden', () => aufgToggleVerborgen(id));
-}
-
-function kalLoeschEl(t) {
-  const id = t.id;
-  const idee = t.kategorie === 'idee';
-  return kalPipAktionEl('🗑', 'Löschen', () => { idee ? deleteIdee(id) : deleteAufgabe(id); });
-}
-
 function kalBindeOeffnen(pip, oeffnen, hinweis) {
   pip.setAttribute('role', 'button');
   pip.setAttribute('tabindex', '0');
@@ -6396,7 +5713,7 @@ function kalBindeOeffnen(pip, oeffnen, hinweis) {
   });
 }
 
-// Nach Änderungen an Terminen, Aufgaben oder Hotels muss der Kalender neu
+// Nach Änderungen an Terminen oder Hotels muss der Kalender neu
 // gezeichnet werden, sofern er gerade sichtbar ist.
 function kalRefreshIfActive() {
   const pane = document.querySelector('.pane.active');
@@ -6780,21 +6097,11 @@ function kalCell(d, dateStr, otherMonth, isWeekend, isToday, evts) {
     return cell;
   }
 
-  // Aufgaben stehen über den Terminen; Tagesaufgaben zuoberst.
-  // Getrennte Obergrenzen, damit viele Aufgaben nicht sämtliche Termine
-  // aus der Zelle drängen.
   // Aufgeklappt gibt es keine Obergrenze — dann steht alles in der Zelle.
-  const KAL_MAX_AUFG   = offen ? Infinity : 3;
   const KAL_MAX_TERMIN = offen ? Infinity : kalMaxTermine();
-  const aufgabenDesTages = evts.filter(e => e._type === 'aufgabe').sort(kalCmpAufgabe);
-  const uebrige          = evts.filter(e => e._type !== 'aufgabe').sort((a,b) => kalCmpEintrag(a, b, dateStr));
+  const uebrige = evts.slice().sort((a,b) => kalCmpEintrag(a, b, dateStr));
 
   let shown = 0;
-
-  aufgabenDesTages.slice(0, KAL_MAX_AUFG).forEach(t => {
-    cell.appendChild(kalAufgabePip(t));
-    shown++;
-  });
 
   const sichtbar = uebrige.slice(0, KAL_MAX_TERMIN);
   // Die berechnete Zeile gehört zwischen zwei Termine — auch dann, wenn
@@ -6869,24 +6176,22 @@ function kalCell(d, dateStr, otherMonth, isWeekend, isToday, evts) {
   });
 
   if (evts.length > shown) {
-    const verborgen = aufgabenDesTages.slice(KAL_MAX_AUFG).map(t => t.titel || 'Aufgabe')
-      .concat(uebrige.slice(KAL_MAX_TERMIN).map(e =>
+    const verborgen = uebrige.slice(KAL_MAX_TERMIN).map(e =>
         e._type === 'hotel' ? e.hotel
           : e._type === 'privat' ? (e.bezeichnung || 'Sonstiger Termin')
           : e._type === 'uebergang' ? uebStrecke(e)
-          : (e.thema || 'Termin')));
+          : (e.thema || 'Termin'));
     cell.appendChild(kalMehrEl(dateStr, '+'+(evts.length-shown)+' weitere',
       'Klicken zum Aufklappen:\n' + verborgen.join('\n')));
-  } else if (offen && (aufgabenDesTages.length > 3 || uebrige.length > kalMaxTermine())) {
+  } else if (offen && uebrige.length > kalMaxTermine()) {
     // Nur anbieten, wenn die Zelle zugeklappt tatsächlich kürzen würde.
     cell.appendChild(kalMehrEl(dateStr, '− weniger', 'Klicken zum Zuklappen'));
   }
   return cell;
 }
 
-// An welchem Tag steht eine Aufgabe im Kalender? Die Fälligkeit hat Vorrang;
-// ohne sie zählt das Datum des zugeordneten Termins. Aufgaben ohne beides
-// (etwa Ideen) erscheinen im Kalender nicht.
+// Welches Datum trägt eine frühere Aufgabe? Die Fälligkeit hat Vorrang; ohne
+// sie zählt das Datum des zugeordneten Termins. Gebraucht nur noch vom Umzug.
 function kalAufgabeDatum(t) {
   if (t.faellig) return t.faellig;
   if (t.terminId) {
@@ -6947,56 +6252,6 @@ function kalCmpEintrag(a, b, dateStr) {
 function kalZeitspanne(e) {
   if (e.beginn && e.ende) return e.beginn + '–' + e.ende;
   return e.beginn || '';
-}
-
-// Tagesaufgaben zuerst, dann übrige Kategorien; innerhalb dessen offene vor
-// erledigten, danach nach Priorität und Titel.
-function kalCmpAufgabe(a, b) {
-  // Aufgaben mit Beginnzeit stehen oben, aufsteigend nach Uhrzeit; Aufgaben
-  // ohne Zeit folgen danach in der bisherigen Ordnung.
-  const av = a.zeitVon || '', bv = b.zeitVon || '';
-  if (av && !bv) return -1;
-  if (!av && bv) return 1;
-  if (av && bv && av !== bv) return av < bv ? -1 : 1;
-  const at = a.kategorie === 'tag' ? 0 : 1;
-  const bt = b.kategorie === 'tag' ? 0 : 1;
-  if (at !== bt) return at - bt;
-  const ae = a.status === 'erledigt' ? 1 : 0;
-  const be = b.status === 'erledigt' ? 1 : 0;
-  if (ae !== be) return ae - be;
-  const dp = AUFG_PRIO_RANK[a.prioritaet] - AUFG_PRIO_RANK[b.prioritaet];
-  if (dp !== 0) return dp;
-  return (a.titel||'').localeCompare(b.titel||'', 'de');
-}
-
-function kalAufgabePip(t) {
-  const pip = document.createElement('div');
-  let cls = 'kal-pip kal-pip-aufgabe';
-  if (t.kategorie === 'tag')      cls += ' tagesaufgabe';
-  if (t._amFaellig)               cls += ' amfaellig';
-  if (t._wiederkehrend)           cls += ' amfaellig wiederkehrend';
-  if (t.status === 'erledigt')    cls += ' done';
-  pip.className = cls;
-  // Am Fälligkeitstag ein kleines Kürzel voran, damit ein Wochen-/Monatsziel in
-  // der Tageszelle nicht mit einer Tagesaufgabe verwechselt wird.
-  const marke = t._wiederkehrend ? '🔁' : (t._amFaellig ? (t.kategorie === 'woche' ? 'W' : 'M') : '');
-  kalPipBeschriften(pip, t, marke);
-  const proj = projects.find(p => p.id === t.projektId);
-  pip.title = [
-    aufgKatLabel(t.kategorie),
-    t._wiederkehrend ? ('Wiederholung: ' + wdhText(t) + (t.wdhModus === 'vorkommen' ? ' · Vorkommen' : ' · rückt vor')) : '',
-    (t._amFaellig || t._wiederkehrend) ? 'am Fälligkeitstag' : '',
-    AUFG_STATUS_LABEL[t.status] || '',
-    proj ? proj.name : '',
-    t._abgeleitet ? 'Datum vom zugeordneten Termin' : '',
-    t.prioritaet === 'hoch' ? 'Priorität hoch' : ''
-  ].filter(Boolean).join(' · ');
-  const id = t.id;
-  kalBindeOeffnen(pip, () => openEditAufgabe(id), 'Klicken zum Bearbeiten der Aufgabe');
-  pip.appendChild(kalKopierEl(t));
-  pip.appendChild(kalVerbergEl(t));
-  pip.appendChild(kalLoeschEl(t));
-  return pip;
 }
 
 // ── VENUE MANAGER ────────────────────────────────────────────────────────────
@@ -7645,8 +6900,9 @@ function renderPrivatList() {
 
 
 // ── UMZUG DER AUFGABEN (v167) ────────────────────────────────────────────────
-// Einmalige Übernahme der Aufgaben mit Datum in die sonstigen Termine, bevor der
-// Aufgabenbereich entfällt. Regel: Uhrzeit von–bis → Termin (belegt Zeit),
+// Übernahme der früheren Aufgaben mit Datum in die sonstigen Termine. Der
+// Aufgabenbereich selbst ist seit v168 entfernt; diese Karte ist der einzige
+// Zugang zu dem, was noch gespeichert ist. Regel: Uhrzeit von–bis → Termin (belegt Zeit),
 // sonst → Erinnerung. Ideen, Aufgaben ohne Datum und Archiviertes können keine
 // Termine werden; sie bleiben im Speicher und lassen sich als Text auslagern.
 
@@ -7731,15 +6987,28 @@ function renderAufgUmzug() {
   if (!aufgaben.length) { card.style.display = 'none'; return; }
   const plan = aufgUmzugPlan();
   const n = plan.termine.length + plan.erinnerungen.length;
+  // Ist nur noch der Rest ohne Datum übrig, lässt sich der Hinweis wegklicken.
+  let aus = false;
+  try { aus = localStorage.getItem(SK_UMZUG_AUS) === '1'; } catch(e) {}
+  if (!n && aus) { card.style.display = 'none'; return; }
   card.style.display = '';
+  document.getElementById('aufg-umzug-aus-btn').style.display = n ? 'none' : '';
   document.getElementById('aufg-umzug-text').innerHTML = n
-    ? 'Im Aufgabenbereich liegen <b>' + n + '</b> Einträge mit Datum: <b>' + plan.termine.length + '</b> mit Uhrzeit von–bis werden <b>Termine</b>, <b>'
+    ? 'Aus dem früheren Aufgabenbereich sind noch <b>'  + n + '</b> Einträge mit Datum gespeichert: <b>' + plan.termine.length + '</b> mit Uhrzeit von–bis werden <b>Termine</b>, <b>'
       + plan.erinnerungen.length + '</b> werden <b>Erinnerungen</b>. Notizen und Unteraufgaben wandern in das Notizfeld.'
       + (plan.rest.length ? '<br><b>' + plan.rest.length + '</b> weitere (Ideen, Aufgaben ohne Datum, Archiv) können keine Termine werden und bleiben unverändert gespeichert.' : '')
       + '<br>Vor dem Umzug lädt die App eine vollständige Sicherung herunter.'
-    : 'Alle Aufgaben mit Datum sind übernommen. <b>' + plan.rest.length + '</b> Einträge ohne Datum (Ideen, Aufgaben ohne Datum, Archiv) bleiben gespeichert und lassen sich als Textdatei auslagern.';
+    : 'Aus dem früheren Aufgabenbereich sind noch <b>' + plan.rest.length + '</b> Einträge ohne Datum gespeichert (Ideen, Aufgaben ohne Datum, Archiv). Sie lassen sich als Textdatei auslagern.';
   document.getElementById('aufg-umzug-btn').style.display = n ? '' : 'none';
   document.getElementById('aufg-umzug-rest-btn').style.display = plan.rest.length ? '' : 'none';
+}
+
+const SK_UMZUG_AUS = 'terminverwaltung_umzug_aus';
+
+function aufgUmzugAusblenden() {
+  try { localStorage.setItem(SK_UMZUG_AUS, '1'); } catch(e) {}
+  renderAufgUmzug();
+  toast('Hinweis ausgeblendet — die Einträge bleiben gespeichert');
 }
 
 function aufgUmzugStarten() {
@@ -7749,14 +7018,13 @@ function aufgUmzugStarten() {
   if (!confirm(paare.length + ' Aufgaben in die sonstigen Termine übernehmen?\n\n'
       + plan.termine.length + ' als Termin (belegt Zeit)\n'
       + plan.erinnerungen.length + ' als Erinnerung\n\n'
-      + 'Zuvor wird eine vollständige Sicherung heruntergeladen. Die übernommenen Aufgaben verschwinden aus dem Aufgabenbereich.')) return;
+      + 'Zuvor wird eine vollständige Sicherung heruntergeladen. Die übernommenen Aufgaben werden danach aus dem Speicher entfernt.')) return;
   exportData();                                   // Sicherung des Standes davor
   const weg = new Set(paare.map(p => p.aufgabe.id));
   paare.forEach(p => privat.push(p.eintrag));
   aufgaben = aufgaben.filter(t => !weg.has(t.id));
   persist();
   renderPrivatList();
-  renderAufgabenUeberall();
   kalRefreshIfActive();
   toast(paare.length + ' Aufgaben übernommen: ' + plan.termine.length + ' Termine, ' + plan.erinnerungen.length + ' Erinnerungen');
 }
@@ -9052,7 +8320,6 @@ const mmMonths = {
   projekt:  { set: new Set(), init: false },
   kunde:    { set: new Set(), init: false },
   inhalte:  { set: new Set(), init: false },
-  aufgaben: { set: new Set(), init: false },
   verf:     { set: new Set(), init: false },
 };
 const MM_MONTHNAMES = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -9062,14 +8329,11 @@ function mmRender(key) {
   if (key === 'projekt')  return renderListeProjekt();
   if (key === 'kunde')    return renderListeKunde();
   if (key === 'inhalte')  return renderListeInhalte();
-  if (key === 'aufgaben') return renderAufgabenList();
   if (key === 'verf')     return renderVerfTabelle();
 }
 function mmAvailableMonths(key) {
   let set;
-  if (key === 'aufgaben') {
-    set = new Set(aufgaben.filter(t => t.faellig).map(t => t.faellig.slice(0,7)));
-  } else if (key === 'verf') {
+  if (key === 'verf') {
     set = new Set(appointments.filter(a => a.datum).map(a => a.datum.slice(0,7)));
     privat.forEach(e => { if (e.von) set.add(e.von.slice(0,7)); if (e.bis) set.add(e.bis.slice(0,7)); });
   } else {
@@ -9081,7 +8345,7 @@ function mmAvailableMonths(key) {
 function mmEnsureInit(key) {
   const st = mmMonths[key];
   if (!st.init) {
-    st.set = (key === 'aufgaben') ? new Set() : new Set([currentMonthStr()]);
+    st.set = new Set([currentMonthStr()]);
     st.init = true;
   }
 }
@@ -9161,18 +8425,14 @@ function mmPass(key, a) {
 const apProjekte = {
   datum:    { set: new Set() },
   projekt:  { set: new Set() },
-  aufgaben: { set: new Set() },
 };
 function apRender(key) {
   if (key === 'datum')    return renderListeDatum();
   if (key === 'projekt')  return renderListeProjekt();
-  if (key === 'aufgaben') return renderAufgabenList();
 }
-// Gibt es Termine bzw. Aufgaben ohne zugeordneten Auftrag?
+// Gibt es Termine ohne zugeordneten Auftrag?
 function apHasOhne(key) {
-  return (key === 'aufgaben')
-    ? aufgaben.some(t => !t.projektId)
-    : appointments.some(a => !a.projektId);
+  return appointments.some(a => !a.projektId);
 }
 function apTogglePop(key) {
   const pop = document.getElementById('ap-pop-'+key);
@@ -9399,1849 +8659,10 @@ function printListeInhalte() {
   reopened.forEach(p => p.classList.remove('open'));
 }
 
-// ── AUFGABEN ────────────────────────────────────────────────────────────────
-// Etappe A: freie und auftragsbezogene Aufgaben.
-// Die Felder terminId, regelId, occurrenceKey, faelligManuell und verwaist sind
-// für die Regel-Expansion (Etappe B) reserviert und behalten hier ihren
-// Vorgabewert. Virtuelle, aus Regeln erzeugte Aufgaben gibt es noch nicht.
-
-// Kategorien: vier Zeithorizonte plus „Idee" (Reifegrad, meist ohne Fälligkeit).
-// ── IDEEN ─────────────────────────────────────────────────────────────────────
-// Ideen sind Aufgaben mit der Kategorie 'idee', bekommen aber ein eigenes Blatt:
-// eine Bezeichnung und ein Inhaltsfeld, sonst nichts. Bestandsdaten bleiben
-// unangetastet — die Trennung ist rein eine Frage der Masken und der Listen.
-
-let editingIdeeId = null;
-
-function ideen() {
-  return aufgaben.filter(t => t.kategorie === 'idee');
-}
-
-function initIdeenForm() {
-  const host = document.getElementById('i-inhalt-host');
-  if (host && !host.innerHTML.trim()) {
-    host.innerHTML = rtEditorHtml('i-inhalt', '', 'Inhalt der Idee — darf leer bleiben…', '');
-    document.getElementById('i-inhalt').classList.add('rt-gross');
-  }
-}
-
-function renderIdeen() {
-  initIdeenForm();
-  renderIdeenList();
-}
-
-function saveIdee() {
-  const el = document.getElementById('i-titel');
-  const titel = el.value.trim();
-  if (!titel) { alert('Bitte eine Bezeichnung eingeben.'); el.focus(); return; }
-  const neu = neueAufgabe({
-    titel: titel,
-    notiz: rtValue(document.getElementById('i-inhalt')),
-    kategorie: 'idee',
-    status: 'offen',
-    prioritaet: 'normal'
-  });
-  aufgaben.push(neu);
-  // Neue Idee an den Anfang der offenen Ideen setzen, dann normalisieren.
-  neu.ideeSort = -1;
-  ideeReindex(ideenAlleGeordnet());
-  persist();
-  el.value = '';
-  const ed = document.getElementById('i-inhalt');
-  if (ed) ed.innerHTML = '';
-  renderIdeenList();
-  kalRefreshIfActive();
-  toast('Idee gespeichert');
-}
-
-function openEditIdee(id) {
-  const t = aufgaben.find(x => x.id === id);
-  if (!t) return;
-  editingIdeeId = id;
-  document.getElementById('ei-titel').value = t.titel || '';
-  document.getElementById('ei-inhalt-host').innerHTML =
-    rtEditorHtml('ei-inhalt', t.notiz || '', 'Inhalt der Idee — darf leer bleiben…', '');
-  document.getElementById('ei-inhalt').classList.add('rt-gross');
-  document.getElementById('modal-idee').classList.add('open');
-}
-
-function closeModalIdee(e) {
-  if (e && e.target !== document.getElementById('modal-idee')) return;
-  document.getElementById('modal-idee').classList.remove('open');
-  editingIdeeId = null;
-}
-
-function updateIdee() {
-  const t = aufgaben.find(x => x.id === editingIdeeId);
-  if (!t) return;
-  const titel = document.getElementById('ei-titel').value.trim();
-  if (!titel) { alert('Bitte eine Bezeichnung eingeben.'); return; }
-  t.titel = titel;
-  t.notiz = rtValue(document.getElementById('ei-inhalt'));
-  persist();
-  document.getElementById('modal-idee').classList.remove('open');
-  editingIdeeId = null;
-  renderIdeenList();
-  kalRefreshIfActive();
-  toast('Idee aktualisiert');
-}
-
-// Löscht die gerade im Dialog geöffnete Idee — mit Rückfrage, weil der Dialog
-// die Bezeichnung noch anzeigt und ein Fehlgriff sonst unbemerkt bliebe.
-function deleteIdeeAusModal() {
-  const t = aufgaben.find(x => x.id === editingIdeeId);
-  if (!t) return;
-  if (!confirm('Idee „' + (t.titel || 'Idee') + '" wirklich löschen?')) return;
-  aufgaben = aufgaben.filter(x => x.id !== t.id);
-  persist();
-  document.getElementById('modal-idee').classList.remove('open');
-  editingIdeeId = null;
-  renderIdeenList();
-  kalRefreshIfActive();
-  toast('Idee entfernt');
-}
-
-function deleteIdee(id) {
-  const t = aufgaben.find(x => x.id === id);
-  if (t && !confirm('Idee „' + (t.titel || 'Idee') + '" wirklich löschen?')) return;
-  aufgaben = aufgaben.filter(x => x.id !== id);
-  persist();
-  renderIdeenList();
-  renderListeAufgaben();
-  renderArchiv();
-  kalRefreshIfActive();
-  toast('Idee entfernt');
-}
-
-// Ideen tragen keinen Zeitplan, aber einen Status: erledigte verschwinden aus
-// dem Kalenderfuß, sonst wüchse die Liste dort unbegrenzt.
-function toggleIdeeErledigt(id) {
-  const t = aufgaben.find(x => x.id === id);
-  if (!t) return;
-  t.status = t.status === 'erledigt' ? 'offen' : 'erledigt';
-  t.erledigtAm = t.status === 'erledigt' ? new Date().toISOString() : null;
-  persist();
-  renderIdeenList();
-  kalRefreshIfActive();
-}
-
-function renderIdeenList() {
-  const el = document.getElementById('ideen-list');
-  if (!el) return;
-  renderSichtControls();
-  const list = ideen().filter(aufgSichtbar).sort(ideeCmp);
-  const cnt = document.getElementById('i-count');
-  if (cnt) cnt.textContent = list.length;
-  if (!list.length) {
-    el.innerHTML = '<div class="empty">Noch keine Ideen erfasst.</div>';
-    return;
-  }
-  el.innerHTML = list.map(t => {
-    const erledigt = t.status === 'erledigt';
-    const hatInhalt = (t.notiz && !rtIsEmpty(t.notiz));
-    // Der Inhalt ist standardmäßig eingeklappt, damit die Liste übersichtlich
-    // bleibt; ein Knopf blendet ihn je Idee ein.
-    const inhalt = hatInhalt
-      ? '<div class="idee-inhalt" id="idee-inhalt-' + t.id + '" style="display:none;">' + rtSanitize(t.notiz) + '</div>'
-      : '';
-    const inhaltBtn = hatInhalt
-      ? '<button class="btn" id="idee-inhalt-btn-' + t.id + '" onclick="ideeInhaltUmschalten(\'' + t.id + '\')">Inhalt</button>'
-      : '';
-    const verbMarke = t.verborgen ? ' <span class="verborgen-marke" title="Ausgeblendet">ausgeblendet</span>' : '';
-    const griff = '<span class="idee-griff" draggable="true" title="Zum Umsortieren ziehen"'
-      + ' ondragstart="ideeDragStart(event,\'' + t.id + '\')" ondragend="ideeDragEnd()">⠿</span>';
-    const pfeile = '<span class="idee-pfeile">'
-      + '<button class="idee-pfeil" title="Nach oben" onclick="ideeVerschieben(\'' + t.id + '\',-1,event)">▲</button>'
-      + '<button class="idee-pfeil" title="Nach unten" onclick="ideeVerschieben(\'' + t.id + '\',1,event)">▼</button>'
-      + '</span>';
-    return '<div class="idee-row' + (erledigt ? ' done' : '') + (t.verborgen ? ' verborgen' : '') + '" data-idee="' + t.id + '"'
-      + ' ondragover="ideeDragOver(event)" ondrop="ideeDropOn(event,\'' + t.id + '\')">'
-      + griff
-      + pfeile
-      + '<button class="idee-haken" title="' + (erledigt ? 'Wieder als offen markieren' : 'Als erledigt markieren') + '"'
-      +   ' aria-pressed="' + (erledigt ? 'true' : 'false') + '"'
-      +   ' onclick="toggleIdeeErledigt(\'' + t.id + '\')">' + (erledigt ? '☑' : '☐') + '</button>'
-      + '<div class="idee-body">'
-      +   '<div class="idee-titel">' + esc(t.titel || 'Idee') + verbMarke + '</div>'
-      +   inhalt
-      +   '<div class="appt-actions" style="display:flex;gap:6px;margin-top:7px;">'
-      +     inhaltBtn
-      +     '<button class="btn btn-edit" onclick="openEditIdee(\'' + t.id + '\')">Bearbeiten</button>'
-      +     '<button class="btn" onclick="aufgToggleVerborgen(\'' + t.id + '\',event)" title="' + (t.verborgen ? 'Wieder einblenden' : 'Ausblenden, ohne zu löschen') + '">' + (t.verborgen ? 'Einblenden' : 'Ausblenden') + '</button>'
-      +     (erledigt ? '<button class="btn" onclick="archivieren(\'' + t.id + '\',event)" title="Ins Archiv verschieben (nicht löschen)">Archivieren</button>' : '')
-      +     '<button class="btn btn-danger" onclick="deleteIdee(\'' + t.id + '\')">Entfernen</button>'
-      +   '</div>'
-      + '</div>'
-      + '</div>';
-  }).join('');
-}
-
-// Blendet einen Inhaltsblock ein oder aus und passt die Knopfbeschriftung an.
-function toggleInhaltBox(boxId, btnId) {
-  const box = document.getElementById(boxId);
-  const btn = document.getElementById(btnId);
-  if (!box) return;
-  const zeigen = (box.style.display === 'none' || !box.style.display);
-  box.style.display = zeigen ? 'block' : 'none';
-  if (btn) btn.textContent = zeigen ? 'Inhalt verbergen' : 'Inhalt';
-}
-
-// Blendet den Inhalt einer Idee im Blatt „Ideen" ein oder aus.
-function ideeInhaltUmschalten(id) {
-  toggleInhaltBox('idee-inhalt-' + id, 'idee-inhalt-btn-' + id);
-}
-
-// ── ZEITRAUM EINER AUFGABE ────────────────────────────────────────────────────
-// Eine Aufgabe trägt keinen eigenen Zeitraum, sondern erbt ihn aus ihrer
-// Kategorie: eine Monatsaufgabe läuft über ihren Ausführungsmonat, eine
-// Wochenaufgabe von Montag bis Sonntag der Fälligkeitswoche. Wer davon abweichen
-// will, trägt zeitraumVon/zeitraumBis von Hand ein — die haben dann Vorrang.
-
-// Letzter Tag eines Monats, 'YYYY-MM' → 'YYYY-MM-DD'. Der 0. des Folgemonats ist
-// der Monatsletzte; lokale Getter, nie toISOString.
-function monatsLetzter(ym) {
-  const t = String(ym||'').split('-');
-  if (t.length < 2) return '';
-  const d = new Date(Number(t[0]), Number(t[1]), 0);
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
-
-function datumZuStr(d) {
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
-
-// Montag und Sonntag der Woche, in der 'YYYY-MM-DD' liegt.
-function wochenSpanne(ds) {
-  const t = String(ds||'').split('-').map(Number);
-  if (t.length < 3) return { von:'', bis:'' };
-  const d = new Date(t[0], t[1]-1, t[2]);
-  const dow = (d.getDay() + 6) % 7;              // Mo=0 … So=6
-  const mo = new Date(t[0], t[1]-1, t[2] - dow);
-  const so = new Date(t[0], t[1]-1, t[2] - dow + 6);
-  return { von: datumZuStr(mo), bis: datumZuStr(so) };
-}
-
-// Der abgeleitete Zeitraum ohne Rücksicht auf manuelle Angaben.
-function aufgZeitraumAbgeleitet(t) {
-  if (t.kategorie === 'jahr' && t.ausfuehrungJahr) {
-    return { von: t.ausfuehrungJahr + '-01-01', bis: t.ausfuehrungJahr + '-12-31' };
-  }
-  if (t.kategorie === 'monat' && t.ausfuehrungMonat) {
-    return { von: t.ausfuehrungMonat + '-01', bis: monatsLetzter(t.ausfuehrungMonat) };
-  }
-  if (t.kategorie === 'woche' && t.faellig) {
-    return wochenSpanne(t.faellig);
-  }
-  if (t.faellig) return { von: t.faellig, bis: t.faellig };   // Tagesaufgaben, Ideen, ohne Kategorie
-  return { von: '', bis: '' };
-}
-
-// Der geltende Zeitraum: manuelle Angabe schlägt Ableitung, jeweils einzeln.
-function aufgZeitraum(t) {
-  const abg = aufgZeitraumAbgeleitet(t);
-  const von = t.zeitraumVon || abg.von;
-  const bis = t.zeitraumBis || abg.bis;
-  return {
-    von, bis,
-    vonManuell: !!t.zeitraumVon,
-    bisManuell: !!t.zeitraumBis,
-    abgeleitetVon: abg.von,
-    abgeleitetBis: abg.bis
-  };
-}
-
-// '01.09.2026 – 30.09.2026', '11.09.2026' oder 'ohne Zeitraum'
-function aufgZeitraumText(t) {
-  const z = aufgZeitraum(t);
-  if (!z.von && !z.bis) return 'ohne Zeitraum';
-  const f = ds => { const p = ds.split('-'); return p[2]+'.'+p[1]+'.'+p[0]; };
-  if (z.von && z.bis && z.von !== z.bis) return f(z.von) + ' – ' + f(z.bis);
-  return f(z.von || z.bis);
-}
-
-// Zeigt unter den Zeitraumfeldern, was ohne manuelle Angabe gälte.
-function aufgSyncZeitraumHinweis(prefix) {
-  const el = document.getElementById(prefix + '-zeitraum-hinweis');
-  if (!el) return;
-  const kat = (document.getElementById(prefix + '-kategorie')||{}).value || '';
-  const abg = aufgZeitraumAbgeleitet({
-    kategorie: kat,
-    faellig: (document.getElementById(prefix + '-faellig')||{}).value || '',
-    ausfuehrungMonat: (document.getElementById(prefix + '-ausf-monat')||{}).value || '',
-    ausfuehrungJahr: (document.getElementById(prefix + '-ausf-jahr')||{}).value || ''
-  });
-  el.textContent = (abg.von || abg.bis)
-    ? 'Abgeleitet: ' + aufgZeitraumText({ zeitraumVon:'', zeitraumBis:'', kategorie:kat,
-        faellig:(document.getElementById(prefix + '-faellig')||{}).value || '',
-        ausfuehrungMonat:(document.getElementById(prefix + '-ausf-monat')||{}).value || '',
-        ausfuehrungJahr:(document.getElementById(prefix + '-ausf-jahr')||{}).value || '' })
-    : 'Ohne Fälligkeit oder Ausführungszeitraum lässt sich nichts ableiten.';
-}
-
-// Steht eine Fälligkeit, sollen Beginn und Ende standardmäßig auf denselben Tag
-// zeigen. Ein bewusst abweichend gesetztes Datum bleibt aber unangetastet —
-// gespiegelt wird nur in leere Felder. Die Uhrzeiten bleiben leer; sie trägt der
-// Nutzer selbst ein.
-function aufgFaelligSpiegeln(prefix) {
-  const f = (document.getElementById(prefix + '-faellig')||{}).value || '';
-  if (!f) return;
-  const von = document.getElementById(prefix + '-zr-von');
-  const bis = document.getElementById(prefix + '-zr-bis');
-  if (von && !von.value) von.value = f;
-  if (bis && !bis.value) bis.value = f;
-}
-
-function aufgLiesZeitraumFelder(prefix) {
-  const g = id => (document.getElementById(prefix + id)||{}).value || '';
-  const v = g('-zr-von');
-  const b = g('-zr-bis');
-  const zv = g('-zeit-von');
-  const zb = g('-zeit-bis');
-  if (v && b && b < v) { alert('Das Ende des Zeitraums darf nicht vor dem Beginn liegen.'); return null; }
-  // Liegen Beginn und Ende am selben Tag und tragen beide eine Uhrzeit, darf die
-  // Endzeit nicht vor der Anfangszeit liegen.
-  const gleicherTag = (v || b) && (v === b || (!v && !b));
-  if (gleicherTag && zv && zb && zb < zv) { alert('Die Endzeit liegt vor der Anfangszeit.'); return null; }
-  return { zeitraumVon: v, zeitraumBis: b, zeitVon: zv, zeitBis: zb };
-}
-
-
-// ── AUSGABE: LISTE · AUFGABEN ─────────────────────────────────────────────────
-// Vier Gruppen nach Kategorie, jede aufklappbar. Sortiert wird innerhalb der
-// Gruppe nach Beginn oder Ende des Zeitraums; Aufgaben ohne Zeitraum ans Ende.
-
-const LA_GRUPPEN = [
-  { key:'jahr',  titel:'Jahresaufgaben' },
-  { key:'monat', titel:'Monatsaufgaben' },
-  { key:'woche', titel:'Wochenaufgaben' },
-  { key:'tag',   titel:'Tagesaufgaben' },
-  { key:'wiederkehrend', titel:'Wiederkehrende Aufgaben' },
-  { key:'ohne',  titel:'Aufgaben ohne Kategorie' },
-  { key:'idee',  titel:'Ideen' }
-];
-
-let laSort = 'von-asc';        // 'von-asc' | 'von-desc' | 'bis-asc' | 'bis-desc'
-let laStatus = 'alle';         // 'alle' | 'offen'
-
-function setLaSort(v) {
-  laSort = v;
-  ['von-asc','von-desc','bis-asc','bis-desc'].forEach(k => {
-    const el = document.getElementById('la-s-'+k);
-    if (el) el.classList.toggle('active', k === v);
-  });
-  renderListeAufgaben();
-}
-
-function setLaStatus(v) {
-  laStatus = v;
-  ['alle','offen'].forEach(k => {
-    const el = document.getElementById('la-f-'+k);
-    if (el) el.classList.toggle('active', k === v);
-  });
-  renderListeAufgaben();
-}
-
-// Leere Zeitpunkte hinten einsortieren, egal in welche Richtung sortiert wird.
-function laCmp(a, b) {
-  const za = aufgZeitraum(a), zb = aufgZeitraum(b);
-  const feld = laSort.startsWith('von') ? 'von' : 'bis';
-  const absteigend = laSort.endsWith('desc');
-  const wa = za[feld] || '', wb = zb[feld] || '';
-  if (!wa && wb) return 1;
-  if (wa && !wb) return -1;
-  if (wa !== wb) return absteigend ? (wa < wb ? 1 : -1) : (wa < wb ? -1 : 1);
-  const pa = AUFG_PRIO_RANK[a.prioritaet], pb = AUFG_PRIO_RANK[b.prioritaet];
-  if (pa !== pb) return pa - pb;
-  return (a.titel||'').localeCompare(b.titel||'', 'de');
-}
-
-function laGruppeVon(t) {
-  if (t.kategorie === 'idee') return 'idee';
-  return ['jahr','monat','woche','tag','wiederkehrend'].indexOf(t.kategorie) >= 0 ? t.kategorie : 'ohne';
-}
-
-function laZeile(t) {
-  // Ideen führen in ihren eigenen Dialog, nicht in die volle Aufgabenmaske.
-  const oeffnen = t.kategorie === 'idee' ? 'openEditIdee' : 'openEditAufgabe';
-  const z = aufgZeitraum(t);
-  const p = projects.find(x => x.id === t.projektId);
-  const haken = t.status === 'erledigt' ? '☑' : (t.status === 'inArbeit' ? '◐' : '☐');
-  const manuell = (z.vonManuell || z.bisManuell)
-    ? '<span class="la-manuell" title="Zeitraum von Hand gesetzt">✎</span>' : '';
-  const badge = p ? '<span class="badge ' + badgeClass(t.projektId) + '">' + esc(p.name) + '</span>' : '';
-  const prio = t.prioritaet === 'hoch' ? '<span class="la-prio">Priorität hoch</span>' : '';
-  const fs = aufgFortschritt(t);
-  const subChip = fs.gesamt
-    ? '<span class="sub-chip" title="Unteraufgaben erledigt">☑ ' + fs.erledigt + '/' + fs.gesamt + '</span>'
-    : '';
-  const wdhChip = (t.kategorie === 'wiederkehrend' && t.wdhEinheit)
-    ? '<span class="aufg-wdh" title="Wiederholung">🔁 ' + esc(wdhText(t)) + '</span>'
-    : '';
-  // Ideen zeigen in der Liste nur die Bezeichnung; ihr Inhalt lässt sich über
-  // einen Knopf einblenden — wie im Blatt „Ideen".
-  const istIdee = t.kategorie === 'idee';
-  const ideeHatInhalt = istIdee && t.notiz && !rtIsEmpty(t.notiz);
-  const ideeBtn = ideeHatInhalt
-    ? '<button class="btn la-copy" id="la-idee-btn-' + t.id + '" title="Inhalt der Idee anzeigen"'
-      + ' onkeydown="event.stopPropagation()"'
-      + ' onclick="event.stopPropagation();toggleInhaltBox(\'la-idee-inhalt-' + t.id + '\',\'la-idee-btn-' + t.id + '\')">Inhalt</button>'
-    : '';
-  const ideeBlock = ideeHatInhalt
-    ? '<div class="la-subs"><div class="idee-inhalt" id="la-idee-inhalt-' + t.id + '" style="display:none;">' + rtSanitize(t.notiz) + '</div></div>'
-    : '';
-  // Nur Aufgaben (keine Ideen) bekommen die Unteraufgaben-Zeile.
-  const subBlock = (!istIdee)
-    ? '<div class="la-subs">' + aufgSubHtml(t, 'la', true) + '</div>'
-    : ideeBlock;
-  const del = istIdee ? 'deleteIdee' : 'deleteAufgabe';
-  const verbBtn = '<button class="btn" title="' + (t.verborgen ? 'Wieder einblenden' : 'Ausblenden, ohne zu löschen') + '"'
-    + ' onkeydown="event.stopPropagation()"'
-    + ' onclick="event.stopPropagation();aufgToggleVerborgen(\'' + t.id + '\',event)">' + (t.verborgen ? 'Einblenden' : 'Ausblenden') + '</button>';
-  const delBtn = '<button class="btn btn-danger" title="Löschen"'
-    + ' onkeydown="event.stopPropagation()"'
-    + ' onclick="event.stopPropagation();' + del + '(\'' + t.id + '\')">Löschen</button>';
-  const archBtn = (t.status === 'erledigt')
-    ? '<button class="btn" title="Ins Archiv verschieben (nicht löschen)"'
-      + ' onkeydown="event.stopPropagation()"'
-      + ' onclick="event.stopPropagation();archivieren(\'' + t.id + '\',event)">Archivieren</button>'
-    : '';
-  const verbMarke = t.verborgen ? ' <span class="verborgen-marke" title="Ausgeblendet">ausgeblendet</span>' : '';
-  const ideeGriff = istIdee
-    ? '<span class="idee-griff" draggable="true" title="Zum Umsortieren ziehen"'
-      + ' onclick="event.stopPropagation()"'
-      + ' ondragstart="event.stopPropagation();ideeDragStart(event,\'' + t.id + '\')" ondragend="ideeDragEnd()">⠿</span>'
-      + '<span class="idee-pfeile">'
-      + '<button class="idee-pfeil" title="Nach oben" onkeydown="event.stopPropagation()" onclick="event.stopPropagation();ideeVerschieben(\'' + t.id + '\',-1,event)">▲</button>'
-      + '<button class="idee-pfeil" title="Nach unten" onkeydown="event.stopPropagation()" onclick="event.stopPropagation();ideeVerschieben(\'' + t.id + '\',1,event)">▼</button>'
-      + '</span>'
-    : '';
-  const dropAttr = istIdee ? ' ondragover="ideeDragOver(event)" ondrop="ideeDropOn(event,\'' + t.id + '\')"' : '';
-  return '<div class="la-row-wrap' + (t.verborgen ? ' verborgen' : '') + '" data-aufgabe="' + t.id + '"' + dropAttr + '>'
-    + '<div class="la-row' + (t.status === 'erledigt' ? ' done' : '') + '"'
-    + ' role="button" tabindex="0"'
-    + ' onclick="' + oeffnen + '(\'' + t.id + '\')"'
-    + ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();' + oeffnen + '(\'' + t.id + '\');}">'
-    + ideeGriff
-    + '<span class="la-haken">' + haken + '</span>'
-    + '<span class="la-titel">' + esc(t.titel || 'Aufgabe') + verbMarke + '</span>'
-    + '<span class="la-zeitraum">' + esc(aufgZeitraumText(t)) + manuell + '</span>'
-    + wdhChip + subChip + badge + prio
-    + (!istIdee
-        ? '<button class="btn la-copy" title="Unteraufgabe hinzufügen"'
-          + ' onkeydown="event.stopPropagation()"'
-          + ' onclick="event.stopPropagation();aufgSubHinzufuegen(\'' + t.id + '\',event)">+ Unteraufgabe</button>'
-          + '<button class="btn btn-copy" title="Aufgabe kopieren"'
-          + ' onkeydown="event.stopPropagation()"'
-          + ' onclick="event.stopPropagation();copyAufgabe(\'' + t.id + '\')">Kopieren</button>'
-        : '<span class="la-copy">' + ideeBtn + '</span>')
-    + verbBtn + archBtn + delBtn
-    + '</div>'
-    + subBlock
-    + '</div>';
-}
-
-function renderListeAufgaben() {
-  const el = document.getElementById('liste-aufgaben-content');
-  if (!el) return;
-  renderSichtControls();
-  // Der Aufklappzustand steht im DOM. Beim ersten Zeichnen gibt es keinen —
-  // dann stehen alle Gruppen offen. Später zählt die Wahl des Nutzers, auch
-  // wenn er alle Gruppen zugeklappt hat.
-  const erstesZeichnen = !el.querySelector('.project-group');
-  const offeneGrp = new Set([...el.querySelectorAll('.project-group.grp-open')].map(g => g.dataset.grp));
-  const basis = (laStatus === 'offen' ? aufgaben.filter(t => t.status !== 'erledigt') : aufgaben).filter(aufgSichtbar);
-  document.getElementById('la-count').textContent = basis.length;
-
-  let html = '';
-  LA_GRUPPEN.forEach(g => {
-    const liste = basis.filter(t => laGruppeVon(t) === g.key).sort(g.key === 'idee' ? ideeCmp : laCmp);
-    const grpId = 'grp-la-' + g.key;
-    const offen = erstesZeichnen ? true : offeneGrp.has(grpId);
-    html += '<div class="project-group' + (offen ? ' grp-open' : '') + '" data-grp="' + grpId + '">'
-      + '<div class="project-group-header" onclick="toggleGroup(this)">'
-      +   '<span class="group-chevron">▶</span>'
-      +   '<span style="font-size:0.8rem;font-weight:500;">' + g.titel + '</span>'
-      +   '<span class="count">' + liste.length + '</span>'
-      + '</div>'
-      + '<div class="group-body">'
-      +   '<div class="card" style="border-top-left-radius:0;border-top-right-radius:0;margin-top:0">'
-      +     (liste.length ? liste.map(laZeile).join('') : '<div class="empty">Keine Aufgaben in dieser Gruppe.</div>')
-      +   '</div>'
-      + '</div>'
-      + '</div>';
-  });
-  el.innerHTML = html;
-}
-
-const AUFG_KATEGORIEN   = ['tag','woche','monat','jahr','wiederkehrend','idee'];
-const AUFG_KAT_LABEL    = { tag:'Tagesaufgabe', woche:'Wochenaufgabe', monat:'Monatsaufgabe', jahr:'Jahresaufgabe', wiederkehrend:'Wiederkehrend', idee:'Idee' };
-const AUFG_KAT_RANK     = { tag:0, woche:1, monat:2, jahr:3, wiederkehrend:4, idee:5 };
-
-const AUFG_PRIO_RANK   = { hoch: 0, normal: 1, niedrig: 2 };
-const AUFG_PRIO_LABEL  = { hoch: 'Hoch', normal: 'Normal', niedrig: 'Niedrig' };
-const AUFG_STATUS      = ['offen','inArbeit','erledigt'];
-const AUFG_STATUS_LABEL= { offen: 'Offen', inArbeit: 'In Arbeit', erledigt: 'Erledigt' };
-
-let editingAufgabeId = null;
-let aufgFilterStatus = 'offen';   // 'offen' | 'inArbeit' | 'erledigt' | 'alle'
-let aufgFilterKat    = 'alle';    // 'alle' | 'tag' | 'woche' | 'monat' | 'jahr' | 'idee'
-let aufgQuick        = null;      // null | 'heute' | 'woche' | 'ueberfaellig' | 'ohnedatum'
-let aufgSort         = 'faellig'; // 'faellig' | 'prio' | 'auftrag' | 'kategorie'
-
-// Ende der laufenden Woche (Sonntag) als 'YYYY-MM-DD', lokale Getter.
-function endOfWeekStr() {
-  const d = new Date();
-  const dow = (d.getDay() + 6) % 7;          // Mo=0 … So=6
-  d.setDate(d.getDate() + (6 - dow));
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
-
-function neueAufgabe(f) {
-  const status = AUFG_STATUS.indexOf(f.status) >= 0 ? f.status : 'offen';
-  return {
-    id: uid(),
-    titel: f.titel,
-    notiz: f.notiz || '',
-    kategorie: AUFG_KATEGORIEN.indexOf(f.kategorie) >= 0 ? f.kategorie : '',
-    ausfuehrungMonat: f.ausfuehrungMonat || '',   // 'YYYY-MM', nur bei kategorie 'monat'
-    ausfuehrungJahr:  f.ausfuehrungJahr  || '',   // 'YYYY',    nur bei kategorie 'jahr'
-    status: status,
-    prioritaet: AUFG_PRIO_RANK[f.prioritaet] !== undefined ? f.prioritaet : 'normal',
-    faellig: f.faellig || '',
-    zeitraumVon: f.zeitraumVon || '',   // leer = aus der Kategorie abgeleitet
-    zeitraumBis: f.zeitraumBis || '',
-    zeitVon: f.zeitVon || '',           // Uhrzeit Beginn
-    zeitBis: f.zeitBis || '',           // Uhrzeit Ende
-    wdhEinheit: f.wdhEinheit || '',     // '', taeglich, woechentlich, monatlich, quartal, frei
-    wdhN: f.wdhN || 1,                  // nur bei 'frei': Anzahl
-    wdhFreiEinheit: f.wdhFreiEinheit || 'woche', // nur bei 'frei': tag|woche|monat
-    wdhModus: f.wdhModus || 'vorruecken',        // vorruecken | vorkommen
-    verborgen: !!f.verborgen,           // ausgeblendet (nicht gelöscht)
-    archiviert: !!f.archiviert,         // archiviert (erledigt, weggeräumt)
-    projektId: f.projektId || '',
-    terminId: f.terminId || null,
-    regelId: null,
-    occurrenceKey: null,
-    faelligManuell: false,
-    verwaist: false,
-    // Unteraufgaben: schlichte Checkliste, jede { id, titel, erledigt }.
-    unteraufgaben: aufgNormSubs(f.unteraufgaben),
-    erstelltAm: new Date().toISOString(),
-    erledigtAm: status === 'erledigt' ? new Date().toISOString() : null
-  };
-}
-
-// Bringt eine beliebige Eingabe in die Form einer sauberen Unteraufgabenliste.
-// Fängt fehlende Felder aus Alt- oder Importdaten ab.
-function aufgNormSubs(arr) {
-  if (!Array.isArray(arr)) return [];
-  return arr
-    .filter(s => s && typeof s === 'object')
-    .map(s => ({
-      id: s.id || uid(),
-      titel: String(s.titel || '').slice(0, 200),
-      erledigt: !!s.erledigt
-    }))
-    .filter(s => s.titel.trim());
-}
-
-// Alle bestehenden Aufgaben besitzen nach einem Import oder aus einer alten
-// Fassung vielleicht noch kein Feld „unteraufgaben". Einmal nachrüsten, damit
-// der restliche Code sich darauf verlassen kann.
-function aufgSubsSichern() {
-  aufgaben.forEach(t => {
-    if (!Array.isArray(t.unteraufgaben)) t.unteraufgaben = [];
-    if (typeof t.verborgen !== 'boolean') t.verborgen = false;
-    if (typeof t.archiviert !== 'boolean') t.archiviert = false;
-  });
-  ideenSortSichern();
-}
-
-// ── MANUELLE REIHENFOLGE DER IDEEN ───────────────────────────────────────────
-// Ideen tragen ein numerisches Sortiermerkmal (ideeSort), das ihre gewünschte
-// Reihenfolge festhält. Erledigte Ideen sinken beim Anzeigen dennoch ans Ende;
-// innerhalb der offenen wie der erledigten gilt ideeSort aufsteigend.
-
-// Weist allen Ideen ein ideeSort zu, falls (nach Import/Altbestand) noch keins
-// existiert. Ausgangsreihenfolge: neueste zuerst — wie bisher.
-function ideenSortSichern() {
-  const alle = aufgaben.filter(t => t.kategorie === 'idee');
-  if (!alle.length) return;
-  if (alle.every(t => typeof t.ideeSort === 'number')) return;
-  const ord = alle.slice().sort((a,b) =>
-    String(b.erstelltAm||'').localeCompare(String(a.erstelltAm||''))
-    || (a.titel||'').localeCompare(b.titel||'', 'de'));
-  ord.forEach((t,i) => { t.ideeSort = i; });
-}
-
-// Vergleich für die Anzeige: erledigte nach unten, sonst nach ideeSort.
-function ideeCmp(a, b) {
-  const ae = a.status === 'erledigt' ? 1 : 0;
-  const be = b.status === 'erledigt' ? 1 : 0;
-  if (ae !== be) return ae - be;
-  const sa = (typeof a.ideeSort === 'number') ? a.ideeSort : 0;
-  const sb = (typeof b.ideeSort === 'number') ? b.ideeSort : 0;
-  if (sa !== sb) return sa - sb;
-  return String(a.erstelltAm||'').localeCompare(String(b.erstelltAm||''));
-}
-
-// Alle Ideen in Anzeigereihenfolge (ungefiltert).
-function ideenAlleGeordnet() {
-  return aufgaben.filter(t => t.kategorie === 'idee').slice().sort(ideeCmp);
-}
-
-// Schreibt ideeSort = 0..n gemäß der übergebenen Reihenfolge.
-function ideeReindex(order) { order.forEach((t,i) => { t.ideeSort = i; }); }
-
-function ideenNeuZeichnen() {
-  persist();
-  renderIdeenList();
-  renderListeAufgaben();
-}
-
-// Verschiebt eine Idee um eine Position — nur innerhalb ihrer Gruppe (offen bzw.
-// erledigt), damit erledigte Ideen unten bleiben.
-function ideeVerschieben(id, richtung, ev) {
-  if (ev) ev.stopPropagation();
-  const list = ideenAlleGeordnet();
-  const i = list.findIndex(t => t.id === id);
-  if (i < 0) return;
-  const j = i + (richtung < 0 ? -1 : 1);
-  if (j < 0 || j >= list.length) return;
-  const gi = list[i].status === 'erledigt';
-  const gj = list[j].status === 'erledigt';
-  if (gi !== gj) return;                 // Gruppengrenze nicht überschreiten
-  const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
-  ideeReindex(list);
-  ideenNeuZeichnen();
-}
-
-// Zieht eine Idee vor oder hinter eine andere. Nur innerhalb derselben Gruppe.
-function ideeDrop(draggedId, targetId, nachher) {
-  if (!draggedId || draggedId === targetId) return;
-  const list = ideenAlleGeordnet();
-  const di = list.findIndex(t => t.id === draggedId);
-  const ti = list.findIndex(t => t.id === targetId);
-  if (di < 0 || ti < 0) return;
-  if ((list[di].status === 'erledigt') !== (list[ti].status === 'erledigt')) return;
-  const [gezogen] = list.splice(di, 1);
-  let idx = list.findIndex(t => t.id === targetId);
-  if (nachher) idx += 1;
-  list.splice(idx, 0, gezogen);
-  ideeReindex(list);
-  ideenNeuZeichnen();
-}
-
-// Drag-&-Drop-Handler (an Ziehgriff und Zielzeile gebunden).
-let ideeDragId = null;
-function ideeDragStart(ev, id) {
-  ideeDragId = id;
-  if (ev.dataTransfer) { ev.dataTransfer.effectAllowed = 'move'; try { ev.dataTransfer.setData('text/plain', id); } catch(e) {} }
-}
-function ideeDragEnd() { ideeDragId = null; }
-function ideeDragOver(ev) { if (ideeDragId) { ev.preventDefault(); if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'move'; } }
-function ideeDropOn(ev, targetId) {
-  ev.preventDefault(); ev.stopPropagation();
-  let id = ideeDragId;
-  if (!id && ev.dataTransfer) { try { id = ev.dataTransfer.getData('text/plain'); } catch(e) {} }
-  if (!id) return;
-  const el = ev.currentTarget;
-  const r = el.getBoundingClientRect();
-  const nachher = r.height ? ((ev.clientY - r.top) > r.height/2) : false;
-  ideeDrop(id, targetId, nachher);
-  ideeDragId = null;
-}
-
-// ── SICHTBARKEIT VON AUFGABEN UND IDEEN ──────────────────────────────────────
-// Zwei Ebenen: pauschale Schalter (alle Aufgaben bzw. alle Ideen ausblenden) und
-// ein Merkmal je Eintrag (t.verborgen). Ausgeblendete Einträge bleiben erhalten
-// und lassen sich über „Ausgeblendete anzeigen" jederzeit wieder hervorholen.
-const SK_SICHT = 'terminverwaltung_sicht';
-let SICHT = { aufgabenAus: false, ideenAus: false, zeigeVerborgene: false };
-try {
-  const v = JSON.parse(localStorage.getItem(SK_SICHT) || '{}');
-  SICHT.aufgabenAus = !!v.aufgabenAus;
-  SICHT.ideenAus = !!v.ideenAus;
-  SICHT.zeigeVerborgene = !!v.zeigeVerborgene;
-} catch(e) {}
-
-function setSicht(key, val) {
-  if (!(key in SICHT)) return;
-  SICHT[key] = !!val;
-  try { localStorage.setItem(SK_SICHT, JSON.stringify(SICHT)); } catch(e) {}
-  renderAufgabenList();
-  renderListeAufgaben();
-  renderIdeenList();
-  kalRefreshIfActive();
-}
-
-// Soll dieser Eintrag gerade sichtbar sein?
-function aufgSichtbar(t) {
-  if (t.archiviert) return false;   // Archiviertes lebt nur im Archiv-Blatt
-  const idee = t.kategorie === 'idee';
-  if (idee && SICHT.ideenAus) return false;
-  if (!idee && SICHT.aufgabenAus) return false;
-  if (t.verborgen && !SICHT.zeigeVerborgene) return false;
-  return true;
-}
-
-// ── ARCHIV ───────────────────────────────────────────────────────────────────
-// Archivieren räumt Erledigtes weg, ohne es zu löschen: das Kennzeichen
-// t.archiviert = true nimmt den Eintrag aus allen Alltagsansichten heraus; im
-// Archiv-Blatt lässt er sich wiederherstellen, einzeln löschen oder als JSON
-// auslagern. Bewusst getrennt von „verborgen".
-
-function archivEintraege() {
-  return aufgaben.filter(t => t.archiviert);
-}
-
-// Zählt die archivierbaren (erledigten, noch nicht archivierten) Einträge.
-function archivierbar(scope) {
-  return aufgaben.filter(t => {
-    if (t.status !== 'erledigt' || t.archiviert) return false;
-    const idee = t.kategorie === 'idee';
-    if (scope === 'aufgaben') return !idee;
-    if (scope === 'ideen') return idee;
-    return true;
-  });
-}
-
-// Sammelaktion: alle erledigten Aufgaben bzw. Ideen archivieren, mit Rückfrage.
-function archiviereErledigte(scope) {
-  const liste = archivierbar(scope);
-  if (!liste.length) { toast('Nichts zu archivieren'); return; }
-  const was = scope === 'ideen' ? (liste.length === 1 ? 'erledigte Idee' : 'erledigte Ideen')
-            : scope === 'aufgaben' ? (liste.length === 1 ? 'erledigte Aufgabe' : 'erledigte Aufgaben')
-            : 'erledigte Einträge';
-  if (!confirm(liste.length + ' ' + was + ' archivieren?\nSie werden weggeräumt, aber nicht gelöscht — im Archiv jederzeit wiederherstellbar.')) return;
-  const jetzt = new Date().toISOString();
-  liste.forEach(t => { t.archiviert = true; t.archiviertAm = jetzt; });
-  persist();
-  renderAufgabenList();
-  renderListeAufgaben();
-  renderIdeenList();
-  renderArchiv();
-  kalRefreshIfActive();
-  toast(liste.length + ' archiviert');
-}
-
-// Einzelnen Eintrag archivieren (nur sinnvoll bei erledigten).
-function archivieren(id, ev) {
-  if (ev) ev.stopPropagation();
-  const t = aufgaben.find(x => x.id === id);
-  if (!t) return;
-  t.archiviert = true;
-  t.archiviertAm = new Date().toISOString();
-  persist();
-  renderAufgabenList();
-  renderListeAufgaben();
-  renderIdeenList();
-  renderArchiv();
-  kalRefreshIfActive();
-  toast('Archiviert');
-}
-
-// Einzelnen Eintrag aus dem Archiv zurückholen.
-function wiederherstellen(id) {
-  const t = aufgaben.find(x => x.id === id);
-  if (!t) return;
-  t.archiviert = false;
-  t.archiviertAm = null;
-  persist();
-  renderArchiv();
-  renderAufgabenList();
-  renderListeAufgaben();
-  renderIdeenList();
-  kalRefreshIfActive();
-  toast('Wiederhergestellt');
-}
-
-// Archiv als eigene JSON-Datei auslagern. Die Einträge bleiben im Archiv; das
-// endgültige Entfernen ist eine bewusste Einzel- oder Sammelaktion.
-function exportArchiv() {
-  const liste = archivEintraege();
-  if (!liste.length) { toast('Archiv ist leer'); return; }
-  const data = { typ: 'terminverwaltung-archiv', version: 1, exportiertAm: new Date().toISOString(), aufgaben: JSON.parse(JSON.stringify(liste)) };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'terminverwaltung-archiv-' + todayLocalStr() + '.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast(liste.length + ' archivierte Einträge exportiert');
-}
-
-function renderArchiv() {
-  const el = document.getElementById('archiv-content');
-  if (!el) return;
-  const liste = archivEintraege().sort((a,b) =>
-    String(b.archiviertAm||'').localeCompare(String(a.archiviertAm||''))
-    || (a.titel||'').localeCompare(b.titel||'', 'de'));
-  const cnt = document.getElementById('archiv-count');
-  if (cnt) cnt.textContent = liste.length;
-  if (!liste.length) { el.innerHTML = '<div class="card"><div class="empty">Das Archiv ist leer.</div></div>'; return; }
-  el.innerHTML = '<div class="card">' + liste.map(archivZeile).join('') + '</div>';
-}
-
-function archivZeile(t) {
-  const idee = t.kategorie === 'idee';
-  const typ = idee ? 'Idee' : (AUFG_KAT_LABEL[t.kategorie] || 'Aufgabe');
-  const wann = t.archiviertAm
-    ? ' · archiviert ' + new Date(t.archiviertAm).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})
-    : '';
-  const del = idee ? 'deleteIdee' : 'deleteAufgabe';
-  return '<div class="archiv-row" data-arch="' + t.id + '">'
-    + '<div class="archiv-body">'
-    +   '<div class="archiv-titel">' + esc(t.titel || (idee ? 'Idee' : 'Aufgabe')) + '</div>'
-    +   '<div class="archiv-meta">' + esc(typ) + wann + '</div>'
-    + '</div>'
-    + '<div class="archiv-actions">'
-    +   '<button class="btn btn-edit" onclick="wiederherstellen(\'' + t.id + '\')">Wiederherstellen</button>'
-    +   '<button class="btn btn-danger" onclick="' + del + '(\'' + t.id + '\')">Löschen</button>'
-    + '</div>'
-    + '</div>';
-}
-
-// Schaltet das Ausblenden eines einzelnen Eintrags um.
-function aufgToggleVerborgen(id, ev) {
-  if (ev) ev.stopPropagation();
-  const t = aufgaben.find(x => x.id === id);
-  if (!t) return;
-  t.verborgen = !t.verborgen;
-  persist();
-  renderAufgabenList();
-  renderListeAufgaben();
-  renderIdeenList();
-  kalRefreshIfActive();
-  toast(t.verborgen ? 'Ausgeblendet' : 'Wieder eingeblendet');
-}
-
-// Baut die drei Sichtbarkeits-Kontrollkästchen (in mehreren Kopfzeilen gespiegelt).
-function sichtControlsHtml() {
-  const cb = (k, label) => '<label class="sicht-cb"><input type="checkbox"'
-    + (SICHT[k] ? ' checked' : '')
-    + ' onchange="setSicht(\'' + k + '\',this.checked)"> ' + label + '</label>';
-  return cb('aufgabenAus', 'Aufgaben ausblenden')
-       + cb('ideenAus', 'Ideen ausblenden')
-       + cb('zeigeVerborgene', 'Ausgeblendete anzeigen');
-}
-
-function renderSichtControls() {
-  document.querySelectorAll('.sicht-controls').forEach(el => { el.innerHTML = sichtControlsHtml(); });
-}
-
-// Aufgaben ohne Kategorie sortieren ans Ende.
-function aufgKatRank(k) {
-  return (AUFG_KAT_RANK[k] !== undefined) ? AUFG_KAT_RANK[k] : 99;
-}
-function aufgKatLabel(k) {
-  return AUFG_KAT_LABEL[k] || 'Ohne Kategorie';
-}
-
-function aufgProjName(projektId) {
-  const p = projects.find(x => x.id === projektId);
-  return p ? p.name : '￿';   // ohne Auftrag stets ans Ende sortieren
-}
-
-// ── Terminzuordnung ─────────────────────────────────────────────────────────
-// Invariante: Ist einer Aufgabe ein Termin zugeordnet, gilt der Auftrag dieses
-// Termins. Ein Auftragswechsel am Termin zieht die Aufgaben deshalb mit, und
-// die Auswahlliste zeigt bei gewähltem Auftrag nur dessen Termine.
-
-function aufgTerminLabel(t, mitAuftrag) {
-  const f = formatDate(t.datum);
-  let s = f ? (f.dow + ', ' + f.short) : '(ohne Datum)';
-  if (t.beginn) s += ' · ' + t.beginn;
-  if (t.thema) s += ' · ' + t.thema;
-  if (mitAuftrag) {
-    const p = projects.find(x => x.id === t.projektId);
-    s += p ? '  [' + p.name + ']' : '  [ohne Auftrag]';
-  }
-  return s;
-}
-
-// Termine passend zum gewählten Auftrag. Ohne Auftrag: alle Termine.
-function aufgTermineFuer(projektId) {
-  const list = projektId
-    ? appointments.filter(t => t.projektId === projektId)
-    : [...appointments];
-  return list.sort(cmpTermin);
-}
-
-function refreshAufgabenTerminSelect(prefix) {
-  const projSel = document.getElementById(prefix + '-projekt');
-  const termSel = document.getElementById(prefix + '-termin');
-  if (!projSel || !termSel) return;
-  const projektId = projSel.value;
-  const cur = termSel.value;
-  let opts = '<option value="">— ohne Termin —</option>';
-  aufgTermineFuer(projektId).forEach(t => {
-    opts += '<option value="' + t.id + '">' + esc(aufgTerminLabel(t, !projektId)) + '</option>';
-  });
-  termSel.innerHTML = opts;
-  if (cur && termSel.querySelector('[value="' + cur + '"]')) termSel.value = cur;
-  else termSel.value = '';
-}
-
-// Auftrag gewechselt → Terminliste neu aufbauen; ein Termin des alten Auftrags
-// fällt dabei heraus.
-function onAufgProjektChange(prefix) {
-  const termSel = document.getElementById(prefix + '-termin');
-  if (termSel) termSel.value = '';
-  refreshAufgabenTerminSelect(prefix);
-  aufgSyncFaelligFeld(prefix);
-}
-
-// Termin gewählt → dessen Auftrag übernehmen (auch „kein Auftrag").
-function onAufgTerminChange(prefix) {
-  const projSel = document.getElementById(prefix + '-projekt');
-  const termSel = document.getElementById(prefix + '-termin');
-  if (!projSel || !termSel) return;
-  // Auch das Abwählen eines Termins muss das Datumsfeld wieder freigeben.
-  if (!termSel.value) { aufgSyncFaelligFeld(prefix); return; }
-  const t = appointments.find(x => x.id === termSel.value);
-  if (!t) { aufgSyncFaelligFeld(prefix); return; }
-  const ziel = t.projektId || '';
-  if (projSel.value !== ziel && projSel.querySelector('[value="' + ziel + '"]')) {
-    projSel.value = ziel;
-    const merken = termSel.value;
-    refreshAufgabenTerminSelect(prefix);
-    termSel.value = merken;
-  }
-  aufgSyncFaelligFeld(prefix);
-}
-
-// Zwei Invarianten, beide vor dem Speichern erzwungen:
-//   1. Ist ein Termin zugeordnet, gilt dessen Auftrag.
-//   2. Ist eine TAGESAUFGABE einem Termin zugeordnet, gilt dessen Datum als
-//      Fälligkeit. Bei anderen Kategorien darf die Fälligkeit abweichen —
-//      eine Monatsaufgabe kann durchaus vor ihrem Termin fällig sein.
-function aufgAbgleich(terminId, projektId, kategorie, faellig) {
-  const leer = { terminId: null, projektId: projektId || '', faellig: faellig || '' };
-  if (!terminId) return leer;
-  const t = appointments.find(x => x.id === terminId);
-  if (!t) return leer;
-  return {
-    terminId: terminId,
-    projektId: t.projektId || '',
-    faellig: (kategorie === 'tag' && t.datum) ? t.datum : (faellig || '')
-  };
-}
-
-// Ausführungszeitraum: der Monat bzw. das Jahr, in dem die Aufgabe erledigt
-// werden SOLL — nicht zu verwechseln mit der Fälligkeit. Eine Monatsaufgabe für
-// den Juli darf durchaus am 5. August fällig sein.
-//
-// Ist das Feld leer, wird es aus der Fälligkeit abgeleitet. Für andere
-// Kategorien wird es geleert, damit beim Kategoriewechsel nichts liegen bleibt.
-function aufgAusfuehrung(kategorie, ausfMonat, ausfJahr, faellig) {
-  const f = faellig || '';
-  if (kategorie === 'monat') {
-    return { ausfuehrungMonat: ausfMonat || (f ? f.slice(0,7) : ''), ausfuehrungJahr: '' };
-  }
-  if (kategorie === 'jahr') {
-    return { ausfuehrungMonat: '', ausfuehrungJahr: ausfJahr || (f ? f.slice(0,4) : '') };
-  }
-  return { ausfuehrungMonat: '', ausfuehrungJahr: '' };
-}
-
-// Blendet die Ausführungsfelder je nach Kategorie ein und belegt sie sinnvoll vor.
-function aufgSyncAusfuehrungFelder(prefix) {
-  const kat = document.getElementById(prefix + '-kategorie');
-  if (!kat) return;
-  const mFeld = document.getElementById(prefix + '-ausf-monat-feld');
-  const jFeld = document.getElementById(prefix + '-ausf-jahr-feld');
-  const mInp  = document.getElementById(prefix + '-ausf-monat');
-  const jInp  = document.getElementById(prefix + '-ausf-jahr');
-  const dat   = document.getElementById(prefix + '-faellig');
-  if (!mFeld || !jFeld || !mInp || !jInp) return;
-
-  mFeld.style.display = (kat.value === 'monat') ? '' : 'none';
-  jFeld.style.display = (kat.value === 'jahr')  ? '' : 'none';
-  const wFeld = document.getElementById(prefix + '-wdh-feld');
-  if (wFeld) {
-    const an = kat.value === 'wiederkehrend';
-    wFeld.style.display = an ? '' : 'none';
-    if (an) onWdhEinheitChange(prefix);
-  }
-
-  const f = (dat && dat.value) ? dat.value : '';
-  if (kat.value === 'monat' && !mInp.value) mInp.value = f ? f.slice(0,7) : currentMonthStr();
-  if (kat.value === 'jahr'  && !jInp.value) jInp.value = f ? f.slice(0,4) : String(new Date().getFullYear());
-}
-
-// Ist die Fälligkeit an den Termin gebunden, also nicht frei wählbar?
-function aufgFaelligGebunden(kategorie, terminId) {
-  if (kategorie !== 'tag' || !terminId) return false;
-  const t = appointments.find(x => x.id === terminId);
-  return !!(t && t.datum);
-}
-
-// Spiegelt die Bindung ins Formular: Feld füllen und sperren, sonst freigeben.
-function aufgSyncFaelligFeld(prefix) {
-  const kat  = document.getElementById(prefix + '-kategorie');
-  const term = document.getElementById(prefix + '-termin');
-  const dat  = document.getElementById(prefix + '-faellig');
-  if (!kat || !term || !dat) return;
-  if (aufgFaelligGebunden(kat.value, term.value)) {
-    const t = appointments.find(x => x.id === term.value);
-    dat.value = t.datum;
-    dat.disabled = true;
-    dat.title = 'Bei einer Tagesaufgabe mit Termin ist die Fälligkeit das Termindatum.';
-  } else {
-    dat.disabled = false;
-    dat.title = '';
-  }
-}
-
-function onAufgKategorieChange(prefix) {
-  aufgSyncFaelligFeld(prefix);
-  aufgSyncAusfuehrungFelder(prefix);
-  aufgSyncZeitraumHinweis(prefix);
-}
-
-// Zeigt die Feinsteuerung „alle N …" nur im freien Modus.
-function onWdhEinheitChange(prefix) {
-  const e = document.getElementById(prefix + '-wdh-einheit');
-  const frei = document.getElementById(prefix + '-wdh-frei');
-  if (e && frei) frei.classList.toggle('on', e.value === 'frei');
-}
-
-// Liest die Wiederholungsfelder einer Maske.
-function aufgLiesWdh(prefix) {
-  const g = id => (document.getElementById(prefix + id)||{}).value || '';
-  return {
-    wdhEinheit: g('-wdh-einheit') || 'woechentlich',
-    wdhN: Math.max(1, parseInt(g('-wdh-n'),10) || 1),
-    wdhFreiEinheit: g('-wdh-frei-einheit') || 'woche',
-    wdhModus: g('-wdh-modus') || 'vorruecken'
-  };
-}
-
-function aufgSetzeWdhFelder(prefix, t) {
-  const s = (id,v) => { const el = document.getElementById(prefix+id); if (el) el.value = v; };
-  s('-wdh-einheit', t.wdhEinheit || 'woechentlich');
-  s('-wdh-n', t.wdhN || 2);
-  s('-wdh-frei-einheit', t.wdhFreiEinheit || 'woche');
-  s('-wdh-modus', t.wdhModus || 'vorruecken');
-  onWdhEinheitChange(prefix);
-}
-
-// Addiert Monate und beschneidet auf den letzten gültigen Tag (31. Jan + 1 Monat
-// → 28./29. Feb statt Überlauf in den März).
-function wdhAddMonate(d, monate) {
-  const tag = d.getDate();
-  d.setDate(1);
-  d.setMonth(d.getMonth() + monate);
-  const letzter = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-  d.setDate(Math.min(tag, letzter));
-}
-
-// Nächstes Fälligkeitsdatum einer wiederkehrenden Aufgabe ab 'basis' ('YYYY-MM-DD').
-function wdhNaechstesDatum(basis, t) {
-  const d = new Date(basis + 'T00:00:00');
-  if (isNaN(d)) return basis;
-  switch (t.wdhEinheit) {
-    case 'taeglich':     d.setDate(d.getDate() + 1); break;
-    case 'woechentlich': d.setDate(d.getDate() + 7); break;
-    case 'monatlich':    wdhAddMonate(d, 1); break;
-    case 'quartal':      wdhAddMonate(d, 3); break;
-    case 'frei': {
-      const n = Math.max(1, parseInt(t.wdhN, 10) || 1);
-      if (t.wdhFreiEinheit === 'tag')   d.setDate(d.getDate() + n);
-      else if (t.wdhFreiEinheit === 'woche') d.setDate(d.getDate() + 7 * n);
-      else wdhAddMonate(d, n);
-      break;
-    }
-    default: return basis;
-  }
-  return kalDatumStr(d);
-}
-
-// Klartext der Wiederholung, z. B. 'wöchentlich' oder 'alle 2 Wochen'.
-function wdhText(t) {
-  switch (t.wdhEinheit) {
-    case 'taeglich':     return 'täglich';
-    case 'woechentlich': return 'wöchentlich';
-    case 'monatlich':    return 'monatlich';
-    case 'quartal':      return 'quartalsweise';
-    case 'frei': {
-      const n = Math.max(1, parseInt(t.wdhN, 10) || 1);
-      const einh = t.wdhFreiEinheit === 'tag' ? (n === 1 ? 'Tag' : 'Tage')
-        : t.wdhFreiEinheit === 'woche' ? (n === 1 ? 'Woche' : 'Wochen')
-        : (n === 1 ? 'Monat' : 'Monate');
-      return 'alle ' + n + ' ' + einh;
-    }
-    default: return 'wiederkehrend';
-  }
-}
-
-function wdhDatumText(ds) { const p = String(ds).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : ds; }
-
-// Wird beim Erledigen einer wiederkehrenden Aufgabe ausgelöst. Zwei Modi:
-//   vorruecken – dieselbe Aufgabe, Fälligkeit springt weiter, bleibt offen
-//   vorkommen  – dieses Vorkommen bleibt erledigt, ein neues wird angelegt
-// Rückgabe: Meldung für den Toast.
-function wdhBeimErledigen(t) {
-  const basis = t.faellig || todayLocalStr();
-  const next = wdhNaechstesDatum(basis, t);
-  if (t.wdhModus === 'vorkommen') {
-    const copy = JSON.parse(JSON.stringify(t));
-    copy.id = uid();
-    copy.status = 'offen';
-    copy.erledigtAm = null;
-    copy.erstelltAm = new Date().toISOString();
-    copy.faellig = next;
-    if (t.zeitraumVon === basis) copy.zeitraumVon = next;
-    if (t.zeitraumBis === basis) copy.zeitraumBis = next;
-    copy.unteraufgaben = (Array.isArray(t.unteraufgaben) ? t.unteraufgaben : [])
-      .map(s => ({ id: uid(), titel: s.titel, erledigt: false }));
-    aufgaben.push(copy);
-    // Das aktuelle Vorkommen bleibt als erledigt stehen.
-    t.status = 'erledigt';
-    t.erledigtAm = new Date().toISOString();
-    return 'Erledigt · nächstes Vorkommen am ' + wdhDatumText(next);
-  }
-  // vorruecken
-  if (t.zeitraumVon === basis) t.zeitraumVon = next;
-  if (t.zeitraumBis === basis) t.zeitraumBis = next;
-  t.faellig = next;
-  t.status = 'offen';
-  t.erledigtAm = null;
-  (t.unteraufgaben || []).forEach(s => s.erledigt = false);
-  return 'Nächster Termin am ' + wdhDatumText(next);
-}
-
-// Einmalige Bereinigung beim Laden:
-//   1. Tagesaufgaben mit Termin auf dessen Datum ziehen.
-//   2. Monats- und Jahresaufgaben ohne Ausführungszeitraum aus der Fälligkeit
-//      ableiten; bei anderen Kategorien liegen gebliebene Werte entfernen.
-function aufgNormalisiereAufgaben() {
-  let geaendert = 0;
-  aufgaben.forEach(t => {
-    if (t.kategorie === 'tag' && t.terminId) {
-      const tm = appointments.find(x => x.id === t.terminId);
-      if (tm && tm.datum && t.faellig !== tm.datum) { t.faellig = tm.datum; geaendert++; }
-    }
-    // Immer zuweisen: Datensätze aus Versionen vor v109 kennen die Felder gar
-    // nicht, sie sollen danach '' tragen statt undefined.
-    const ausf = aufgAusfuehrung(t.kategorie, t.ausfuehrungMonat, t.ausfuehrungJahr, t.faellig);
-    if (t.ausfuehrungMonat !== ausf.ausfuehrungMonat) geaendert++;
-    if (t.ausfuehrungJahr  !== ausf.ausfuehrungJahr)  geaendert++;
-    t.ausfuehrungMonat = ausf.ausfuehrungMonat;
-    t.ausfuehrungJahr  = ausf.ausfuehrungJahr;
-  });
-  return geaendert;
-}
-
-function refreshAufgabenProjektSelect() {
-  const ordered = [...projects].sort((a,b) => a.name.localeCompare(b.name, 'de'));
-  let opts = '<option value="">— ohne Auftrag —</option>';
-  ordered.forEach(p => {
-    opts += '<option value="' + p.id + '">' + esc(p.name + (p.kunde ? ' (' + p.kunde + ')' : '')) + '</option>';
-  });
-  ['a-projekt','ea-projekt'].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const cur = el.value;
-    el.innerHTML = opts;
-    if (cur && el.querySelector('[value="' + cur + '"]')) el.value = cur;
-  });
-}
-
-function initAufgabenForm() {
-  const host = document.getElementById('a-notiz-host');
-  if (host && !host.innerHTML.trim()) {
-    host.innerHTML = rtEditorHtml('a-notiz', '', 'Notiz zur Aufgabe…', '');
-  }
-}
-
-function saveAufgabe() {
-  const titelEl = document.getElementById('a-titel');
-  const titel = titelEl.value.trim();
-  if (!titel) { alert('Bitte einen Titel eingeben.'); titelEl.focus(); return; }
-  const kategorie = document.getElementById('a-kategorie').value;
-  const bez = aufgAbgleich(
-    document.getElementById('a-termin').value,
-    document.getElementById('a-projekt').value,
-    kategorie,
-    document.getElementById('a-faellig').value
-  );
-  const ausf = aufgAusfuehrung(
-    kategorie,
-    document.getElementById('a-ausf-monat').value,
-    document.getElementById('a-ausf-jahr').value,
-    bez.faellig
-  );
-  const zr = aufgLiesZeitraumFelder('a');
-  if (!zr) return;
-  aufgaben.push(neueAufgabe({
-    titel: titel,
-    zeitraumVon: zr.zeitraumVon,
-    zeitraumBis: zr.zeitraumBis,
-    zeitVon: zr.zeitVon,
-    zeitBis: zr.zeitBis,
-    notiz: rtValue(document.getElementById('a-notiz')),
-    kategorie: kategorie,
-    ...(kategorie === 'wiederkehrend' ? aufgLiesWdh('a') : {}),
-    status: document.getElementById('a-status').value,
-    prioritaet: document.getElementById('a-prio').value,
-    faellig: bez.faellig,
-    projektId: bez.projektId,
-    terminId: bez.terminId,
-    ausfuehrungMonat: ausf.ausfuehrungMonat,
-    ausfuehrungJahr: ausf.ausfuehrungJahr
-  }));
-  persist();
-  titelEl.value = '';
-  document.getElementById('a-faellig').value = '';
-  document.getElementById('a-zr-von').value = '';
-  document.getElementById('a-zr-bis').value = '';
-  document.getElementById('a-zeit-von').value = '';
-  document.getElementById('a-zeit-bis').value = '';
-  document.getElementById('a-prio').value = 'normal';
-  document.getElementById('a-kategorie').value = '';
-  document.getElementById('a-ausf-monat').value = '';
-  document.getElementById('a-ausf-jahr').value = '';
-  document.getElementById('a-status').value = 'offen';
-  document.getElementById('a-projekt').value = '';
-  document.getElementById('a-termin').value = '';
-  refreshAufgabenTerminSelect('a');
-  aufgSyncFaelligFeld('a');
-  aufgSyncAusfuehrungFelder('a');
-  aufgSyncZeitraumHinweis('a');
-  const ed = document.getElementById('a-notiz');
-  if (ed) ed.innerHTML = '';
-  renderAufgabenList();
-  kalRefreshIfActive();
-  toast('Aufgabe gespeichert');
-}
-
-// ── UNTERAUFGABEN ────────────────────────────────────────────────────────────
-// Eine Unteraufgabe ist bewusst schlicht: ein Text und ein Haken, mehr nicht.
-// Sie lebt in der Elternaufgabe (t.unteraufgaben) und erscheint im Aufgabenblatt
-// wie in „Liste · Aufgaben". Kalender und Filter berühren sie nicht.
-
-function aufgFortschritt(t) {
-  const subs = Array.isArray(t.unteraufgaben) ? t.unteraufgaben : [];
-  const gesamt = subs.length;
-  const erledigt = subs.filter(s => s.erledigt).length;
-  return { gesamt: gesamt, erledigt: erledigt };
-}
-
-// Eine neue Unteraufgabe aus einem Textfeld übernehmen. `ev` erlaubt es,
-// denselben Handler an Enter und an den Knopf zu hängen.
-function aufgAddSub(aufgabeId, inputId, ev) {
-  if (ev) { ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
-  const inp = document.getElementById(inputId);
-  if (!inp) return;
-  const titel = inp.value.trim();
-  if (!titel) { inp.focus(); return; }
-  const t = aufgaben.find(x => x.id === aufgabeId);
-  if (!t) return;
-  if (!Array.isArray(t.unteraufgaben)) t.unteraufgaben = [];
-  t.unteraufgaben.push({ id: uid(), titel: titel.slice(0, 200), erledigt: false });
-  persist();
-  // Merken, wohin der Fokus nach dem Neuzeichnen zurück soll — sonst reißt das
-  // Erfassen mehrerer Unteraufgaben hintereinander ab.
-  aufgSubFokus = inputId;
-  renderAufgabenUeberall();
-}
-
-function aufgToggleSub(aufgabeId, subId, ev) {
-  if (ev) ev.stopPropagation();
-  const t = aufgaben.find(x => x.id === aufgabeId);
-  if (!t || !Array.isArray(t.unteraufgaben)) return;
-  const s = t.unteraufgaben.find(x => x.id === subId);
-  if (!s) return;
-  s.erledigt = !s.erledigt;
-  persist();
-  renderAufgabenUeberall();
-}
-
-function aufgDeleteSub(aufgabeId, subId, ev) {
-  if (ev) ev.stopPropagation();
-  const t = aufgaben.find(x => x.id === aufgabeId);
-  if (!t || !Array.isArray(t.unteraufgaben)) return;
-  t.unteraufgaben = t.unteraufgaben.filter(x => x.id !== subId);
-  persist();
-  renderAufgabenUeberall();
-}
-
-// Nach dem Neuzeichnen den Fokus in das zuletzt benutzte Eingabefeld zurücklegen.
-let aufgSubFokus = null;
-function aufgSubFokusHerstellen() {
-  if (!aufgSubFokus) return;
-  const inp = document.getElementById(aufgSubFokus);
-  aufgSubFokus = null;
-  if (inp) { inp.focus(); }
-}
-
-// Erzeugt die Checkliste einer Aufgabe. `ctx` (z. B. 'ab' oder 'la') hält die
-// Feld-Ids der beiden Ansichten auseinander, damit dieselbe Aufgabe an beiden
-// Orten ein eigenes Eingabefeld hat. `interaktiv=false` liefert eine reine
-// Anzeige (etwa für den Druck) ohne Eingabezeile.
-function aufgSubHtml(t, ctx, interaktiv) {
-  const subs = Array.isArray(t.unteraufgaben) ? t.unteraufgaben : [];
-  const f = aufgFortschritt(t);
-  let html = '<div class="sub-wrap" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">';
-  if (f.gesamt) {
-    const proz = Math.round(f.erledigt / f.gesamt * 100);
-    html += '<div class="sub-progress"><span>Unteraufgaben ' + f.erledigt + '/' + f.gesamt + '</span>'
-         +  '<span class="sub-progress-bar"><span style="width:' + proz + '%"></span></span></div>';
-    html += '<div class="sub-list">';
-    subs.forEach(s => {
-      html += '<div class="sub-item' + (s.erledigt ? ' done' : '') + '">'
-           +  '<input type="checkbox" class="sub-check"' + (s.erledigt ? ' checked' : '')
-           +    ' onclick="aufgToggleSub(\'' + t.id + '\',\'' + s.id + '\',event)"'
-           +    ' aria-label="' + esc(s.titel) + ' erledigt">'
-           +  '<span class="sub-text">' + esc(s.titel) + '</span>';
-      if (interaktiv) {
-        html += '<button class="sub-del" title="Unteraufgabe löschen"'
-             +  ' onclick="aufgDeleteSub(\'' + t.id + '\',\'' + s.id + '\',event)">✕</button>';
-      }
-      html += '</div>';
-    });
-    html += '</div>';
-  }
-  html += '</div>';
-  return html;
-}
-
-// Eine Unteraufgabe über einen einfachen Eingabedialog hinzufügen. Ersetzt das
-// frühere Inline-Eingabefeld — ausgelöst über den Knopf „Unteraufgabe".
-function aufgSubHinzufuegen(id, ev) {
-  if (ev) ev.stopPropagation();
-  const t = aufgaben.find(x => x.id === id);
-  if (!t) return;
-  const eingabe = prompt('Neue Unteraufgabe:', '');
-  if (eingabe === null) return;            // abgebrochen
-  const titel = eingabe.trim();
-  if (!titel) return;
-  if (!Array.isArray(t.unteraufgaben)) t.unteraufgaben = [];
-  t.unteraufgaben.push({ id: uid(), titel: titel.slice(0, 200), erledigt: false });
-  persist();
-  renderAufgabenUeberall();
-}
-
-function setAufgabeStatus(id, status) {
-  const t = aufgaben.find(x => x.id === id);
-  if (!t || t.status === status || AUFG_STATUS.indexOf(status) < 0) return;
-  // Wird eine wiederkehrende Aufgabe auf „erledigt" gesetzt, greift die
-  // Wiederholungslogik statt des schlichten Statuswechsels.
-  if (status === 'erledigt' && t.kategorie === 'wiederkehrend' && t.wdhEinheit) {
-    const msg = wdhBeimErledigen(t);
-    persist();
-    renderAufgabenUeberall();
-    kalRefreshIfActive();
-    toast(msg);
-    return;
-  }
-  t.status = status;
-  t.erledigtAm = (status === 'erledigt') ? new Date().toISOString() : null;
-  persist();
-  renderAufgabenUeberall();
-  kalRefreshIfActive();
-}
-
-function deleteAufgabe(id) {
-  const t = aufgaben.find(x => x.id === id);
-  if (!t) return;
-  if (!confirm('Aufgabe „' + t.titel + '" wirklich löschen?')) return;
-  aufgaben = aufgaben.filter(x => x.id !== id);
-  persist();
-  renderAufgabenList();
-  renderListeAufgaben();
-  renderArchiv();
-  kalRefreshIfActive();
-  toast('Aufgabe gelöscht');
-}
-
-// Legt eine Kopie einer Aufgabe an und öffnet sie sofort zum Anpassen. Die
-// Kopie startet als offen — auch ihre Unteraufgaben, die mit frischen ids
-// übernommen werden. Der Bezug zu einer Serienregel wird gelöst, sonst hinge
-// die Kopie an einer fremden Wiederholung.
-function copyAufgabe(id) {
-  const src = aufgaben.find(x => x.id === id);
-  if (!src) return;
-  const copy = JSON.parse(JSON.stringify(src));
-  copy.id = uid();
-  copy.status = 'offen';
-  copy.erledigtAm = null;
-  copy.erstelltAm = new Date().toISOString();
-  copy.regelId = null;
-  copy.occurrenceKey = null;
-  copy.verwaist = false;
-  copy.faelligManuell = false;
-  copy.unteraufgaben = (Array.isArray(src.unteraufgaben) ? src.unteraufgaben : [])
-    .map(s => ({ id: uid(), titel: s.titel, erledigt: false }));
-  aufgaben.push(copy);
-  persist();
-  renderAufgabenUeberall();
-  kalRefreshIfActive();
-  toast('Aufgabe kopiert — bitte anpassen');
-  openEditAufgabe(copy.id);
-}
-
-// Der Aufgaben-Dialog dient zwei Zwecken: Bearbeiten einer vorhandenen und
-// Erfassen einer neuen Aufgabe. Dieses Kennzeichen unterscheidet beide Fälle.
-let aufgModalNeu = false;
-
-// Zeichnet beide Ansichten neu, in denen Aufgaben stehen. Der Dialog lässt sich
-// aus dem Blatt „Aufgaben" wie aus „Liste · Aufgaben" öffnen; nur eine von
-// beiden zu aktualisieren hinterließe die andere mit veralteten Daten.
-function renderAufgabenUeberall() {
-  renderAufgabenList();
-  renderListeAufgaben();
-  aufgSubFokusHerstellen();
-}
-
-// Die Bezeichnung einer Aufgabe, die an einem Termin hängt, wiederholt sich:
-// „Arbeitsblatt erstellen", „Folien aktualisieren", „Kopien mitbringen". Die
-// Vorschlagsliste zeigt deshalb die zuletzt vergebenen Titel solcher Aufgaben —
-// die neuesten zuerst, jeden nur einmal.
-const AUFG_VORSCHLAG_STANDARD = 'Arbeitsblatt erstellen';
-const AUFG_VORSCHLAG_MAX = 12;
-
-function aufgTitelVorschlaege() {
-  const gesehen = new Set();
-  const liste = [];
-  // Neueste zuerst: erstelltAm absteigend, ohne Zeitstempel ans Ende.
-  [...aufgaben]
-    .filter(t => t.terminId)
-    .sort((a, b) => String(b.erstelltAm || '').localeCompare(String(a.erstelltAm || '')))
-    .forEach(t => {
-      const titel = (t.titel || '').trim();
-      if (!titel) return;
-      const schluessel = titel.toLowerCase();
-      if (gesehen.has(schluessel)) return;
-      gesehen.add(schluessel);
-      if (liste.length < AUFG_VORSCHLAG_MAX) liste.push(titel);
-    });
-  // Der Standardvorschlag steht immer zur Verfügung, auch beim ersten Mal.
-  if (!gesehen.has(AUFG_VORSCHLAG_STANDARD.toLowerCase())) liste.push(AUFG_VORSCHLAG_STANDARD);
-  return liste;
-}
-
-function refreshAufgTitelVorschlaege() {
-  const dl = document.getElementById('ea-titel-vorschlaege');
-  if (!dl) return;
-  dl.innerHTML = aufgTitelVorschlaege().map(t => '<option value="' + esc(t) + '">').join('');
-}
-
-// Setzt den Dialog auf einen leeren Stand und öffnet ihn zum Neuanlegen.
-// `vorgabe` darf { titel, terminId, kategorie, prioritaet } enthalten; ein
-// gesetzter Termin zieht seinen Auftrag und sein Datum nach.
-function openNeueAufgabe(vorgabe) {
-  const v = vorgabe || {};
-  aufgModalNeu = true;
-  editingAufgabeId = null;
-  refreshAufgabenProjektSelect();
-  refreshAufgTitelVorschlaege();
-  const setzeWert = (id, wert) => { const el = document.getElementById(id); if (el) el.value = wert; };
-  setzeWert('ea-titel', v.titel || '');
-  setzeWert('ea-faellig', '');
-  setzeWert('ea-zr-von', '');
-  setzeWert('ea-zr-bis', '');
-  setzeWert('ea-zeit-von', '');
-  setzeWert('ea-zeit-bis', '');
-  setzeWert('ea-prio', v.prioritaet || 'normal');
-  setzeWert('ea-kategorie', v.kategorie || '');
-  aufgSetzeWdhFelder('ea', {});
-  setzeWert('ea-ausf-monat', '');
-  setzeWert('ea-ausf-jahr', '');
-  setzeWert('ea-status', 'offen');
-
-  // Reihenfolge zählt: erst der Auftrag, denn er bestimmt, welche Termine zur
-  // Auswahl stehen; dann der Termin; dann die abgeleiteten Felder.
-  const termin = v.terminId ? appointments.find(x => x.id === v.terminId) : null;
-  setzeWert('ea-projekt', termin ? (termin.projektId || '') : '');
-  refreshAufgabenTerminSelect('ea');
-  setzeWert('ea-termin', termin ? termin.id : '');
-  aufgSyncFaelligFeld('ea');
-  // Eine Tagesaufgabe am Termin erbt dessen Datum; sonst tragen wir es selbst ein.
-  if (termin && termin.datum && !document.getElementById('ea-faellig').value) {
-    setzeWert('ea-faellig', termin.datum);
-  }
-  aufgFaelligSpiegeln('ea');
-  aufgSyncAusfuehrungFelder('ea');
-  aufgSyncZeitraumHinweis('ea');
-
-  document.getElementById('ea-notiz-host').innerHTML = rtEditorHtml('ea-notiz', '', 'Notiz zur Aufgabe…', '');
-  aufgModalBeschriftung();
-  document.getElementById('modal-aufgabe').classList.add('open');
-  const titelEl = document.getElementById('ea-titel');
-  if (titelEl) { titelEl.focus(); titelEl.select(); }
-}
-
-// Legt eine Aufgabe an, die an einem bestimmten Termin hängt. Sie erbt Datum
-// und Auftrag des Termins und schlägt „Arbeitsblatt erstellen" als Titel vor.
-// Der Titel steht markiert im Feld — Tippen überschreibt ihn, Enter übernimmt ihn.
-function aufgabeZuTermin(terminId) {
-  if (!terminId) return;
-  const t = appointments.find(x => x.id === terminId);
-  if (!t) return;
-  openNeueAufgabe({ titel: AUFG_VORSCHLAG_STANDARD, terminId: terminId, kategorie: 'tag' });
-}
-
-// Beschriftung und Löschen-Schaltfläche folgen dem Zweck des Dialogs. Eine noch
-// nicht gespeicherte Aufgabe kann man nicht löschen — die Schaltfläche entfällt.
-function aufgModalBeschriftung() {
-  const titel = document.getElementById('modal-aufgabe-title');
-  const save  = document.getElementById('ea-save-btn');
-  const del   = document.getElementById('ea-delete-btn');
-  if (titel) titel.textContent = aufgModalNeu ? 'Neue Aufgabe' : 'Aufgabe bearbeiten';
-  if (save)  save.textContent  = aufgModalNeu ? 'Aufgabe speichern' : 'Änderungen speichern';
-  if (del)   del.style.display = aufgModalNeu ? 'none' : '';
-}
-
-// Legt die im Dialog erfasste Aufgabe an. Spiegelt saveAufgabe() aus dem Blatt
-// „Aufgaben", liest die Werte aber aus den Feldern des Dialogs (Präfix „ea-").
-function speichereNeueAufgabeAusModal() {
-  const titelEl = document.getElementById('ea-titel');
-  const titel = titelEl.value.trim();
-  if (!titel) { alert('Bitte einen Titel eingeben.'); titelEl.focus(); return; }
-  const kategorie = document.getElementById('ea-kategorie').value;
-  const bez = aufgAbgleich(
-    document.getElementById('ea-termin').value,
-    document.getElementById('ea-projekt').value,
-    kategorie,
-    document.getElementById('ea-faellig').value
-  );
-  const ausf = aufgAusfuehrung(
-    kategorie,
-    document.getElementById('ea-ausf-monat').value,
-    document.getElementById('ea-ausf-jahr').value,
-    bez.faellig
-  );
-  const zr = aufgLiesZeitraumFelder('ea');
-  if (!zr) return;
-  aufgaben.push(neueAufgabe({
-    titel: titel,
-    zeitraumVon: zr.zeitraumVon,
-    zeitraumBis: zr.zeitraumBis,
-    zeitVon: zr.zeitVon,
-    zeitBis: zr.zeitBis,
-    notiz: rtValue(document.getElementById('ea-notiz')),
-    kategorie: kategorie,
-    ...(kategorie === 'wiederkehrend' ? aufgLiesWdh('ea') : {}),
-    status: document.getElementById('ea-status').value,
-    prioritaet: document.getElementById('ea-prio').value,
-    faellig: bez.faellig,
-    projektId: bez.projektId,
-    terminId: bez.terminId,
-    ausfuehrungMonat: ausf.ausfuehrungMonat,
-    ausfuehrungJahr: ausf.ausfuehrungJahr
-  }));
-  persist();
-  document.getElementById('modal-aufgabe').classList.remove('open');
-  aufgModalNeu = false;
-  renderAufgabenUeberall();
-  kalRefreshIfActive();
-  toast('Aufgabe gespeichert');
-}
-
-// Löscht die gerade im Dialog geöffnete Aufgabe — mit Rückfrage.
-function deleteAufgabeAusModal() {
-  const t = aufgaben.find(x => x.id === editingAufgabeId);
-  if (!t) return;
-  if (!confirm('Aufgabe „' + t.titel + '" wirklich löschen?')) return;
-  aufgaben = aufgaben.filter(x => x.id !== t.id);
-  persist();
-  document.getElementById('modal-aufgabe').classList.remove('open');
-  editingAufgabeId = null;
-  renderAufgabenUeberall();
-  kalRefreshIfActive();
-  toast('Aufgabe gelöscht');
-}
-
-function openEditAufgabe(id) {
-  const t = aufgaben.find(x => x.id === id);
-  if (!t) return;
-  aufgModalNeu = false;
-  aufgModalBeschriftung();
-  editingAufgabeId = id;
-  refreshAufgabenProjektSelect();
-  refreshAufgTitelVorschlaege();
-  document.getElementById('ea-titel').value   = t.titel;
-  document.getElementById('ea-faellig').value = t.faellig || '';
-  document.getElementById('ea-zr-von').value  = t.zeitraumVon || '';
-  document.getElementById('ea-zr-bis').value  = t.zeitraumBis || '';
-  document.getElementById('ea-zeit-von').value = t.zeitVon || '';
-  document.getElementById('ea-zeit-bis').value = t.zeitBis || '';
-  document.getElementById('ea-prio').value    = t.prioritaet;
-  document.getElementById('ea-kategorie').value = t.kategorie || '';
-  aufgSetzeWdhFelder('ea', t);
-  document.getElementById('ea-ausf-monat').value = t.ausfuehrungMonat || '';
-  document.getElementById('ea-ausf-jahr').value  = t.ausfuehrungJahr  || '';
-  document.getElementById('ea-status').value  = t.status;
-  document.getElementById('ea-projekt').value = t.projektId || '';
-  refreshAufgabenTerminSelect('ea');
-  const termSel = document.getElementById('ea-termin');
-  termSel.value = (t.terminId && termSel.querySelector('[value="' + t.terminId + '"]')) ? t.terminId : '';
-  aufgSyncFaelligFeld('ea');
-  aufgSyncAusfuehrungFelder('ea');
-  aufgSyncZeitraumHinweis('ea');
-  document.getElementById('ea-notiz-host').innerHTML = rtEditorHtml('ea-notiz', t.notiz || '', 'Notiz zur Aufgabe…', '');
-  document.getElementById('modal-aufgabe').classList.add('open');
-}
-
-function closeModalAufgabe(e) {
-  if (e && e.target !== document.getElementById('modal-aufgabe')) return;
-  document.getElementById('modal-aufgabe').classList.remove('open');
-  editingAufgabeId = null;
-  aufgModalNeu = false;
-}
-
-function updateAufgabe() {
-  if (aufgModalNeu) { speichereNeueAufgabeAusModal(); return; }
-  const t = aufgaben.find(x => x.id === editingAufgabeId);
-  if (!t) return;
-  const titel = document.getElementById('ea-titel').value.trim();
-  if (!titel) { alert('Bitte einen Titel eingeben.'); return; }
-  const zr = aufgLiesZeitraumFelder('ea');
-  if (!zr) return;
-  const neuerStatus = document.getElementById('ea-status').value;
-  const altesFaellig = t.faellig || '';
-  t.zeitraumVon = zr.zeitraumVon;
-  t.zeitraumBis = zr.zeitraumBis;
-  t.zeitVon    = zr.zeitVon;
-  t.zeitBis    = zr.zeitBis;
-  t.titel      = titel;
-  t.notiz      = rtValue(document.getElementById('ea-notiz'));
-  t.prioritaet = document.getElementById('ea-prio').value;
-  t.kategorie  = document.getElementById('ea-kategorie').value;   // vor aufgAbgleich!
-  if (t.kategorie === 'wiederkehrend') {
-    const w = aufgLiesWdh('ea');
-    t.wdhEinheit = w.wdhEinheit; t.wdhN = w.wdhN; t.wdhFreiEinheit = w.wdhFreiEinheit; t.wdhModus = w.wdhModus;
-  } else {
-    t.wdhEinheit = '';
-  }
-  const bez    = aufgAbgleich(
-    document.getElementById('ea-termin').value,
-    document.getElementById('ea-projekt').value,
-    t.kategorie,
-    document.getElementById('ea-faellig').value
-  );
-  t.faellig    = bez.faellig;
-  t.projektId  = bez.projektId;
-  t.terminId   = bez.terminId;
-  const ausf   = aufgAusfuehrung(
-    t.kategorie,
-    document.getElementById('ea-ausf-monat').value,
-    document.getElementById('ea-ausf-jahr').value,
-    t.faellig
-  );
-  t.ausfuehrungMonat = ausf.ausfuehrungMonat;
-  t.ausfuehrungJahr  = ausf.ausfuehrungJahr;
-  // Ein von Hand gesetztes Datum darf eine spätere Regel (Etappe B) nicht überschreiben.
-  if (t.regelId && t.faellig !== altesFaellig) t.faelligManuell = true;
-  if (neuerStatus !== t.status) {
-    t.status = neuerStatus;
-    t.erledigtAm = (neuerStatus === 'erledigt') ? new Date().toISOString() : null;
-  }
-  persist();
-  document.getElementById('modal-aufgabe').classList.remove('open');
-  editingAufgabeId = null;
-  renderAufgabenUeberall();
-  kalRefreshIfActive();
-  toast('Aufgabe aktualisiert');
-}
-
-// ── Filter ──────────────────────────────────────────────────────────────────
-// Der Monatsfilter greift nur bei Aufgaben mit Fälligkeit. Aufgaben ohne Datum
-// erscheinen ausschließlich bei „Alle Monate" — sonst wären sie unauffindbar.
-function aufgMonatPass(t) {
-  const set = mmMonths.aufgaben.set;
-  if (set.has('__none__')) return false;
-  if (set.size === 0) return true;
-  if (!t.faellig) return false;
-  return set.has(t.faellig.slice(0,7));
-}
-
-function aufgQuickPass(t) {
-  if (!aufgQuick) return true;
-  if (aufgQuick === 'ohnedatum') return !t.faellig;
-  if (!t.faellig) return false;
-  const heute = todayLocalStr();
-  if (aufgQuick === 'heute')        return t.faellig === heute;
-  if (aufgQuick === 'woche')        return t.faellig >= heute && t.faellig <= endOfWeekStr();
-  if (aufgQuick === 'ueberfaellig') return t.faellig < heute && t.status !== 'erledigt';
-  return true;
-}
-
-function aufgStatusPass(t) {
-  return aufgFilterStatus === 'alle' || t.status === aufgFilterStatus;
-}
-
-function aufgKatPass(t) {
-  return aufgFilterKat === 'alle' || (t.kategorie || '') === aufgFilterKat;
-}
-
-function setAufgStatusFilter(v) { aufgFilterStatus = v; renderAufgabenList(); }
-function setAufgKatFilter(v)    { aufgFilterKat = v; renderAufgabenList(); }
-function setAufgSort(v)         { aufgSort = v; renderAufgabenList(); }
-function setAufgQuick(v)        { aufgQuick = (aufgQuick === v) ? null : v; renderAufgabenList(); }
-
-function cmpAufgabe(a, b) {
-  if (aufgSort === 'prio') {
-    const d = AUFG_PRIO_RANK[a.prioritaet] - AUFG_PRIO_RANK[b.prioritaet];
-    if (d !== 0) return d;
-  }
-  if (aufgSort === 'auftrag') {
-    const d = aufgProjName(a.projektId).localeCompare(aufgProjName(b.projektId), 'de');
-    if (d !== 0) return d;
-  }
-  if (aufgSort === 'kategorie') {
-    const d = aufgKatRank(a.kategorie) - aufgKatRank(b.kategorie);
-    if (d !== 0) return d;
-  }
-  if (!a.faellig && b.faellig) return 1;    // ohne Datum ans Ende
-  if (a.faellig && !b.faellig) return -1;
-  if (a.faellig !== b.faellig) return a.faellig < b.faellig ? -1 : 1;
-  const dp = AUFG_PRIO_RANK[a.prioritaet] - AUFG_PRIO_RANK[b.prioritaet];
-  if (dp !== 0) return dp;
-  return a.titel.localeCompare(b.titel, 'de');
-}
-
-// ── Darstellung ─────────────────────────────────────────────────────────────
-function aufgabeHtml(t) {
-  const heute = todayLocalStr();
-  const overdue = !!t.faellig && t.faellig < heute && t.status !== 'erledigt';
-  const p = projects.find(x => x.id === t.projektId);
-
-  let due = '<span class="aufg-due">ohne Datum</span>';
-  if (t.faellig) {
-    const f = formatDate(t.faellig);
-    due = '<span class="aufg-due' + (overdue ? ' overdue' : '') + '">'
-        + f.dow + ', ' + f.short + (overdue ? ' · überfällig' : '') + '</span>';
-  }
-
-  let statusToggle = '<div class="status-toggle">';
-  AUFG_STATUS.forEach(st => {
-    statusToggle += '<button class="stab astab-' + st + (t.status === st ? ' active' : '') + '"'
-                 +  ' onclick="setAufgabeStatus(\'' + t.id + '\',\'' + st + '\')">'
-                 +  AUFG_STATUS_LABEL[st] + '</button>';
-  });
-  statusToggle += '</div>';
-
-  const badge = p
-    ? '<span class="badge ' + badgeClass(t.projektId) + '">' + esc(p.name) + '</span>'
-    : '';
-
-  const katChip = t.kategorie
-    ? '<span class="aufg-kat aufg-kat-' + t.kategorie + '">' + AUFG_KAT_LABEL[t.kategorie] + '</span>'
-    : '';
-  const wdhChip = (t.kategorie === 'wiederkehrend' && t.wdhEinheit)
-    ? '<span class="aufg-wdh" title="Wiederholung">🔁 ' + esc(wdhText(t))
-        + ' · ' + (t.wdhModus === 'vorkommen' ? 'Vorkommen' : 'rückt vor') + '</span>'
-    : '';
-
-  let terminChip = '';
-  if (t.terminId) {
-    const tm = appointments.find(x => x.id === t.terminId);
-    terminChip = tm
-      ? '<span class="aufg-termin" title="Zugeordneter Termin">🗓 ' + esc(aufgTerminLabel(tm, false)) + '</span>'
-      : '<span class="aufg-termin missing" title="Der zugeordnete Termin existiert nicht mehr">🗓 Termin fehlt</span>';
-  }
-
-  const notiz = (t.notiz && !rtIsEmpty(t.notiz))
-    ? '<div class="aufg-note">' + rtSanitize(t.notiz) + '</div>'
-    : '';
-
-  const verbMarke = t.verborgen ? '<span class="verborgen-marke" title="Ausgeblendet">ausgeblendet</span>' : '';
-  return '<div class="aufg-row' + (t.status === 'erledigt' ? ' done' : '') + (t.verborgen ? ' verborgen' : '') + '" data-aufgabe="' + t.id + '">'
-    + '<span class="aufg-prio aufg-prio-' + t.prioritaet + '" title="Priorität: ' + AUFG_PRIO_LABEL[t.prioritaet] + '"></span>'
-    + '<div class="aufg-main">'
-    +   '<div class="aufg-title">' + esc(t.titel) + ' ' + verbMarke + '</div>'
-    +   notiz
-    +   '<div class="aufg-meta">' + due + katChip + wdhChip + badge + terminChip + statusToggle + '</div>'
-    +   aufgSubHtml(t, 'ab', true)
-    + '</div>'
-    + '<div class="aufg-actions">'
-    +   '<button class="btn btn-edit" onclick="openEditAufgabe(\'' + t.id + '\')">Bearbeiten</button>'
-    +   '<button class="btn" onclick="aufgSubHinzufuegen(\'' + t.id + '\',event)" title="Eine Unteraufgabe hinzufügen">+ Unteraufgabe</button>'
-    +   '<button class="btn" onclick="aufgToggleVerborgen(\'' + t.id + '\',event)" title="' + (t.verborgen ? 'Wieder einblenden' : 'Ausblenden, ohne zu löschen') + '">' + (t.verborgen ? 'Einblenden' : 'Ausblenden') + '</button>'
-    +   '<button class="btn btn-copy" onclick="copyAufgabe(\'' + t.id + '\')">Kopieren</button>'
-    +   (t.status === 'erledigt' ? '<button class="btn" onclick="archivieren(\'' + t.id + '\',event)" title="Ins Archiv verschieben (nicht löschen)">Archivieren</button>' : '')
-    +   '<button class="btn btn-danger" onclick="deleteAufgabe(\'' + t.id + '\')">Löschen</button>'
-    + '</div>'
-    + '</div>';
-}
-
-function renderAufgabenList() {
-  const el = document.getElementById('aufgaben-list');
-  if (!el) return;
-  renderSichtControls();
-
-  mmEnsureInit('aufgaben');
-  mmRefreshBtn('aufgaben');
-  apRefreshBtn('aufgaben');
-
-  ['offen','inArbeit','erledigt','alle'].forEach(v => {
-    const b = document.getElementById('af-st-' + v);
-    if (b) b.classList.toggle('active', aufgFilterStatus === v);
-  });
-  ['heute','woche','ueberfaellig','ohnedatum'].forEach(v => {
-    const b = document.getElementById('af-q-' + v);
-    if (b) b.classList.toggle('active', aufgQuick === v);
-  });
-  ['faellig','prio','auftrag','kategorie'].forEach(v => {
-    const b = document.getElementById('af-sort-' + v);
-    if (b) b.classList.toggle('active', aufgSort === v);
-  });
-  ['alle','tag','woche','monat','jahr','wiederkehrend','idee'].forEach(v => {
-    const b = document.getElementById('af-kat-' + v);
-    if (b) b.classList.toggle('active', aufgFilterKat === v);
-  });
-
-  // Ideen haben ihr eigenes Blatt und erscheinen hier nicht mehr.
-  const list = aufgaben.filter(t => t.kategorie !== 'idee' && aufgSichtbar(t)
-    && aufgStatusPass(t) && aufgKatPass(t) && aufgMonatPass(t) && apPass('aufgaben', t) && aufgQuickPass(t));
-  const cnt = document.getElementById('a-count');
-  if (cnt) cnt.textContent = list.length;
-
-  if (!list.length) {
-    el.innerHTML = '<div class="empty">' + (aufgaben.some(t => t.kategorie !== 'idee') ? 'Keine Aufgabe entspricht den Filtern.' : 'Noch keine Aufgaben eingetragen.') + '</div>';
-    return;
-  }
-
-  const sorted = [...list].sort(cmpAufgabe);
-
-  if (aufgSort === 'auftrag' || aufgSort === 'kategorie') {
-    let html = '';
-    let last = null;
-    sorted.forEach(t => {
-      let label;
-      if (aufgSort === 'kategorie') {
-        label = aufgKatLabel(t.kategorie);
-      } else {
-        const p = projects.find(x => x.id === t.projektId);
-        label = p ? p.name : 'Ohne Auftrag';
-      }
-      if (label !== last) { html += '<div class="aufg-group">' + esc(label) + '</div>'; last = label; }
-      html += aufgabeHtml(t);
-    });
-    el.innerHTML = html;
-  } else {
-    el.innerHTML = sorted.map(aufgabeHtml).join('');
-  }
-}
-
-function renderAufgaben() {
-  initAufgabenForm();
-  refreshAufgabenProjektSelect();
-  refreshAufgabenTerminSelect('a');
-  aufgSyncFaelligFeld('a');
-  aufgSyncAusfuehrungFelder('a');
-  renderAufgabenList();
-}
-
 // Zuordnung Blatt → Aufklappmenü. Blätter, die hier fehlen, sind feste Reiter.
 const TAB_MENUS = {
   eingabe:    { titel: 'Eingabe',    tabs: ['termine','kunden','projekte','hotel','privat','uebergaenge'] },
   ausgabe:    { titel: 'Ausgabe',    tabs: ['liste-datum','liste-projekt','liste-kunde','verf-tabelle'] },
-  aufgabenbereich: { titel: 'Aufgaben', tabs: ['aufgaben','ideen','liste-aufgaben','archiv'] },
   verwaltung: { titel: 'Verwaltung', tabs: ['stoffplan','versionen'] }
 };
 
@@ -11290,14 +8711,10 @@ function showTab(name) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.getElementById('pane-'+name).classList.add('active');
   if (name === 'kunden') renderKundenList();
-  if (name === 'aufgaben') renderAufgaben();
-  if (name === 'ideen') renderIdeen();
   if (name === 'liste-datum') renderListeDatum();
   if (name === 'liste-projekt') renderListeProjekt();
   if (name === 'liste-kunde') renderListeKunde();
   if (name === 'verf-tabelle') renderVerfTabelle();
-  if (name === 'liste-aufgaben') renderListeAufgaben();
-  if (name === 'archiv') renderArchiv();
   if (name === 'liste-inhalte') { refreshInhalteFilters(); renderListeInhalte(); }
   if (name === 'stoffplan') renderStoffplanList();
   if (name === 'hotel') { renderHotelList(); refreshHotelOrtLists(); refreshHotelNameLists(); refreshHotelMonthFilter(); }
@@ -11309,9 +8726,6 @@ function showTab(name) {
 
 function init() {
   load();
-  // Bestandsdaten geradeziehen: Tagesaufgaben an ihr Termindatum (seit v106),
-  // Monats- und Jahresaufgaben an ihren Ausführungszeitraum (seit v109).
-  if (aufgNormalisiereAufgaben() > 0) persist();
   renderKundenList();
   refreshKundenSelect();
   renderStoffplanList();
@@ -11322,11 +8736,6 @@ function init() {
   renderUebergaenge();
   renderProjektList();
   refreshProjectSelect();
-  initAufgabenForm();
-  refreshAufgabenProjektSelect();
-  renderAufgabenList();
-  renderIdeen();
-  aufgSyncZeitraumHinweis('a');
   refreshTerminMonthFilter();
   refreshInhalteFilters();
   renderTerminPreview();
