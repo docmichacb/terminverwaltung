@@ -863,6 +863,14 @@
   .etsp-cov { font-size:0.64rem; color:#2A6E2A; background:#D6EED6; border-radius:999px; padding:0 6px; white-space:nowrap; align-self:center; }
   @media (prefers-color-scheme:dark){ .etsp-cov { background:#1A3D1A; color:#7FCF7F; } }
   .etsp-grp { font-size:0.66rem; color:var(--text-hint); margin:6px 0 2px; }
+  /* Sammelhaken (v169): Kapitel und Abschnitt lassen sich als Ganzes anhaken. */
+  .etsp-kap, .etsp-abs { display:flex; align-items:flex-start; gap:6px; cursor:pointer; border-radius:4px; padding:2px 3px; }
+  .etsp-kap:hover, .etsp-abs:hover { background:var(--bg); }
+  .etsp-kap { font-size:0.76rem; font-weight:600; color:var(--text); margin:8px 0 2px; }
+  .etsp-abs { font-size:0.72rem; font-weight:600; color:var(--text-secondary); margin:6px 0 1px; }
+  .etsp-kap input, .etsp-abs input { flex:none; }
+  .etsp-zahl { font-weight:normal; color:var(--text-hint); white-space:nowrap; }
+  .etsp-liste-gegliedert .etsp-row { padding-left:22px; }
   .etsp-sug { border:0.5px solid var(--border); border-radius:var(--radius-sm); padding:5px 7px; margin-bottom:6px; background:var(--surface); }
   .etsp-sug-title { font-size:0.68rem; color:var(--text-secondary); font-weight:600; margin-bottom:3px; }
   .etsp-chip { display:inline-flex; align-items:center; gap:5px; font-size:0.73rem; background:#E7F0F7; color:#0C5A7E; border:0.5px solid #9DD5EA; border-radius:999px; padding:2px 4px 2px 9px; margin:0 5px 5px 0; }
@@ -1085,6 +1093,12 @@
   .uebertrag-text { flex: 1; min-width: 0; font-size: 0.82rem; color: #5A4413; line-height: 1.5; white-space: pre-wrap; }
   .uebertrag-from { font-weight: 600; color: #8A6410; }
   .uebertrag-check { font-size: 0.72rem; color: #8A6410; display: flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+  /* Weiterschieben (v171) */
+  .uebertrag-aktionen { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: none; }
+  .uebertrag-weiter { font: inherit; font-size: 0.72rem; color: #8A6410; background: none; border: 0.5px solid currentColor; border-radius: 99px; padding: 1px 9px; cursor: pointer; white-space: nowrap; }
+  .uebertrag-weiter:hover { background: rgba(138,100,16,0.12); }
+  .uebertrag-geschoben { font-weight: normal; font-style: italic; }
+  @media (prefers-color-scheme: dark) { .uebertrag-weiter { color: #E0B96A; } }
   .inhalt-toggle.has-note { border-color: #E0B96A; color: #8A6410; background: #FCF3DE; }
   @media (prefers-color-scheme: dark) {
     .uebertrag-box { border-color: #6B541E; border-left-color: #C98A1E; background: #3A2E12; }
@@ -2235,6 +2249,31 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="modal-teilen" onclick="closeTerminTeilen(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title">Termin teilen</div>
+    <div id="tt-info" style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:14px;line-height:1.5;"></div>
+    <div class="form-grid">
+      <div class="field"><label>Erster Teil endet um *</label><input type="time" id="tt-ende1" onchange="ttZeitGeaendert(true)"></div>
+      <div class="field"><label>Zweiter Teil beginnt um * <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(nach der Pause)</span></label><input type="time" id="tt-beginn2" onchange="ttZeitGeaendert(false)"></div>
+      <div class="field"><label>Fach erster Teil</label><input type="text" id="tt-fach1" maxlength="80" list="tt-faecher" autocomplete="off"></div>
+      <div class="field"><label>Fach zweiter Teil *</label><input type="text" id="tt-fach2" maxlength="80" list="tt-faecher" autocomplete="off" placeholder="aus der Liste wählen"></div>
+      <datalist id="tt-faecher"></datalist>
+      <div class="field"><label>Thema erster Teil <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(max. 20 Zeichen)</span></label><input type="text" id="tt-thema1" maxlength="20"></div>
+      <div class="field"><label>Thema zweiter Teil * <span style="font-size:0.68rem;color:var(--text-hint);font-weight:normal;letter-spacing:0;">(max. 20 Zeichen)</span></label><input type="text" id="tt-thema2" maxlength="20"></div>
+      <div class="field"><label>UE erster Teil</label><input type="number" id="tt-ue1" min="0" step="1" oninput="ttUeManuell = true"></div>
+      <div class="field"><label>UE zweiter Teil</label><input type="number" id="tt-ue2" min="0" step="1" oninput="ttUeManuell = true"></div>
+    </div>
+    <div style="font-size:0.75rem;color:var(--text-hint);margin-top:8px;line-height:1.5;">
+      Ort, Kunde, Auftrag, Status und Kommentar gelten für beide Teile. Zugeordnete Themen und die Inhaltsfelder bleiben beim ersten Teil.
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeTerminTeilen()">Abbrechen</button>
+      <button class="btn btn-primary" onclick="terminTeilen()">Termin teilen</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="modal-wegzeiten" onclick="closeWegzeiten(event)">
   <div class="modal" onclick="event.stopPropagation()" style="max-width:760px;">
     <div class="modal-title">Wegzeiten zwischen Veranstaltungsorten</div>
@@ -2499,6 +2538,7 @@
     </div>
     <div class="form-actions">
       <button class="btn btn-copy" onclick="copyTermin(editingTerminId)" title="Diesen Termin duplizieren">Kopieren</button>
+      <button class="btn" onclick="terminTeilenAusModal()" title="Speichert die Änderungen und teilt den Termin in zwei Teile — z. B. für zwei Fächer an einem Tag">Teilen</button>
       <button class="btn" onclick="closeModalTermin()">Abbrechen</button>
       <button class="btn btn-primary" onclick="updateTermin()">Änderungen speichern</button>
     </div>
@@ -3793,6 +3833,7 @@ function copyTermin(id) {
   const copy = { ...src, id: uid() };
   delete copy.uebertragNotiz;
   delete copy.uebertragErledigt;
+  delete copy.uebertragNachId;
   appointments.push(copy);
   persist();
   renderTerminPreview();
@@ -3804,6 +3845,146 @@ function copyTermin(id) {
   toast('Termin kopiert — bitte Datum anpassen');
   // Open edit modal so user can immediately adjust the date
   openEditTermin(copy.id);
+}
+
+// ── TERMIN TEILEN (v170) ─────────────────────────────────────────────────────
+// Zwei Fächer an einem Tag bei derselben Klasse: aus einem Termin werden zwei,
+// damit Fach, UE, Stoffplan und Inhalte je Fach getrennt bleiben. Der erste Teil
+// behält alles Bisherige und endet früher; der zweite beginnt neu mit eigenem Fach.
+let teilenTerminId = null;
+let ttUeManuell = false;
+
+function ttMinZuZeit(min) {
+  return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+}
+
+// Alle bekannten Fächer: aus den Stoffplänen (maßgeblich für die Verknüpfung)
+// und aus den vorhandenen Terminen.
+function ttFaecher() {
+  const set = new Map();
+  stoffplaene.forEach(sp => { if (sp.fach) set.set(sp.fach.toLowerCase(), sp.fach); });
+  appointments.forEach(a => { if (a.fach && !set.has(a.fach.toLowerCase())) set.set(a.fach.toLowerCase(), a.fach); });
+  return [...set.values()].sort((a, b) => a.localeCompare(b, 'de'));
+}
+
+function openTerminTeilen(id) {
+  const a = appointments.find(x => x.id === id);
+  if (!a) return;
+  const f = terminFenster(a);
+  if (!f) { alert('Zum Teilen braucht der Termin Beginn und Ende.'); return; }
+  if (f.bis - f.von < 2) { alert('Der Termin ist zu kurz zum Teilen.'); return; }
+  teilenTerminId = id;
+  ttUeManuell = false;
+  // Vorschlag: Mitte des Termins, auf die Viertelstunde gerundet.
+  let mitte = Math.round((f.von + f.bis) / 2 / 15) * 15;
+  if (mitte <= f.von || mitte >= f.bis) mitte = Math.floor((f.von + f.bis) / 2);
+  const g = id2 => document.getElementById(id2);
+  g('tt-info').textContent = formatDate(a.datum).dow + ', ' + formatDate(a.datum).short + ' · ' + a.beginn + '–' + a.ende
+    + ' · ' + (a.thema || 'Termin') + (a.ue !== null && a.ue !== undefined && a.ue !== '' ? ' · ' + a.ue + ' UE' : '');
+  g('tt-ende1').value = ttMinZuZeit(mitte);
+  g('tt-beginn2').value = ttMinZuZeit(mitte);
+  g('tt-fach1').value = a.fach || '';
+  g('tt-fach2').value = '';
+  g('tt-thema1').value = a.thema || '';
+  g('tt-thema2').value = a.thema || '';
+  g('tt-faecher').innerHTML = ttFaecher().map(x => '<option value="' + esc(x) + '">').join('');
+  ttUeVerteilen();
+  g('modal-teilen').classList.add('open');
+}
+
+// Aus dem Bearbeiten-Dialog: erst speichern, dann teilen. Scheitert das
+// Speichern an einer Prüfung, bleibt der Dialog offen und es wird nicht geteilt.
+function terminTeilenAusModal() {
+  const id = editingTerminId;
+  if (!id) return;
+  updateTermin();
+  if (editingTerminId) return;
+  openTerminTeilen(id);
+}
+
+function closeTerminTeilen(e) {
+  if (e && e.target !== document.getElementById('modal-teilen')) return;
+  document.getElementById('modal-teilen').classList.remove('open');
+  teilenTerminId = null;
+}
+
+// Der zweite Teil folgt dem Ende des ersten, solange er nicht davor läge.
+function ttZeitGeaendert(vonEnde1) {
+  const e1 = document.getElementById('tt-ende1'), b2 = document.getElementById('tt-beginn2');
+  if (vonEnde1 && e1.value && (!b2.value || b2.value < e1.value)) b2.value = e1.value;
+  ttUeVerteilen();
+}
+
+// Verteilt die UE des Termins im Verhältnis der beiden Dauern — solange der
+// Nutzer die Felder nicht selbst gefüllt hat.
+function ttUeVerteilen() {
+  if (ttUeManuell) return;
+  const a = appointments.find(x => x.id === teilenTerminId);
+  const u1 = document.getElementById('tt-ue1'), u2 = document.getElementById('tt-ue2');
+  if (!a || a.ue === null || a.ue === undefined || a.ue === '' || isNaN(Number(a.ue))) { u1.value = ''; u2.value = ''; return; }
+  const von = terminMinuten(a.beginn), bis = terminMinuten(a.ende);
+  const e1 = terminMinuten(document.getElementById('tt-ende1').value);
+  const b2 = terminMinuten(document.getElementById('tt-beginn2').value);
+  if (e1 === null || b2 === null || e1 <= von || b2 >= bis || b2 < e1) return;
+  const d1 = e1 - von, d2 = bis - b2;
+  const ue = Number(a.ue);
+  const ue1 = Math.round(ue * d1 / (d1 + d2));
+  u1.value = ue1;
+  u2.value = ue - ue1;
+}
+
+function terminTeilen() {
+  const idx = appointments.findIndex(x => x.id === teilenTerminId);
+  if (idx === -1) return;
+  const a = appointments[idx];
+  const g = id => document.getElementById(id);
+  const ende1 = g('tt-ende1').value, beginn2 = g('tt-beginn2').value;
+  const von = terminMinuten(a.beginn), bis = terminMinuten(a.ende);
+  const e1 = terminMinuten(ende1), b2 = terminMinuten(beginn2);
+  if (e1 === null || b2 === null) { alert('Bitte beide Uhrzeiten eingeben.'); return; }
+  if (e1 <= von) { alert('Der erste Teil muss nach ' + a.beginn + ' enden.'); return; }
+  if (b2 < e1)   { alert('Der zweite Teil kann nicht vor dem Ende des ersten beginnen.'); return; }
+  if (b2 >= bis) { alert('Der zweite Teil muss vor ' + a.ende + ' beginnen.'); return; }
+  const fach2 = g('tt-fach2').value.trim();
+  if (!fach2) { alert('Bitte das Fach des zweiten Teils angeben.'); g('tt-fach2').focus(); return; }
+  const thema2 = g('tt-thema2').value.trim();
+  if (!thema2) { alert('Bitte ein Thema für den zweiten Teil angeben.'); g('tt-thema2').focus(); return; }
+  const ueZahl = v => (v === '' || isNaN(parseInt(v, 10))) ? null : parseInt(v, 10);
+  const jetzt = new Date().toISOString();
+  const origEnde = a.ende;
+  const zweiter = {
+    ...a,
+    id: uid(),
+    beginn: beginn2, ende: origEnde,
+    fach: fach2, thema: thema2,
+    ue: ueZahl(g('tt-ue2').value),
+    stoffThemen: [], inhaltGeplant: '', inhaltRealisiert: '',
+    createdAt: jetzt, updatedAt: jetzt
+  };
+  // Nicht mitnehmen: Übertrag und die Kennung eines Kalenderimports.
+  delete zweiter.uebertragNotiz; delete zweiter.uebertragErledigt; delete zweiter.uebertragNachId;
+  delete zweiter.icsUid; delete zweiter.icsSequence;
+  appointments[idx] = {
+    ...a,
+    ende: ende1,
+    fach: g('tt-fach1').value.trim(),
+    thema: g('tt-thema1').value.trim() || a.thema,
+    ue: ueZahl(g('tt-ue1').value),
+    updatedAt: jetzt
+  };
+  appointments.push(zweiter);
+  persist();
+  document.getElementById('modal-teilen').classList.remove('open');
+  teilenTerminId = null;
+  refreshTerminMonthFilter();
+  renderTerminPreview();
+  kalRefreshIfActive();
+  const active = document.querySelector('.pane.active').id;
+  if (active === 'pane-liste-datum') renderListeDatum();
+  if (active === 'pane-liste-projekt') renderListeProjekt();
+  if (active === 'pane-liste-kunde') renderListeKunde();
+  if (active === 'pane-liste-inhalte') { refreshInhalteFilters(); renderListeInhalte(); }
+  toast('Termin geteilt: ' + a.beginn + '–' + ende1 + ' und ' + beginn2 + '–' + origEnde);
 }
 
 // ── TERMINÜBERSCHNEIDUNGEN ───────────────────────────────────────────────────
@@ -4042,6 +4223,7 @@ function apptHtml(a, showProj, showMeta, hideComment) {
       <div class="appt-actions" style="display:flex;gap:6px;margin-top:7px;">
         <button class="btn btn-edit" onclick="openEditTermin('${a.id}')">Bearbeiten</button>
         <button class="btn btn-copy" onclick="copyTermin('${a.id}')">Kopieren</button>
+        <button class="btn" onclick="openTerminTeilen('${a.id}')" title="In zwei Teile teilen — z. B. für zwei Fächer an einem Tag">Teilen</button>
         <button class="btn btn-danger" onclick="deleteTermin('${a.id}')">Entfernen</button>
       </div>
     </div>
@@ -4833,6 +5015,7 @@ document.addEventListener('keydown', e => {
     document.getElementById('modal-hotel').classList.remove('open');
     document.getElementById('modal-privat').classList.remove('open');
     document.getElementById('modal-wegzeiten').classList.remove('open');
+    document.getElementById('modal-teilen').classList.remove('open');
     document.getElementById('modal-uebergang').classList.remove('open');
     document.getElementById('modal-ics').classList.remove('open');
     document.getElementById('modal-sp-thema').classList.remove('open');
@@ -7228,7 +7411,7 @@ function etSpRow(f, covered) {
   const checked = assigned || etSpChecked.has(f.key);
   const cov = covered.has(f.key);
   const covBadge = cov ? '<span class="etsp-cov" title="In anderen Terminen dieses Auftrags bereits zugeordnet">im Auftrag</span>' : '';
-  return '<div class="etsp-row"><label><input type="checkbox"'+(checked?' checked':'')+(assigned?' disabled':'')
+  return '<div class="etsp-row"><label><input type="checkbox" data-key="'+f.key+'"'+(checked?' checked':'')+(assigned?' disabled':'')
     + ' onchange="etSpCheck(\''+f.key+'\',this.checked)">'
     + (f.nummer ? '<span class="etsp-nr">'+esc(f.nummer)+'</span>' : '')
     + '<span>'+esc(f.text)+(assigned?' <span style="color:var(--text-hint);font-size:0.7rem;">(zugeordnet)</span>':'')+'</span></label>'+covBadge+'</div>';
@@ -7244,6 +7427,7 @@ function etSpRender() {
   const covered = auftragAbdeckung(projektId, editingTerminId);
   const q = (((document.getElementById('et-sp-search')||{}).value)||'').trim().toLowerCase();
   let html = '';
+  liste.classList.toggle('etsp-liste-gegliedert', !q);
   if (q) {
     const hits = flat.filter(f => f.text.toLowerCase().includes(q) || f.nummer.toLowerCase().includes(q) || f.k.text.toLowerCase().includes(q) || f.a.text.toLowerCase().includes(q));
     liste.innerHTML = hits.length ? hits.map(f => etSpRow(f, covered)).join('') : '<span style="font-size:0.72rem;color:var(--text-hint);font-style:italic;">Keine Treffer.</span>';
@@ -7253,13 +7437,60 @@ function etSpRender() {
   if (offen.length) {
     html += '<div class="etsp-sug"><div class="etsp-sug-title">Als Nächstes dran (im Auftrag noch offen)</div>' + offen.slice(0, 8).map(f => etSpRow(f, covered)).join('') + '</div>';
   }
-  sp.kapitel.forEach(k => k.abschnitte.forEach(a => {
-    const rows = a.themen.map(t => etSpRow({ k, a, t, key: spThemaKey(sp.id, t.id), nummer: t.nummer||'', text: t.text||'' }, covered)).join('');
-    html += '<div class="etsp-grp">'+esc((k.nummer?k.nummer+' ':'')+k.text+' › '+(a.nummer?a.nummer+' ':'')+a.text)+'</div>' + rows;
-  }));
+  // Kapitel und Abschnitt tragen einen Sammelhaken, der alle Themen darunter
+  // auf einmal markiert. Die Liste behält dabei ihre Rollposition.
+  const kopf = (cls, ebene, id, nr, text, n) =>
+    '<label class="'+cls+'"><input type="checkbox" data-etsp-grp="'+ebene+'" data-id="'+id+'"'
+    + ' onchange="etSpGruppe(\''+ebene+'\',\''+id+'\',this.checked)" title="Alle Themen darunter markieren">'
+    + '<span>'+esc((nr?nr+' ':'')+text)+' <span class="etsp-zahl">('+n+')</span></span></label>';
+  sp.kapitel.forEach(k => {
+    const nK = k.abschnitte.reduce((n, a) => n + a.themen.length, 0);
+    if (!nK) return;
+    html += kopf('etsp-kap', 'k', k.id, k.nummer, k.text, nK);
+    k.abschnitte.forEach(a => {
+      if (!a.themen.length) return;
+      html += kopf('etsp-abs', 'a', a.id, a.nummer, a.text, a.themen.length)
+        + a.themen.map(t => etSpRow({ k, a, t, key: spThemaKey(sp.id, t.id), nummer: t.nummer||'', text: t.text||'' }, covered)).join('');
+    });
+  });
+  const pos = liste.scrollTop;
   liste.innerHTML = html;
+  liste.scrollTop = pos;
+  etSpGruppenStand();
 }
-function etSpCheck(key, on) { if (on) etSpChecked.add(key); else etSpChecked.delete(key); }
+// Themen-Schlüssel unter einem Kapitel ('k') oder Abschnitt ('a') des gewählten Plans.
+function etSpGruppenKeys(ebene, id) {
+  const sp = etSpPlan(); if (!sp) return [];
+  return spFlat(sp).filter(f => (ebene === 'k' ? f.k.id : f.a.id) === id).map(f => f.key);
+}
+function etSpZugeordnet(key) { return etStoffWork.some(z => spThemaKey(z.planId, z.themaId) === key); }
+// Sammelhaken: markiert bzw. entmarkiert alle noch nicht zugeordneten Themen darunter.
+function etSpGruppe(ebene, id, on) {
+  etSpGruppenKeys(ebene, id).forEach(key => {
+    if (etSpZugeordnet(key)) return;
+    if (on) etSpChecked.add(key); else etSpChecked.delete(key);
+  });
+  etSpRender();
+}
+// Stellt die Sammelhaken nach dem Stand ihrer Themen: alle → Haken, einige →
+// Strich, keine → leer. Sind alle Themen bereits zugeordnet, ist der Haken gesperrt.
+function etSpGruppenStand() {
+  const liste = document.getElementById('et-sp-liste'); if (!liste) return;
+  liste.querySelectorAll('input[data-etsp-grp]').forEach(cb => {
+    const frei = etSpGruppenKeys(cb.dataset.etspGrp, cb.dataset.id).filter(k => !etSpZugeordnet(k));
+    const an = frei.filter(k => etSpChecked.has(k)).length;
+    cb.disabled = frei.length === 0;
+    cb.checked = frei.length === 0 || an === frei.length;
+    cb.indeterminate = an > 0 && an < frei.length;
+  });
+}
+function etSpCheck(key, on) {
+  if (on) etSpChecked.add(key); else etSpChecked.delete(key);
+  // Dasselbe Thema steht ggf. zweimal in der Liste (Vorschlag + Gliederung).
+  const liste = document.getElementById('et-sp-liste');
+  if (liste) liste.querySelectorAll('input[data-key]').forEach(cb => { if (cb.dataset.key === key && !cb.disabled) cb.checked = on; });
+  etSpGruppenStand();
+}
 function renderEtSpZugeordnet() {
   const el = document.getElementById('et-sp-zugeordnet'); if (!el) return;
   if (!etStoffWork.length) { el.innerHTML = '<div style="font-size:0.72rem;color:var(--text-hint);font-style:italic;margin-bottom:4px;">Noch keine Themen zugeordnet.</div>'; return; }
@@ -7321,12 +7552,28 @@ function autoResize(ta) {
 function cmpTermin(x, y) {
   return (x.datum||'').localeCompare(y.datum||'') || ((x.beginn||'').localeCompare(y.beginn||''));
 }
-// Nächster Termin desselben Auftrags (kleinstes Datum > Quelldatum)
+// Von welchem Termin aus wird der Empfänger gesucht? Normalerweise vom
+// Quelltermin selbst. Wurde die Notiz weitergeschoben (v171), merkt sich die
+// Quelle in uebertragNachId den Termin, an dem sie zuletzt stand — gesucht wird
+// dann der nächste danach. Gibt es diesen Termin nicht mehr oder gehört er nicht
+// mehr zum Auftrag, gilt wieder die Quelle.
+function uebertragAnker(s) {
+  if (s.uebertragNachId) {
+    const anker = appointments.find(t => t.id === s.uebertragNachId);
+    if (anker && anker.projektId === s.projektId && cmpTermin(s, anker) < 0) return anker;
+  }
+  return s;
+}
+// Nächster Termin desselben Auftrags nach einem Bezugstermin, die Quelle ausgenommen.
+function terminNach(bezug, s) {
+  return appointments
+    .filter(t => t.id !== s.id && t.id !== bezug.id && t.projektId && t.projektId === s.projektId && cmpTermin(bezug, t) < 0)
+    .sort(cmpTermin)[0] || null;
+}
+// Empfänger der Notiz: nächster Termin desselben Auftrags (nach dem Anker)
 function naechsterTerminId(s) {
   if (!s.projektId) return null;
-  const succ = appointments
-    .filter(t => t.id !== s.id && t.projektId && t.projektId === s.projektId && cmpTermin(s, t) < 0)
-    .sort(cmpTermin)[0];
+  const succ = terminNach(uebertragAnker(s), s);
   return succ ? succ.id : null;
 }
 // Offene Übertrags-Notizen, für die DIESER Termin der unmittelbar nächste ist
@@ -7346,8 +7593,12 @@ function uebertragBoxHtml(a) {
   const items = quellen.map(s => {
     const fd = formatDate(s.datum);
     return '<div class="uebertrag-item">'
-      + '<div class="uebertrag-text"><span class="uebertrag-from">⏭ Übertrag vom ' + fd.short + ':</span> ' + rtInit(s.uebertragNotiz) + '</div>'
-      + '<label class="uebertrag-check"><input type="checkbox" onchange="setUebertragErledigt(\'' + s.id + '\', this.checked)"> erledigt</label>'
+      + '<div class="uebertrag-text"><span class="uebertrag-from">⏭ Übertrag vom ' + fd.short
+      +   (uebertragAnker(s) !== s ? ' <span class="uebertrag-geschoben">(weitergeschoben)</span>' : '') + ':</span> ' + rtInit(s.uebertragNotiz) + '</div>'
+      + '<div class="uebertrag-aktionen">'
+      +   '<label class="uebertrag-check"><input type="checkbox" onchange="setUebertragErledigt(\'' + s.id + '\', this.checked)"> erledigt</label>'
+      +   (terminNach(a, s) ? '<button class="uebertrag-weiter" onclick="uebertragWeiterschieben(\'' + s.id + '\',\'' + a.id + '\')" title="Diese Notiz an den nächsten Termin dieses Auftrags hängen">→ weiterschieben</button>' : '')
+      + '</div>'
       + '</div>';
   }).join('');
   return '<div class="uebertrag-box">' + items + '</div>';
@@ -7369,6 +7620,7 @@ function saveUebertrag(id) {
   const html = rtValue(ed);
   a.uebertragNotiz = html;
   if (html) a.uebertragErledigt = false; // aktives Bearbeiten reaktiviert
+  else delete a.uebertragNachId;         // ohne Notiz gibt es nichts weiterzuschieben
   a.updatedAt = new Date().toISOString();
   persistDebounced();
   const btn = paneEl('btn-un-' + id);
@@ -7377,18 +7629,35 @@ function saveUebertrag(id) {
     btn.innerHTML = '📌 Notiz f. nächsten Termin' + (html ? ' ✓' : '');
   }
 }
-function setUebertragErledigt(id, val) {
-  const a = appointments.find(x => x.id === id);
-  if (!a) return;
-  a.uebertragErledigt = !!val;
-  a.updatedAt = new Date().toISOString();
-  persist();
+function uebertragNeuZeichnen() {
   const active = document.querySelector('.pane.active')?.id;
   if (active === 'pane-liste-datum') renderListeDatum();
   else if (active === 'pane-liste-projekt') renderListeProjekt();
   else if (active === 'pane-liste-kunde') renderListeKunde();
   else if (active === 'pane-liste-inhalte') renderListeInhalte();
   else if (active === 'pane-termine') renderTerminPreview();
+}
+function setUebertragErledigt(id, val) {
+  const a = appointments.find(x => x.id === id);
+  if (!a) return;
+  a.uebertragErledigt = !!val;
+  a.updatedAt = new Date().toISOString();
+  persist();
+  uebertragNeuZeichnen();
+}
+// Hängt die Notiz des Quelltermins an den Termin nach dem, bei dem sie gerade
+// steht. Das Datum der Quelle bleibt im Hinweis erhalten.
+function uebertragWeiterschieben(quelleId, beiId) {
+  const s = appointments.find(x => x.id === quelleId);
+  const bei = appointments.find(x => x.id === beiId);
+  if (!s || !bei) return;
+  const ziel = terminNach(bei, s);
+  if (!ziel) { toast('Kein späterer Termin in diesem Auftrag'); return; }
+  s.uebertragNachId = bei.id;
+  s.updatedAt = new Date().toISOString();
+  persist();
+  uebertragNeuZeichnen();
+  toast('Notiz weitergeschoben auf ' + formatDate(ziel.datum).short + (ziel.beginn ? ', ' + ziel.beginn : ''));
 }
 
 function toggleInhalt(id, which) {
