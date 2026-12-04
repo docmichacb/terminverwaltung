@@ -819,6 +819,113 @@
   .kal-legende-verf-text { font-size:0.78rem; color:var(--text-secondary); }
   .kal-legende-verf-text strong { color:var(--text); font-weight:600; }
   .kal-verf-stand { margin-top:0.9rem; font-size:0.78rem; color:var(--text-secondary); }
+  /* ── Tagesansicht (v172): Zeitleiste von oben nach unten ── */
+  .ktag-kopf { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px; font-size:0.8rem; color:var(--text-secondary); }
+  .ktag-kopf .kal-verf { display:inline-block; margin-top:0; padding:3px 10px; }
+  .kal-num.kal-num-link { cursor:pointer; }
+  .kal-num.kal-num-link:hover { text-decoration:underline; }
+  .ktag-abschnitt { font-size:0.68rem; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-hint); margin:14px 0 6px; }
+  .ktag-row { display:grid; grid-template-columns:64px minmax(0,1fr); gap:10px; margin-bottom:6px; }
+  .ktag-zeit { font-variant-numeric:tabular-nums; font-weight:600; font-size:0.85rem; padding-top:9px; color:var(--text); }
+  .ktag-zeit small { display:block; font-weight:400; color:var(--text-hint); font-size:0.72rem; }
+  .ktag-blk { border-radius:6px; padding:9px 12px; cursor:pointer; min-width:0; }
+  .ktag-blk:hover { filter:brightness(0.97); }
+  .ktag-blk:focus-visible { outline:2px solid var(--text); outline-offset:1px; }
+  .ktag-titel { font-weight:600; font-size:0.9rem; overflow-wrap:anywhere; }
+  .ktag-meta { font-size:0.76rem; opacity:0.9; margin-top:2px; display:flex; flex-wrap:wrap; gap:2px 12px; }
+  .ktag-frei { border:1px dashed var(--border-strong); border-radius:6px; padding:6px 12px; font-size:0.76rem; color:var(--text-hint); }
+  .ktag-row .kal-uebergang { font-size:0.76rem; padding:6px 12px; margin:0; white-space:normal; }
+  /* ── Handy-Darstellung (v174) ─────────────────────────────────────────────
+     Unter 700 px: Leiste unten statt Menü oben, Kalender zuerst, Schnellerfassung
+     über den Plus-Knopf. Gedacht zum Nachsehen und für den schnellen Eintrag. */
+  .mtabs, .mfab { display:none; }
+  .filter-toggle.sn-art { display:flex; width:100%; margin-bottom:14px; }
+  .filter-toggle.sn-art .ftab { flex:1; }
+  .mehr-liste { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .mehr-liste button { font:inherit; font-size:0.9rem; text-align:left; padding:12px; border:0.5px solid var(--border-strong); border-radius:8px; background:var(--bg); color:var(--text); cursor:pointer; min-height:46px; }
+  .mehr-liste button.current { font-weight:600; border-color:var(--text); }
+  .mehr-gruppe { grid-column:1/-1; font-size:0.68rem; letter-spacing:0.10em; text-transform:uppercase; color:var(--text-hint); margin-top:8px; }
+  @media (max-width: 700px) {
+    html, body { overflow-x:hidden; }
+    body { padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px)); }
+    .tabs { display:none; }
+    .app-header { padding:0.6rem 0.9rem; }
+    .app-header .header-actions, .app-subtitle { display:none; }
+    .main { padding:0.9rem 0.75rem; }
+    .card { padding:1rem; }
+    .mtabs {
+      display:flex; position:fixed; left:0; right:0; bottom:0; z-index:400; gap:4px;
+      padding:6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      background:var(--surface); border-top:0.5px solid var(--border-strong); box-shadow:0 -4px 16px rgba(0,0,0,0.08);
+    }
+    .mtabs button {
+      flex:1; border:0; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+      min-height:52px; border-radius:12px; color:var(--text-secondary); font:inherit; font-size:0.7rem; font-weight:600; cursor:pointer;
+    }
+    .mtabs button .mi { font-size:1.25rem; line-height:1; }
+    .mtabs button.active { color:var(--text); background:var(--bg); }
+    .mfab {
+      display:flex; align-items:center; justify-content:center; position:fixed; right:16px;
+      bottom:calc(78px + env(safe-area-inset-bottom, 0px)); z-index:401;
+      width:56px; height:56px; border-radius:50%; border:0; background:var(--text); color:var(--surface);
+      font-size:1.9rem; line-height:1; box-shadow:0 6px 18px rgba(0,0,0,0.28); cursor:pointer;
+    }
+    /* Tippflächen und Schriftgröße: 16 px verhindert das Hineinzoomen am iPhone. */
+    .btn, .ftab { min-height:42px; }
+    .field input, .field select, .field textarea { font-size:16px; min-height:44px; }
+    .form-grid { grid-template-columns:1fr; }
+    .field.form-full, .form-grid .field { grid-column:auto !important; }
+    /* Dialoge bildschirmfüllend */
+    .modal-backdrop { padding:0; align-items:stretch; }
+    .modal { max-width:none; max-height:none; height:100%; border-radius:0; border:0; padding:1.1rem 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+    .toast { bottom:calc(84px + env(safe-area-inset-bottom, 0px)); }
+    /* Kalender: Kopf in Zeilen, Nebensächliches weg */
+    #pane-kalender.active { position:static; left:auto; transform:none; width:auto; }
+    #pane-kalender > .section-header { flex-direction:column; align-items:stretch; gap:10px; }
+    #pane-kalender > .section-header > div:first-child { justify-content:space-between; }
+    #pane-kalender > .section-header > div:last-child { justify-content:flex-start; }
+    #pane-kalender #kal-title { font-size:0.95rem !important; text-align:center; flex:1; }
+    #pane-kalender .kal-nur-breit { display:none; }
+    #kz-schalter { flex:1 1 100%; display:flex; }
+    #kz-schalter .ftab { flex:1; }
+    #kal-legende-standard { display:none !important; }
+    .ktag-row { grid-template-columns:50px minmax(0,1fr); gap:8px; }
+    .ktag-zeit { font-size:0.8rem; }
+    /* Monat: je Eintrag ein Punkt, ein Tipp auf den Tag öffnet die Tagesansicht */
+    #kal-dow, #kal-grid { grid-template-columns:repeat(7, minmax(0,1fr)) !important; gap:2px !important; }
+    #kal-dow .kal-kw-head, #kal-grid .kal-week { display:none; }
+    .kal-day { min-height:58px; padding:4px 3px; cursor:pointer; display:flex; flex-direction:row; flex-wrap:wrap; align-content:flex-start; align-items:flex-start; gap:3px; overflow:hidden; }
+    .kal-day .kal-num { display:block; width:100%; flex:0 0 100%; margin-bottom:2px; }
+    .kal-day .kal-pip { font-size:0 !important; width:8px; height:8px; min-height:0; padding:0; margin:0; border-radius:50%; border:0 !important; background:currentColor !important; pointer-events:none; flex:none; overflow:hidden; }
+    .kal-day .kal-pip.erinnerung { background:transparent !important; border:1.5px solid currentColor !important; }
+    .kal-day .kal-pip.gestrichen, .kal-day .kal-pip.storniert { opacity:0.35; }
+    .kal-day .kal-pip > * { display:none; }
+    .kal-day .kal-uebergang, .kal-day .kal-more { display:none; }
+    .kal-day .kal-verf { flex:0 0 100%; font-size:0.56rem; padding:2px 1px; }
+  }
+  /* ── Wochenansicht (v173): sieben Tageskarten nebeneinander ── */
+  .kwo { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; align-items:start; }
+  .kwo-tag { background:var(--surface); border:0.5px solid var(--border); border-radius:6px; padding:6px; min-width:0; display:flex; flex-direction:column; gap:4px; min-height:120px; }
+  .kwo-tag.kwo-wochenende { background:transparent; }
+  .kwo-tag.kwo-heute { border:1.5px solid var(--text); }
+  .kwo-kopf { font:inherit; text-align:left; background:none; border:none; padding:0 0 4px; cursor:pointer; color:var(--text); border-bottom:0.5px solid var(--border); display:block; width:100%; }
+  .kwo-kopf:hover .kwo-datum { text-decoration:underline; }
+  .kwo-datum { font-size:0.82rem; font-weight:600; }
+  .kwo-datum span { font-weight:400; color:var(--text-hint); }
+  .kwo-kopf .kal-verf { margin-top:3px; font-size:0.64rem; padding:2px 4px; }
+  .kwo-ue { display:block; font-size:0.66rem; color:var(--text-hint); margin-top:2px; }
+  .kwo-item { border-radius:4px; padding:3px 6px; font-size:0.7rem; line-height:1.35; cursor:pointer; overflow-wrap:anywhere; }
+  .kwo-item:hover { filter:brightness(0.97); }
+  .kwo-item:focus-visible { outline:2px solid var(--text); outline-offset:1px; }
+  .kwo-item time { font-variant-numeric:tabular-nums; font-weight:600; display:block; opacity:0.85; }
+  .kwo-ort { display:block; opacity:0.8; font-size:0.66rem; }
+  .kwo-tag .kal-uebergang { white-space:normal; font-size:0.62rem; padding:1px 4px; }
+  .kwo-leer { font-size:0.72rem; color:var(--text-hint); text-align:center; padding:6px 0; }
+  @media (max-width: 700px) {
+    .kwo { grid-template-columns:minmax(0,1fr); }
+    .kwo-tag { min-height:0; }
+  }
+  .ktag-leer { border:1px dashed var(--border-strong); border-radius:6px; padding:18px; text-align:center; font-size:0.85rem; color:var(--text-hint); }
   .kal-verf-stand strong { color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
   /* Tabellarische Verfügbarkeit (Bereich Ausgabe) */
   .verf-stand { margin:0.2rem 0 1rem; font-size:0.82rem; color:var(--text-secondary); }
@@ -2106,18 +2213,24 @@
         <span class="section-label" id="kal-title" style="font-size:1rem;text-transform:none;letter-spacing:0;color:var(--text);"></span>
         <button class="btn" onclick="kalMove(1)">›</button>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+        <div class="filter-toggle" id="kz-schalter">
+          <button class="ftab"        id="kz-tag"   onclick="setKalZeitraum('tag')" title="Ein Tag als Zeitleiste">Tag</button>
+          <button class="ftab"        id="kz-woche" onclick="setKalZeitraum('woche')" title="Eine Woche als sieben Tageskarten">Woche</button>
+          <button class="ftab active" id="kz-monat" onclick="setKalZeitraum('monat')" title="Der ganze Monat als Gitter">Monat</button>
+        </div>
         <div class="filter-toggle">
           <button class="ftab active" id="kv-einfach"   onclick="setKalAnsicht('einfach')">Einfach</button>
           <button class="ftab"        id="kv-erweitert" onclick="setKalAnsicht('erweitert')">Erweitert</button>
           <button class="ftab"        id="kv-verfuegbarkeit" onclick="setKalAnsicht('verfuegbarkeit')" title="Nur Tageszahl und Verfügbarkeit — keine Einträge">Verfügbarkeit</button>
         </div>
-        <button class="btn" onclick="openWegzeiten()">⇢ Wegzeiten</button>
+        <button class="btn kal-nur-breit" onclick="openWegzeiten()">⇢ Wegzeiten</button>
         <button class="btn" onclick="kalToday()">Heute</button>
-        <button class="btn" onclick="printKalender()" title="Den angezeigten Monat drucken — im Querformat, alle Einträge ausgeklappt">⎙ Drucken</button>
+        <button class="btn kal-nur-breit" onclick="printKalender()" title="Den angezeigten Monat drucken — im Querformat, alle Einträge ausgeklappt">⎙ Drucken</button>
       </div>
     </div>
-    <div style="margin-top:1rem;">
+    <div id="kal-zeit" style="display:none;margin-top:1rem;"></div>
+    <div id="kal-monat-wrap" style="margin-top:1rem;">
       <div id="kal-dow" style="display:grid;grid-template-columns:44px repeat(7,1fr);gap:4px;margin-bottom:4px;"></div>
       <div id="kal-grid" style="display:grid;grid-template-columns:44px repeat(7,1fr);gap:4px;"></div>
     </div>
@@ -2138,7 +2251,7 @@
         <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#EEE5F8;border-left:3px solid #9B6DC5;"></span>Hotel
       </div>
       <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--text-secondary);">
-        <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FDEFE0;border-left:3px solid #E09040;"></span>Privat
+        <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FDEFE0;border-left:3px solid #E09040;"></span>Sonstiger Termin
       </div>
       <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--text-secondary);">
         <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:transparent;border:0.5px dashed #999;"></span>Übergang (berechnet)
@@ -2245,6 +2358,47 @@
     <div class="form-actions">
       <button class="btn" onclick="closeModalUeb()">Abbrechen</button>
       <button class="btn btn-primary" onclick="updateUebergang()">Änderungen speichern</button>
+    </div>
+  </div>
+</div>
+
+<nav class="mtabs" id="mtabs" aria-label="Hauptbereiche">
+  <button type="button" data-mtab="kalender" onclick="showTab('kalender')"><span class="mi">📅</span>Kalender</button>
+  <button type="button" data-mtab="termine"  onclick="showTab('termine')"><span class="mi">📋</span>Termine</button>
+  <button type="button" data-mtab="privat"   onclick="showTab('privat')"><span class="mi">🔔</span>Sonstige</button>
+  <button type="button" data-mtab="mehr"     onclick="openMehr()"><span class="mi">☰</span>Mehr</button>
+</nav>
+<button type="button" class="mfab" id="mfab" onclick="openSchnell()" aria-label="Schnell erfassen" title="Schnell erfassen">+</button>
+
+<div class="modal-backdrop" id="modal-schnell" onclick="closeSchnell(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title">Schnell erfassen</div>
+    <div class="filter-toggle sn-art">
+      <button class="ftab" id="sn-art-erinnerung" onclick="setSchnellArt('erinnerung')" title="Merker zu einem Tag, belegt keine Zeit">Erinnerung</button>
+      <button class="ftab" id="sn-art-termin"     onclick="setSchnellArt('termin')" title="Sonstiger Termin, belegt Zeit">Termin</button>
+      <button class="ftab" id="sn-art-unterricht" onclick="setSchnellArt('unterricht')" title="Unterrichtstermin, wird als vorgemerkt angelegt">Unterricht</button>
+    </div>
+    <div class="form-grid">
+      <div class="field form-full" style="grid-column:1/-1;"><label id="sn-titel-label">Bezeichnung *</label><input type="text" id="sn-titel" maxlength="80"></div>
+      <div class="field"><label>Datum *</label><input type="date" id="sn-datum"></div>
+      <div class="field"><label id="sn-beginn-label">Uhrzeit</label><input type="time" id="sn-beginn"></div>
+      <div class="field" id="sn-f-ende"><label>Ende</label><input type="time" id="sn-ende"></div>
+      <div class="field" id="sn-f-ort"><label>Ort</label><input type="text" id="sn-ort" maxlength="80" list="sn-orte" autocomplete="off"><datalist id="sn-orte"></datalist></div>
+      <div class="field form-full" id="sn-f-projekt" style="grid-column:1/-1;"><label>Auftrag</label><select id="sn-projekt"></select></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeSchnell()">Abbrechen</button>
+      <button class="btn btn-primary" onclick="saveSchnell()">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-mehr" onclick="closeMehr(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title">Alle Bereiche</div>
+    <div class="mehr-liste" id="mehr-liste"></div>
+    <div class="form-actions">
+      <button class="btn" onclick="closeMehr()">Schließen</button>
     </div>
   </div>
 </div>
@@ -2632,6 +2786,7 @@ const SK_PROJ_STUNDENPLAN = 'terminverwaltung_proj_stundenplan'; // { [projektId
 const SK_A = 'terminverwaltung_aufgaben';
 const SK_PRV = 'terminverwaltung_privat';
 const SK_KV  = 'terminverwaltung_kal_ansicht';
+const SK_KZ  = 'terminverwaltung_kal_zeitraum';
 const SK_WZ  = 'terminverwaltung_wegzeiten';
 const SK_UEB = 'terminverwaltung_uebergaenge';
 const SK_VO  = 'terminverwaltung_verf_overrides'; // { 'YYYY-MM-DD': 'frei'|'tags'|'abends'|'nicht' }
@@ -3847,6 +4002,113 @@ function copyTermin(id) {
   openEditTermin(copy.id);
 }
 
+// ── HANDY-DARSTELLUNG (v174) ─────────────────────────────────────────────────
+const SK_SN = 'terminverwaltung_schnell_art';
+
+function istHandy() {
+  try { return !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches); } catch(e) { return false; }
+}
+
+// „Mehr": alle Blätter als Liste, in den Gruppen des Menüs, dazu Export und Import.
+function openMehr() {
+  const aktiv = (document.querySelector('.pane.active') || {}).id || '';
+  const el = document.getElementById('mehr-liste');
+  const knopf = (tab, text) => '<button type="button" class="' + ('pane-' + tab === aktiv ? 'current' : '') + '" onclick="mehrGehe(\'' + tab + '\')">' + esc(text) + '</button>';
+  const text = tab => { const b = document.querySelector('.tabs [data-tab="' + tab + '"]'); return b ? b.textContent.trim() : tab; };
+  let html = '';
+  Object.keys(TAB_MENUS).forEach(k => {
+    html += '<div class="mehr-gruppe">' + esc(TAB_MENUS[k].titel) + '</div>' + TAB_MENUS[k].tabs.map(t => knopf(t, text(t))).join('');
+  });
+  const fest = [...document.querySelectorAll('.tabs > .tab[data-tab]')].map(b => b.dataset.tab);
+  if (fest.length) html += '<div class="mehr-gruppe">Weitere</div>' + fest.map(t => knopf(t, text(t))).join('');
+  html += '<div class="mehr-gruppe">Daten</div>'
+    + '<button type="button" onclick="closeMehr();exportData()">↓ Export</button>'
+    + '<button type="button" onclick="closeMehr();document.getElementById(\'importFile\').click()">↑ Import</button>';
+  el.innerHTML = html;
+  document.getElementById('modal-mehr').classList.add('open');
+}
+function mehrGehe(tab) { closeMehr(); showTab(tab); }
+function closeMehr(e) {
+  if (e && e.target !== document.getElementById('modal-mehr')) return;
+  document.getElementById('modal-mehr').classList.remove('open');
+}
+
+// Schnellerfassung: das Nötigste für eine Erinnerung, einen sonstigen Termin
+// oder einen Unterrichtstermin. Alles Weitere lässt sich später im jeweiligen
+// Blatt ergänzen.
+let schnellArt = 'erinnerung';
+try { const a = localStorage.getItem(SK_SN); if (a === 'termin' || a === 'unterricht') schnellArt = a; } catch(e) {}
+
+function setSchnellArt(art) {
+  schnellArt = (art === 'termin' || art === 'unterricht') ? art : 'erinnerung';
+  try { localStorage.setItem(SK_SN, schnellArt); } catch(e) {}
+  const g = id => document.getElementById(id);
+  ['erinnerung', 'termin', 'unterricht'].forEach(a => g('sn-art-' + a).classList.toggle('active', a === schnellArt));
+  const unterricht = schnellArt === 'unterricht', erinnerung = schnellArt === 'erinnerung';
+  g('sn-titel-label').textContent = unterricht ? 'Thema * (max. 20 Zeichen)' : 'Bezeichnung *';
+  g('sn-titel').maxLength = unterricht ? 20 : 80;
+  if (unterricht && g('sn-titel').value.length > 20) g('sn-titel').value = g('sn-titel').value.slice(0, 20);
+  g('sn-beginn-label').textContent = erinnerung ? 'Uhrzeit (optional)' : unterricht ? 'Beginn' : 'Beginn *';
+  g('sn-f-ende').style.display = erinnerung ? 'none' : '';
+  g('sn-f-ort').style.display = erinnerung ? 'none' : '';
+  g('sn-f-projekt').style.display = unterricht ? '' : 'none';
+}
+
+function openSchnell() {
+  const g = id => document.getElementById(id);
+  // Vorgabe fürs Datum: der gerade angezeigte Kalendertag, sonst heute.
+  const aktiv = (document.querySelector('.pane.active') || {}).id;
+  const datum = (aktiv === 'pane-kalender' && kalZeitraum === 'tag') ? kalDatumStr(kalCur) : todayLocalStr();
+  ['sn-titel', 'sn-beginn', 'sn-ende', 'sn-ort'].forEach(id => g(id).value = '');
+  g('sn-datum').value = datum;
+  g('sn-orte').innerHTML = wzAlleOrte().map(o => '<option value="' + esc(o) + '">').join('');
+  g('sn-projekt').innerHTML = '<option value="">— kein Auftrag —</option>'
+    + [...projects].sort((a, b) => a.name.localeCompare(b.name, 'de')).map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('');
+  setSchnellArt(schnellArt);
+  g('modal-schnell').classList.add('open');
+  setTimeout(() => { try { g('sn-titel').focus(); } catch(e) {} }, 50);
+}
+
+function closeSchnell(e) {
+  if (e && e.target !== document.getElementById('modal-schnell')) return;
+  document.getElementById('modal-schnell').classList.remove('open');
+}
+
+function saveSchnell() {
+  const g = id => document.getElementById(id);
+  const titel = g('sn-titel').value.trim(), datum = g('sn-datum').value;
+  const beginn = g('sn-beginn').value;
+  const erinnerung = schnellArt === 'erinnerung', unterricht = schnellArt === 'unterricht';
+  const ende = erinnerung ? '' : g('sn-ende').value;
+  const ort = erinnerung ? '' : g('sn-ort').value.trim();
+  if (!titel) { alert(unterricht ? 'Bitte ein Thema eingeben.' : 'Bitte eine Bezeichnung eingeben.'); g('sn-titel').focus(); return; }
+  if (!datum) { alert('Bitte das Datum ausfüllen.'); return; }
+  if (schnellArt === 'termin' && !beginn) { alert('Ein Termin braucht einen Beginn. Ohne Uhrzeit passt „Erinnerung".'); return; }
+  if (ende && beginn && ende < beginn) { alert('Das Ende liegt vor dem Beginn.'); return; }
+  const jetzt = new Date().toISOString();
+  if (unterricht) {
+    appointments.push({
+      id: uid(), datum, thema: titel.slice(0, 20), fach: '', createdAt: jetzt, updatedAt: jetzt,
+      beginn, ende, ue: null, ort, kundeId: '', projektId: g('sn-projekt').value,
+      kommentar: '', stoffThemen: [], status: 'angeboten'
+    });
+  } else {
+    privat.push({
+      id: uid(), typ: 'ein', art: erinnerung ? 'erinnerung' : 'termin', von: datum, bis: datum,
+      beginn, ende, bezeichnung: titel, ort, notiz: '', status: 'vorgemerkt', createdAt: jetzt
+    });
+  }
+  persist();
+  g('modal-schnell').classList.remove('open');
+  refreshTerminMonthFilter();
+  renderTerminPreview();
+  renderPrivatList();
+  // Im Kalender zeigt die Tagesansicht gleich den Tag des neuen Eintrags.
+  const aktiv = (document.querySelector('.pane.active') || {}).id;
+  if (aktiv === 'pane-kalender' && kalZeitraum === 'tag') kalZeigeTag(datum); else kalRefreshIfActive();
+  toast((unterricht ? 'Unterrichtstermin' : erinnerung ? 'Erinnerung' : 'Termin') + ' gespeichert: ' + formatDate(datum).short);
+}
+
 // ── TERMIN TEILEN (v170) ─────────────────────────────────────────────────────
 // Zwei Fächer an einem Tag bei derselben Klasse: aus einem Termin werden zwei,
 // damit Fach, UE, Stoffplan und Inhalte je Fach getrennt bleiben. Der erste Teil
@@ -5016,6 +5278,8 @@ document.addEventListener('keydown', e => {
     document.getElementById('modal-privat').classList.remove('open');
     document.getElementById('modal-wegzeiten').classList.remove('open');
     document.getElementById('modal-teilen').classList.remove('open');
+    document.getElementById('modal-schnell').classList.remove('open');
+    document.getElementById('modal-mehr').classList.remove('open');
     document.getElementById('modal-uebergang').classList.remove('open');
     document.getElementById('modal-ics').classList.remove('open');
     document.getElementById('modal-sp-thema').classList.remove('open');
@@ -5717,7 +5981,40 @@ function setKalAnsicht(v) {
   renderKalender();
 }
 
+// Zeitraum des Kalenders (v172): unabhängig von der Darstellung oben. Der Monat
+// bleibt die Vorgabe; die Wahl überdauert die Sitzung. Gedruckt wird stets der Monat.
+const KAL_ZEITRAEUME = ['monat', 'woche', 'tag'];
+let kalZeitraum = 'monat';
+try { const z = localStorage.getItem(SK_KZ); if (KAL_ZEITRAEUME.indexOf(z) > 0) kalZeitraum = z; } catch(e) {}
+
+function setKalZeitraum(z) {
+  const neu = (KAL_ZEITRAEUME.indexOf(z) >= 0) ? z : 'monat';
+  // Vom Monat in Tag oder Woche: im laufenden Monat landet man auf heute, sonst am Monatsersten.
+  if (kalZeitraum === 'monat' && neu !== 'monat') {
+    const h = new Date();
+    if (kalCur.getFullYear() === h.getFullYear() && kalCur.getMonth() === h.getMonth()) kalCur = h;
+    else kalCur = new Date(kalCur.getFullYear(), kalCur.getMonth(), 1);
+  }
+  kalZeitraum = neu;
+  try { localStorage.setItem(SK_KZ, kalZeitraum); } catch(e) {}
+  refreshKalAnsichtBtns();
+  renderKalender();
+}
+
+// Springt in die Tagesansicht eines bestimmten Datums ('YYYY-MM-DD').
+function kalZeigeTag(dateStr) {
+  kalCur = new Date(dateStr + 'T00:00:00');
+  kalZeitraum = 'tag';
+  try { localStorage.setItem(SK_KZ, kalZeitraum); } catch(e) {}
+  refreshKalAnsichtBtns();
+  renderKalender();
+}
+
 function refreshKalAnsichtBtns() {
+  KAL_ZEITRAEUME.forEach(z => {
+    const el = document.getElementById('kz-' + z);
+    if (el) el.classList.toggle('active', kalZeitraum === z);
+  });
   const a = document.getElementById('kv-einfach');
   const b = document.getElementById('kv-erweitert');
   const c = document.getElementById('kv-verfuegbarkeit');
@@ -5746,7 +6043,9 @@ function kalToday() {
 }
 
 function kalMove(d) {
-  kalCur = new Date(kalCur.getFullYear(), kalCur.getMonth()+d, 1);
+  if (kalZeitraum === 'tag') kalCur = new Date(kalCur.getFullYear(), kalCur.getMonth(), kalCur.getDate() + d);
+  else if (kalZeitraum === 'woche') kalCur = new Date(kalCur.getFullYear(), kalCur.getMonth(), kalCur.getDate() + 7 * d);
+  else kalCur = new Date(kalCur.getFullYear(), kalCur.getMonth()+d, 1);
   renderKalender();
 }
 
@@ -5774,23 +6073,20 @@ function jetztDatumZeit() {
     + ' ' + zz(d.getHours()) + ':' + zz(d.getMinutes());
 }
 
+// Zeichnet den Kalender im gewählten Zeitraum. Der Druck zeigt immer den Monat.
 function renderKalender() {
-  const y = kalCur.getFullYear(), m = kalCur.getMonth();
-  document.getElementById('kal-title').textContent = KAL_MONTHS[m] + ' ' + y;
-  kalLegendeUmschalten();
+  const zr = kalDruckModus ? 'monat' : kalZeitraum;
+  const mw = document.getElementById('kal-monat-wrap'), zw = document.getElementById('kal-zeit');
+  if (mw) mw.style.display = zr === 'monat' ? '' : 'none';
+  if (zw) zw.style.display = zr === 'monat' ? 'none' : '';
+  if (zr === 'tag') return renderKalTag();
+  if (zr === 'woche') return renderKalWoche();
+  renderKalMonat();
+}
 
-  // DOW headers
-  const dowEl = document.getElementById('kal-dow');
-  dowEl.innerHTML = '<div class="kal-dow kal-kw-head" title="Kalenderwoche">KW</div>' + KAL_DOW.map((d,i) =>
-    `<div class="kal-dow" ${i>=5?'style="color:var(--text-hint)"':''}>${d}</div>`
-  ).join('');
-
-  const firstDay  = (new Date(y,m,1).getDay()+6)%7; // Mon=0
-  const daysInMon = new Date(y,m+1,0).getDate();
-  // Lokale Getter statt toISOString(): sonst markiert der Kalender in deutscher
-  // Zeitzone zwischen Mitternacht und 02:00 Uhr den Vortag.
-  const todayStr  = todayLocalStr();
-
+// Alle Kalendereinträge nach Tag: Termine, Hotels, sonstige Termine und erfasste
+// Übergänge. Mehrtägiges steht an jedem Tag seiner Spanne.
+function kalEreignisseNachTag() {
   // Build appointment lookup by date
   const byDate = {};
   appointments.forEach(a => {
@@ -5834,6 +6130,27 @@ function renderKalender() {
       cur.setDate(cur.getDate()+1);
     }
   });
+  return byDate;
+}
+
+function renderKalMonat() {
+  const y = kalCur.getFullYear(), m = kalCur.getMonth();
+  document.getElementById('kal-title').textContent = KAL_MONTHS[m] + ' ' + y;
+  kalLegendeUmschalten();
+
+  // DOW headers
+  const dowEl = document.getElementById('kal-dow');
+  dowEl.innerHTML = '<div class="kal-dow kal-kw-head" title="Kalenderwoche">KW</div>' + KAL_DOW.map((d,i) =>
+    `<div class="kal-dow" ${i>=5?'style="color:var(--text-hint)"':''}>${d}</div>`
+  ).join('');
+
+  const firstDay  = (new Date(y,m,1).getDay()+6)%7; // Mon=0
+  const daysInMon = new Date(y,m+1,0).getDate();
+  // Lokale Getter statt toISOString(): sonst markiert der Kalender in deutscher
+  // Zeitzone zwischen Mitternacht und 02:00 Uhr den Vortag.
+  const todayStr  = todayLocalStr();
+
+  const byDate = kalEreignisseNachTag();
 
   const grid = document.getElementById('kal-grid');
   grid.innerHTML = '';
@@ -5861,6 +6178,250 @@ function renderKalender() {
       }
     }
   }
+}
+
+// ── TAGESANSICHT (v172) ──────────────────────────────────────────────────────
+// Ein Tag als Zeitleiste: oben Verfügbarkeit und alles ohne Uhrzeit, darunter
+// die Einträge in zeitlicher Folge mit Übergangszeiten und freien Lücken.
+const KAL_TERMIN_STATUS = { angeboten:'Vorgemerkt', bestaetigt:'Bestätigt', erledigt:'Erledigt', abgerechnet:'Abgerechnet' };
+const KAL_DOW_LANG = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Sonnabend'];
+const KAL_FREI_AB_MIN = 15;   // kürzere Lücken sind keine eigene Zeile wert
+
+function kalEintragOeffner(e) {
+  const id = e.id;
+  if (e._type === 'uebergang') return [() => openEditUeb(id), 'Klicken zum Bearbeiten des Übergangs'];
+  if (e._type === 'privat')    return [() => openEditPrivat(id), 'Klicken zum Bearbeiten des sonstigen Termins'];
+  if (e._type === 'hotel')     return [() => openEditHotel(id), 'Klicken zum Bearbeiten des Hotelaufenthalts'];
+  return [() => openEditTermin(id), 'Klicken zum Bearbeiten des Termins'];
+}
+
+// Steht der Eintrag an diesem Tag ohne eigene Uhrzeit (ganztägig, mehrtägig, Hotel)?
+function kalOhneUhrzeit(e, dateStr) {
+  if (e._type === 'hotel') return true;
+  if ((e._type === 'privat' || e._type === 'uebergang') && e.von !== e.bis) return true;
+  return !kalTagesZeit(e, dateStr);
+}
+
+// Beschriftung eines Eintrags für Tages- und Wochenansicht.
+function kalEintragInfo(e, dateStr) {
+  const kurz = ds => { const p = String(ds||'').split('-'); return p.length === 3 ? Number(p[2]) + '.' + Number(p[1]) + '.' : ''; };
+  if (e._type === 'hotel') {
+    const rolle = dateStr === e.von ? 'Anreise' : dateStr === e.bis ? 'Abreise' : 'Aufenthalt';
+    return { zeit:'', ende:'', titel:'🏨 ' + (e.hotel||'Hotel'), cls:'kal-pip-hotel',
+      meta:[e.ort ? '📍 ' + e.ort : '', rolle + ' · ' + kurz(e.von) + '–' + kurz(e.bis),
+            ({ geplant:'Geplant', angefragt:'Angefragt', gebucht:'Gebucht', storniert:'Storniert' })[e.status||'geplant']] };
+  }
+  if (e._type === 'uebergang') {
+    const m = uebMittel(e.mittel), st = e.status || 'geplant';
+    const eintaegig = e.von === e.bis;
+    return { zeit: eintaegig ? (e.abfahrt||'') : '', ende: eintaegig ? (e.ankunft||'') : '',
+      titel: m.icon + ' ' + uebStrecke(e), cls:'kal-pip-uebergang' + (st === 'storniert' ? ' storniert' : ''),
+      meta:[m.label, eintaegig ? '' : uebZeitspanne(e), UEB_STATUS[st]] };
+  }
+  if (e._type === 'privat') {
+    const st = e.status || 'vorgemerkt', erinnerung = privatIstErinnerung(e), eintaegig = e.von === e.bis;
+    const spanne = eintaegig ? '' : kurz(e.von) + '–' + kurz(e.bis)
+      + (dateStr === e.von && e.beginn ? ' · ab ' + e.beginn : '') + (dateStr === e.bis && e.ende ? ' · bis ' + e.ende : '');
+    return { zeit: eintaegig ? (e.beginn||'') : '', ende: eintaegig ? (e.ende||'') : '',
+      titel:(erinnerung ? '🔔 ' : '🏠 ') + (e.bezeichnung||''),
+      cls:'kal-pip-privat' + (st === 'gestrichen' ? ' gestrichen' : '') + (erinnerung ? ' erinnerung' : ''),
+      meta:[erinnerung ? 'Erinnerung' : '', spanne, e.ort ? '📍 ' + e.ort : '', PRIVAT_STATUS[st], (e.notiz||'').split('\n')[0]] };
+  }
+  const proj = projects.find(p => p.id === e.projektId);
+  return { zeit: e.beginn||'', ende: e.ende||'',
+    titel: e.thema || (proj ? proj.name : '') || e.ort || 'Termin', cls:'kal-pip-' + (e.status||'angeboten'),
+    meta:[proj ? proj.name : '', e.fach||'', e.ort ? '📍 ' + e.ort : '',
+          (e.ue !== null && e.ue !== undefined && e.ue !== '') ? e.ue + ' UE' : '', KAL_TERMIN_STATUS[e.status||'angeboten'] || ''] };
+}
+
+// Zeitfenster in Minuten, das ein Eintrag an diesem Tag wirklich belegt — oder null.
+// Erinnerungen, Gestrichenes und Storniertes belegen nichts.
+function kalBelegtFenster(e) {
+  let von = null, bis = null;
+  if (e._type === 'termin') { von = terminMinuten(e.beginn); bis = terminMinuten(e.ende); }
+  else if (e._type === 'privat' && e.von === e.bis && !privatIstErinnerung(e) && (e.status||'') !== 'gestrichen') { von = terminMinuten(e.beginn); bis = terminMinuten(e.ende); }
+  else if (e._type === 'uebergang' && e.von === e.bis && (e.status||'') !== 'storniert') { von = terminMinuten(e.abfahrt); bis = terminMinuten(e.ankunft); }
+  if (von === null || bis === null || bis <= von) return null;
+  return { von: von, bis: bis };
+}
+
+function kalMinZuZeit(min) {
+  return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+}
+
+function kalTagBlock(e, dateStr) {
+  const info = kalEintragInfo(e, dateStr);
+  const blk = document.createElement('div');
+  blk.className = 'ktag-blk ' + info.cls;
+  const t = document.createElement('div'); t.className = 'ktag-titel'; t.textContent = info.titel; blk.appendChild(t);
+  const meta = info.meta.filter(Boolean);
+  if (meta.length) {
+    const m = document.createElement('div'); m.className = 'ktag-meta';
+    meta.forEach(x => { const sp = document.createElement('span'); sp.textContent = x; m.appendChild(sp); });
+    blk.appendChild(m);
+  }
+  const o = kalEintragOeffner(e);
+  kalBindeOeffnen(blk, o[0], o[1]);
+  return { blk: blk, info: info };
+}
+
+function kalTagZeile(zeitHtml, inhalt) {
+  const row = document.createElement('div'); row.className = 'ktag-row';
+  const z = document.createElement('div'); z.className = 'ktag-zeit'; z.innerHTML = zeitHtml; row.appendChild(z);
+  row.appendChild(inhalt);
+  return row;
+}
+
+function renderKalTag() {
+  const host = document.getElementById('kal-zeit');
+  if (!host) return;
+  kalLegendeUmschalten();
+  const tag = new Date(kalCur.getFullYear(), kalCur.getMonth(), kalCur.getDate());
+  const dateStr = kalDatumStr(tag);
+  const heute = dateStr === todayLocalStr();
+  document.getElementById('kal-title').textContent = KAL_DOW_LANG[tag.getDay()] + ', ' + tag.getDate() + '. ' + KAL_MONTHS[tag.getMonth()] + ' ' + tag.getFullYear()
+    + (heute ? ' · heute' : '');
+  host.innerHTML = '';
+
+  const evts = (kalEreignisseNachTag()[dateStr] || []).slice().sort((a, b) => kalCmpEintrag(a, b, dateStr));
+  const urteil = verfUrteil(tag, dateStr, evts);
+
+  // Kopf: Verfügbarkeit, Kalenderwoche, Summe der Unterrichtseinheiten
+  const kopf = document.createElement('div'); kopf.className = 'ktag-kopf';
+  const badge = document.createElement('span');
+  badge.className = 'kal-verf kal-verf-' + urteil.schluessel;
+  badge.textContent = urteil.text + (urteil.manuell ? ' (festgelegt)' : '');
+  kopf.appendChild(badge);
+  const ue = evts.filter(e => e._type === 'termin').reduce((n, e) => n + (Number(e.ue) || 0), 0);
+  const zus = document.createElement('span');
+  zus.textContent = 'KW ' + isoKalenderwoche(tag) + (ue ? ' · ' + ue + ' UE' : '');
+  kopf.appendChild(zus);
+  host.appendChild(kopf);
+
+  if (kalAnsicht === 'verfuegbarkeit') return;   // dort zählt nur das Urteil
+
+  if (!evts.length) {
+    const leer = document.createElement('div'); leer.className = 'ktag-leer'; leer.textContent = 'Keine Einträge an diesem Tag.';
+    host.appendChild(leer);
+    return;
+  }
+
+  const oben = evts.filter(e => kalOhneUhrzeit(e, dateStr));
+  const leiste = evts.filter(e => !kalOhneUhrzeit(e, dateStr));
+
+  if (oben.length) {
+    const h = document.createElement('div'); h.className = 'ktag-abschnitt'; h.textContent = 'Ganztägig und mehrtägig';
+    host.appendChild(h);
+    oben.forEach(e => host.appendChild(kalTagZeile('', kalTagBlock(e, dateStr).blk)));
+  }
+
+  if (leiste.length) {
+    if (oben.length) { const h = document.createElement('div'); h.className = 'ktag-abschnitt'; h.textContent = 'Nach Uhrzeit'; host.appendChild(h); }
+    let letztesEnde = null;      // Ende des zuletzt belegten Fensters, in Minuten
+    let letzterOrt = null;       // letzter ortsgebundener Eintrag
+    let freiGemeldetFuer = null; // für dieses Ende steht die Lücke schon da
+    leiste.forEach((e, i) => {
+      const f = kalBelegtFenster(e);
+      // Zwischen zwei ortsgebundenen Einträgen: die berechnete Übergangszeit.
+      let ueb = null;
+      if (kalOrtsgebunden(e) && letzterOrt) ueb = kalUebergangEl(letzterOrt, e, dateStr);
+      if (ueb) {
+        ueb.textContent = (ueb.classList.contains('kal-uebergang-eng') ? '⚠ ' : '⇢ ') + ueb.title;
+        host.appendChild(kalTagZeile('', ueb));
+      } else if (letztesEnde !== null && freiGemeldetFuer !== letztesEnde) {
+        // Die Lücke steht vor dem ersten Eintrag, der in sie fällt — auch wenn
+        // das nur eine Erinnerung ist. Ihr Ende bestimmt der nächste belegende Eintrag.
+        let naechstes = null;
+        for (let j = i; j < leiste.length && naechstes === null; j++) { const g = kalBelegtFenster(leiste[j]); if (g) naechstes = g.von; }
+        if (naechstes !== null && naechstes - letztesEnde >= KAL_FREI_AB_MIN) {
+          const frei = document.createElement('div'); frei.className = 'ktag-frei';
+          frei.textContent = 'frei ' + kalMinZuZeit(letztesEnde) + '–' + kalMinZuZeit(naechstes) + ' · ' + (naechstes - letztesEnde) + ' min';
+          host.appendChild(kalTagZeile('', frei));
+        }
+        freiGemeldetFuer = letztesEnde;
+      }
+      const b = kalTagBlock(e, dateStr);
+      host.appendChild(kalTagZeile(esc(b.info.zeit) + (b.info.ende ? '<small>bis ' + esc(b.info.ende) + '</small>' : ''), b.blk));
+      if (f) letztesEnde = letztesEnde === null ? f.bis : Math.max(letztesEnde, f.bis);
+      if (kalOrtsgebunden(e)) letzterOrt = e;
+    });
+  }
+}
+
+// ── WOCHENANSICHT (v173) ─────────────────────────────────────────────────────
+// Sieben Tageskarten von Montag bis Sonntag. Jede Karte zeigt Datum,
+// Verfügbarkeit und die Einträge in zeitlicher Folge; der Kopf führt in die
+// Tagesansicht. Auf schmalen Bildschirmen stehen die Tage untereinander.
+function kalWochenTitel(montag, sonntag) {
+  const kw = 'KW ' + isoKalenderwoche(montag) + ' · ';
+  if (montag.getMonth() === sonntag.getMonth())
+    return kw + montag.getDate() + '.–' + sonntag.getDate() + '. ' + KAL_MONTHS[sonntag.getMonth()] + ' ' + sonntag.getFullYear();
+  const jahrM = montag.getFullYear() !== sonntag.getFullYear() ? ' ' + montag.getFullYear() : '';
+  return kw + montag.getDate() + '. ' + KAL_MONTHS[montag.getMonth()] + jahrM + ' – ' + sonntag.getDate() + '. ' + KAL_MONTHS[sonntag.getMonth()] + ' ' + sonntag.getFullYear();
+}
+
+function renderKalWoche() {
+  const host = document.getElementById('kal-zeit');
+  if (!host) return;
+  kalLegendeUmschalten();
+  const dow = (kalCur.getDay() + 6) % 7;                 // Mo=0 … So=6
+  const montag = new Date(kalCur.getFullYear(), kalCur.getMonth(), kalCur.getDate() - dow);
+  const sonntag = new Date(montag.getFullYear(), montag.getMonth(), montag.getDate() + 6);
+  document.getElementById('kal-title').textContent = kalWochenTitel(montag, sonntag);
+  host.innerHTML = '';
+  const byDate = kalEreignisseNachTag();
+  const heuteStr = todayLocalStr();
+  const nurUrteil = kalAnsicht === 'verfuegbarkeit';
+  const grid = document.createElement('div'); grid.className = 'kwo';
+
+  for (let i = 0; i < 7; i++) {
+    const tag = new Date(montag.getFullYear(), montag.getMonth(), montag.getDate() + i);
+    const dateStr = kalDatumStr(tag);
+    const evts = (byDate[dateStr] || []).slice().sort((a, b) => kalCmpEintrag(a, b, dateStr));
+    const karte = document.createElement('div');
+    karte.className = 'kwo-tag' + (i >= 5 ? ' kwo-wochenende' : '') + (dateStr === heuteStr ? ' kwo-heute' : '');
+    karte.dataset.datum = dateStr;
+
+    // Kopf: Wochentag, Datum, Verfügbarkeit, UE — ein Klick öffnet den Tag.
+    const kopf = document.createElement('button');
+    kopf.type = 'button'; kopf.className = 'kwo-kopf'; kopf.title = 'Tagesansicht öffnen';
+    const dat = document.createElement('span'); dat.className = 'kwo-datum';
+    dat.innerHTML = KAL_DOW[i] + ' <span>' + tag.getDate() + '.' + (tag.getMonth() + 1) + '.</span>';
+    kopf.appendChild(dat);
+    const u = verfUrteil(tag, dateStr, evts);
+    const badge = document.createElement('span'); badge.className = 'kal-verf kal-verf-' + u.schluessel; badge.textContent = u.text;
+    kopf.appendChild(badge);
+    const ue = evts.filter(e => e._type === 'termin').reduce((n, e) => n + (Number(e.ue) || 0), 0);
+    if (ue && !nurUrteil) { const el = document.createElement('span'); el.className = 'kwo-ue'; el.textContent = ue + ' UE'; kopf.appendChild(el); }
+    kopf.addEventListener('click', () => kalZeigeTag(dateStr));
+    karte.appendChild(kopf);
+
+    if (!nurUrteil) {
+      if (!evts.length) { const leer = document.createElement('div'); leer.className = 'kwo-leer'; leer.textContent = '–'; karte.appendChild(leer); }
+      const oben = evts.filter(e => kalOhneUhrzeit(e, dateStr));
+      const leiste = evts.filter(e => !kalOhneUhrzeit(e, dateStr));
+      let letzterOrt = null;
+      oben.concat(leiste).forEach(e => {
+        if (kalOrtsgebunden(e) && letzterOrt) {
+          const ueb = kalUebergangEl(letzterOrt, e, dateStr);
+          if (ueb) karte.appendChild(ueb);
+        }
+        if (kalOrtsgebunden(e)) letzterOrt = e;
+        const info = kalEintragInfo(e, dateStr);
+        const item = document.createElement('div');
+        item.className = 'kwo-item ' + info.cls;
+        if (info.zeit) { const z = document.createElement('time'); z.textContent = info.zeit + (info.ende ? '–' + info.ende : ''); item.appendChild(z); }
+        const t = document.createElement('span'); t.textContent = info.titel; item.appendChild(t);
+        if (kalAnsicht === 'erweitert' && e.ort) { const o = document.createElement('span'); o.className = 'kwo-ort'; o.textContent = '📍 ' + e.ort; item.appendChild(o); }
+        item.title = [info.zeit ? info.zeit + (info.ende ? '–' + info.ende : '') : '', info.titel].concat(info.meta).filter(Boolean).join(' · ');
+        const oe = kalEintragOeffner(e);
+        kalBindeOeffnen(item, oe[0], oe[1]);
+        karte.appendChild(item);
+      });
+    }
+    grid.appendChild(karte);
+  }
+  host.appendChild(grid);
 }
 
 // 'YYYY-MM-DD' aus lokalen Gettern.
@@ -5931,7 +6492,6 @@ function kalDruckSeitenformat(an) {
 
 function printKalender() {
   const jetzt = new Date().toLocaleDateString('de-DE', { day:'2-digit', month:'long', year:'numeric' });
-  document.getElementById('ph-kalender-titel').textContent = document.getElementById('kal-title').textContent;
   document.getElementById('ph-kalender-date').textContent = jetzt;
 
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('print-active'));
@@ -5941,6 +6501,8 @@ function printKalender() {
   kalDruckModus = true;
   kalDruckSeitenformat(true);
   renderKalender();
+  // Erst jetzt steht der Monatstitel im Kopf — auch wenn zuvor ein Tag angezeigt wurde.
+  document.getElementById('ph-kalender-titel').textContent = document.getElementById('kal-title').textContent;
 
   try {
     window.print();
@@ -6265,6 +6827,13 @@ function kalCell(d, dateStr, otherMonth, isWeekend, isToday, evts) {
   const num = document.createElement('div');
   num.className = 'kal-num';
   num.textContent = d;
+  // Die Tageszahl führt in die Tagesansicht (nicht im Druck).
+  if (!kalDruckModus) {
+    num.className += ' kal-num-link';
+    num.title = 'Tagesansicht öffnen';
+    num.addEventListener('click', ev => { ev.stopPropagation(); kalZeigeTag(dateStr); });
+    if (!otherMonth) cell.addEventListener('click', () => { if (istHandy()) kalZeigeTag(dateStr); });
+  }
   cell.appendChild(num);
 
   // Verfügbarkeitsansicht: Tageszahl und ein Urteil, sonst nichts. Kein
@@ -8972,6 +9541,11 @@ function refreshTabBar(name) {
   document.querySelectorAll('.tabs > .tab[data-tab]').forEach(t => {
     t.classList.toggle('active', t.dataset.tab === name);
   });
+  // Leiste unten (Handy): was dort keinen eigenen Platz hat, liegt unter „Mehr".
+  const direkt = ['kalender', 'termine', 'privat'];
+  document.querySelectorAll('#mtabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mtab === name || (b.dataset.mtab === 'mehr' && direkt.indexOf(name) < 0));
+  });
 }
 
 function showTab(name) {
@@ -9030,6 +9604,13 @@ document.addEventListener('click', function(e){
   verfPopSchliessen();
 });
 init();
+// Auf dem Handy beginnt die App im Kalender — beim allerersten Mal in der Tagesansicht.
+if (istHandy()) {
+  let gewaehlt = null;
+  try { gewaehlt = localStorage.getItem(SK_KZ); } catch(e) {}
+  if (!gewaehlt) kalZeitraum = 'tag';
+  showTab('kalender');
+}
 </script>
 <!-- ═══ Firebase Cloud-Sync (v159) ═══ -->
 <script>
