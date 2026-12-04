@@ -9698,6 +9698,19 @@ document.addEventListener('click', function(e){
   if (e.target.closest('.verf-pop') || e.target.closest('.verf-zelle')) return;
   verfPopSchliessen();
 });
+// ── KEIN SCHLIESSEN DURCH KLICK DANEBEN (v184) ───────────────────────────────
+// Ein Klick neben einen Dialog schloss ihn bisher — und mit ihm gingen alle
+// ungespeicherten Eingaben verloren, auch wenn die Maus nur beim Markieren von
+// Text über den Rand geriet. Dialoge mit Eingabefeldern schließen deshalb nur
+// noch über ihre Knöpfe. Reine Anzeige-Dialoge bleiben beim alten Verhalten.
+let dialogHinweisGezeigt = 0;
+document.addEventListener('click', function(e) {
+  const b = e.target;
+  if (!b || !b.classList || !b.classList.contains('modal-backdrop') || !b.classList.contains('open')) return;
+  if (!b.querySelector('input:not([type="hidden"]):not([type="file"]), textarea, select, [contenteditable="true"]')) return;
+  e.stopPropagation();
+  if (Date.now() - dialogHinweisGezeigt > 4000) { dialogHinweisGezeigt = Date.now(); toast('Zum Schließen bitte „Abbrechen" oder „Speichern" wählen'); }
+}, true);
 init();
 // Auf dem Handy beginnt die App im Kalender — beim allerersten Mal in der Tagesansicht.
 if (istHandy()) {
