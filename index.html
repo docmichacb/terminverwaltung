@@ -105,6 +105,10 @@
     padding: 4px; z-index: 95;
   }
   .tabmenu-pop.open { display: block; }
+  /* Zweispaltiges Menü „Daten" (v175): links Eingabe, rechts Ausgabe */
+  .tabmenu-pop.tabmenu-zweispaltig.open { display: grid; grid-template-columns: auto auto; gap: 0 6px; }
+  .tabmenu-spalte + .tabmenu-spalte { border-left: 0.5px solid var(--border); padding-left: 6px; }
+  .tabmenu-kopf { font-size: 0.64rem; letter-spacing: 0.10em; text-transform: uppercase; color: var(--text-hint); padding: 6px 10px 3px; }
   .tabmenu-pop button {
     display: block; width: 100%; text-align: left; background: none; border: none;
     font-family: inherit; font-size: 0.82rem; color: var(--text);
@@ -1432,23 +1436,24 @@
 
 <nav class="tabs">
   <div class="tabmenu">
-    <button class="tab tabmenu-btn" id="tm-btn-eingabe" onclick="event.stopPropagation();toggleTabMenu('eingabe')">Eingabe ▾</button>
-    <div class="tabmenu-pop" id="tm-pop-eingabe" onclick="event.stopPropagation()">
-      <button data-tab="termine"  onclick="showTab('termine')">Termine</button>
-      <button data-tab="kunden"   onclick="showTab('kunden')">Kunden</button>
-      <button data-tab="projekte" onclick="showTab('projekte')">Aufträge</button>
-      <button data-tab="hotel"    onclick="showTab('hotel')">Hotel</button>
-      <button data-tab="privat"   onclick="showTab('privat')">Sonstige Termine</button>
-      <button data-tab="uebergaenge" onclick="showTab('uebergaenge')">Übergänge</button>
-    </div>
-  </div>
-  <div class="tabmenu">
-    <button class="tab tabmenu-btn" id="tm-btn-ausgabe" onclick="event.stopPropagation();toggleTabMenu('ausgabe')">Ausgabe ▾</button>
-    <div class="tabmenu-pop" id="tm-pop-ausgabe" onclick="event.stopPropagation()">
-      <button data-tab="liste-datum"   onclick="showTab('liste-datum')">Liste · Datum</button>
-      <button data-tab="liste-projekt" onclick="showTab('liste-projekt')">Liste · Auftrag</button>
-      <button data-tab="liste-kunde"   onclick="showTab('liste-kunde')">Liste · Kunde</button>
-      <button data-tab="verf-tabelle"  onclick="showTab('verf-tabelle')">Verfügbarkeit</button>
+    <button class="tab tabmenu-btn" id="tm-btn-daten" onclick="event.stopPropagation();toggleTabMenu('daten')">Daten ▾</button>
+    <div class="tabmenu-pop tabmenu-zweispaltig" id="tm-pop-daten" onclick="event.stopPropagation()">
+      <div class="tabmenu-spalte">
+        <div class="tabmenu-kopf">Eingabe</div>
+        <button data-tab="termine"  onclick="showTab('termine')">Termine</button>
+        <button data-tab="kunden"   onclick="showTab('kunden')">Kunden</button>
+        <button data-tab="projekte" onclick="showTab('projekte')">Aufträge</button>
+        <button data-tab="hotel"    onclick="showTab('hotel')">Hotel</button>
+        <button data-tab="privat"   onclick="showTab('privat')">Sonstige Termine</button>
+        <button data-tab="uebergaenge" onclick="showTab('uebergaenge')">Übergänge</button>
+      </div>
+      <div class="tabmenu-spalte">
+        <div class="tabmenu-kopf">Ausgabe</div>
+        <button data-tab="liste-datum"   onclick="showTab('liste-datum')">Liste · Datum</button>
+        <button data-tab="liste-projekt" onclick="showTab('liste-projekt')">Liste · Auftrag</button>
+        <button data-tab="liste-kunde"   onclick="showTab('liste-kunde')">Liste · Kunde</button>
+        <button data-tab="verf-tabelle"  onclick="showTab('verf-tabelle')">Verfügbarkeit</button>
+      </div>
     </div>
   </div>
   <div class="tabmenu">
@@ -4017,7 +4022,9 @@ function openMehr() {
   const text = tab => { const b = document.querySelector('.tabs [data-tab="' + tab + '"]'); return b ? b.textContent.trim() : tab; };
   let html = '';
   Object.keys(TAB_MENUS).forEach(k => {
-    html += '<div class="mehr-gruppe">' + esc(TAB_MENUS[k].titel) + '</div>' + TAB_MENUS[k].tabs.map(t => knopf(t, text(t))).join('');
+    (TAB_MENUS[k].gruppen || [TAB_MENUS[k]]).forEach(gr => {
+      html += '<div class="mehr-gruppe">' + esc(gr.titel) + '</div>' + gr.tabs.map(t => knopf(t, text(t))).join('');
+    });
   });
   const fest = [...document.querySelectorAll('.tabs > .tab[data-tab]')].map(b => b.dataset.tab);
   if (fest.length) html += '<div class="mehr-gruppe">Weitere</div>' + fest.map(t => knopf(t, text(t))).join('');
@@ -9499,8 +9506,11 @@ function printListeInhalte() {
 
 // Zuordnung Blatt → Aufklappmenü. Blätter, die hier fehlen, sind feste Reiter.
 const TAB_MENUS = {
-  eingabe:    { titel: 'Eingabe',    tabs: ['termine','kunden','projekte','hotel','privat','uebergaenge'] },
-  ausgabe:    { titel: 'Ausgabe',    tabs: ['liste-datum','liste-projekt','liste-kunde','verf-tabelle'] },
+  // „Daten" fasst seit v175 Eingabe und Ausgabe zusammen; die Gruppen gliedern
+  // das aufgeklappte Menü und die Liste „Mehr" auf dem Handy.
+  daten:      { titel: 'Daten', tabs: ['termine','kunden','projekte','hotel','privat','uebergaenge','liste-datum','liste-projekt','liste-kunde','verf-tabelle'],
+                gruppen: [ { titel: 'Eingabe', tabs: ['termine','kunden','projekte','hotel','privat','uebergaenge'] },
+                           { titel: 'Ausgabe', tabs: ['liste-datum','liste-projekt','liste-kunde','verf-tabelle'] } ] },
   verwaltung: { titel: 'Verwaltung', tabs: ['stoffplan','versionen'] }
 };
 
@@ -9582,7 +9592,7 @@ function init() {
   refreshTerminMonthFilter();
   refreshInhalteFilters();
   renderTerminPreview();
-  refreshTabBar('termine');   // Startblatt ist „Termine" im Menü „Eingabe"
+  refreshTabBar('termine');   // Startblatt ist „Termine" im Menü „Daten"
 }
 
 window.addEventListener('beforeunload', flushPersist);
